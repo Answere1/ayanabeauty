@@ -9,7 +9,7 @@ html {
 
 body {
     margin: 0;
-    background: #f7f5f0;
+    background: #ffffff;
     color: #262520;
     font: 16px Arial, sans-serif
 }
@@ -224,6 +224,10 @@ h2 {
     margin-top: 10px
 }
 
+.wordmark {
+    height: 56px;
+}
+
 #brands {
     margin: 94px 0 32px;
     display: grid;
@@ -268,15 +272,38 @@ article:nth-child(2)>div {
     padding-left: 9%
 }
 
-footer {
-    text-align: center;
-    background: #0c0c0b;
-    color: white;
-    padding: 24px
+.site-footer {
+    color: #f7f5f1;
+    background: #24201d;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    padding: 54px 7% 28px;
+    display: grid
 }
 
-footer .logo {
-    font-size: 25px
+.footer-mark {
+    text-align: left;
+    font-size: 16px
+}
+
+.footer-mark span {
+    text-align: left;
+    font-size: 7px
+}
+
+.footer-links {
+    letter-spacing: .07em;
+    justify-content: center;
+    gap: 28px;
+    font-size: 13px;
+    display: flex
+}
+
+.site-footer>p {
+    text-align: right;
+    letter-spacing: .1em;
+    color: #b9b1a6;
+    font-size: 8px
 }
 
 dialog {
@@ -448,6 +475,28 @@ dialog p {
     .header-nav .header-logo {
         font-size: 26px;
     }
+    .site-footer {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 28px;
+        padding: 42px 7% 25px
+    }
+
+    .footer-mark,
+    .footer-mark span {
+        text-align: center;
+        width: auto;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 16px 24px
+    }
+
+    .site-footer>p {
+        text-align: center;
+        margin: 0
+    }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -464,7 +513,7 @@ article img {
 .site-header {
     width: min(1140px, calc(100% - 72px));
     margin: 28px auto 0;
-    margin-top: 19px;
+    margin-top: 15.5px;
 }
 
 .header-links {

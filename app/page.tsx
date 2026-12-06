@@ -1,7 +1,7 @@
 'use client';
 
 import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import { Footer } from '@/components/Footer';
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { brands, products, type Detail } from '@/data/catalog';

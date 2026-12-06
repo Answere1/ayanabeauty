@@ -1,0 +1,31 @@
+export type Product = {
+  id: string
+  title: string
+  brand: string
+  image: string
+  price: number
+  stock: number
+  order: number
+  sections: string[]
+  category: string
+  description: string
+  shades: string[]
+}
+
+export const sections = ['Все', 'Для лица', 'Солнце', 'Уход', 'Боксы', 'Протоколы', 'Для рук', 'Для волос', 'Парфюмерия']
+
+const numberFormat = new Intl.NumberFormat('ru-KZ')
+const pluralRules = new Intl.PluralRules('ru')
+
+export function formatNumber(number: number) {
+  return numberFormat.format(number)
+}
+
+export function formatPrice(price: number) {
+  return `${formatNumber(price)} ₸`
+}
+
+export function plural(number: number, one: string, few: string, many: string) {
+  const rule = pluralRules.select(number)
+  return rule === 'one' ? one : rule === 'few' ? few : many
+}

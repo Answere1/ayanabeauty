@@ -15,8 +15,8 @@ export default function Header({ onOpen }: HeaderProps) {
           <a href="#care">Уход за лицом</a>
         </div>
 
-        <Link className="wordmark" href="/" aria-label="AYANA home"><Image src="/img/logo.svg" alt="ayana" width={100} height={50} style={{
-          width: "200px",
+        <Link className="wordmark" href="/" aria-label="AYANA home"><Image src="/img/ayanalogo2.png" alt="ayana" width={100} height={50} style={{
+          width: "180px",
           height: "auto",
         }}
         /></Link>
