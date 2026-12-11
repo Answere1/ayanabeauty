@@ -65,7 +65,7 @@ export function Catalog({ products }: { products: Product[] }) {
   if (sort === 'price-down') visibleProducts.sort((a, b) => b.price - a.price)
   if (sort === 'name') visibleProducts.sort((a, b) => a.title.localeCompare(b.title, 'ru'))
 
-  const stock = visibleProducts.reduce((total, product) => total + product.stock, 0)
+  const stock = visibleProducts.length
   const activeSortLabel = sortOptions.find(([value]) => value === sort)?.[1]
 
   function toggleFavorite(id: string) {

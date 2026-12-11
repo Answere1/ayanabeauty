@@ -1,17 +1,21 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link"
+import { Inter } from 'next/font/google'
 
+const inter = Inter({
+  subsets: ['latin', 'cyrillic'],
+  variable: '--font-header',
+  display: 'swap',
+})
 
-type HeaderProps = {
-  onOpen: (section: 'about' | 'journal') => void;
-};
-
-export default function Header({ onOpen }: HeaderProps) {
+export default function Header() {
   return (
-    <header className="site-header">
+    <header className={`site-header ${inter.variable}`}>
       <nav className="header-nav" aria-label="Основная навигация">
         <div className="header-links">
-          <a href="#care">Каталог</a>
+          <a href="/catalog">Каталог</a>
           <a href="#care">Уход за лицом</a>
         </div>
 
@@ -22,8 +26,8 @@ export default function Header({ onOpen }: HeaderProps) {
         /></Link>
 
         <div className="header-links1">
-          <button onClick={() => onOpen('about')}>О бренде</button>
-          <button onClick={() => onOpen('journal')}>Журнал</button>
+          <a href="/catalog">Контакты</a>
+          <a href="/about">О нас</a>
         </div>
       </nav>
     </header>

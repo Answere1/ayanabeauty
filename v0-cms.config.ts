@@ -15,7 +15,7 @@ export default defineConfig({
         order: z.number().int().nonnegative(),
         sections: z.array(z.string()).min(1),
         category: z.string().min(1),
-        description: fields.textarea(),
+        description: fields.textarea().default(''),
         shades: z.array(z.string()).default([]),
         status: z.enum(['draft', 'published']).default('published'),
       }),
