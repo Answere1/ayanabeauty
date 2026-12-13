@@ -55,7 +55,7 @@ nav button,
 small {
     text-transform: uppercase;
     letter-spacing: .12em;
-    font: 500 12px/1.4 Arial, sans-serif;
+    font: 500 13px/1.4 Arial, sans-serif;
     letter-spacing: .1em
 }
 
@@ -557,9 +557,10 @@ article img {
 .header-links {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 70px;
     white-space: nowrap;
     padding-right: 1px;
+    padding-bottom: 8px;
 }
 
 .header-links:first-child {
@@ -569,9 +570,10 @@ article img {
 .header-links1 {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 70px;
     white-space: nowrap;
     padding-left: 1px;
+    padding-bottom: 8px;
 }
 
 .header-links1:first-child {

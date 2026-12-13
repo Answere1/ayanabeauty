@@ -1,0 +1,251 @@
+'use client'
+
+import Image from 'next/image'
+import { ChevronLeft, ChevronRight, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react'
+import { formatPrice } from '@/lib/catalog'
+import s from './product.module.css'
+import g from './gallery.module.css'
+
+type GalleryProps = { images: string[]; title: string; discount: number; bestseller: boolean }
+
+
+function Crossfade({ src, title, original = false }: { src: string; title: string; original?: boolean }) {
+  const [{ shown, frame }, setFrame] = useState({ shown: src, frame: 0 })
+  const [entering, setEntering] = useState<string | null>(null)
+  const next = entering ?? src
+  const frames = next === shown ? [shown] : [shown, next]
+
+  return <>{frames.map(url => (
+    <Image key={`${frame + Number(url !== shown)}-${url}`} src={url} alt={url === shown ? title : ''}
+      fill loading="eager" draggable={false} unoptimized={original}
+      sizes={original ? undefined : '(max-width: 760px) 100vw, 52vw'}
+      className={url === shown ? g.current : url === entering ? g.incoming : g.waiting}
+      onLoad={({ currentTarget: img }) => {
+        if (!img.isConnected) return
+        if (original && img.naturalHeight) {
+          img.parentElement?.style.setProperty('--ratio', String(img.naturalWidth / img.naturalHeight))
+        }
+        if (url !== shown) setEntering(url)
+      }}
+      onAnimationEnd={event => {
+        if (event.target !== event.currentTarget || url !== entering) return
+        setFrame({ shown: url, frame: frame + 1 })
+        setEntering(null)
+      }}
+    />
+  ))}</>
+}
+
+function useSwipe(onStep: (step: number) => void) {
+  const start = useRef<{ x: number; y: number } | null>(null)
+  return {
+    onTouchStart(e: TouchEvent) {
+      const touch = e.touches[0]
+      start.current = e.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null
+    },
+    onTouchEnd(e: TouchEvent) {
+      if (!start.current) return
+      const dx = e.changedTouches[0].clientX - start.current.x
+      const dy = e.changedTouches[0].clientY - start.current.y
+      start.current = null
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) onStep(dx < 0 ? 1 : -1)
+    },
+  }
+}
+
+function Arrows({ step }: { step: (direction: number) => void }) {
+  return <div className={g.arrows}>
+    <button type="button" aria-label="Предыдущее фото" onClick={() => step(-1)}><ChevronLeft /></button>
+    <button type="button" aria-label="Следующее фото" onClick={() => step(1)}><ChevronRight /></button>
+  </div>
+}
+
+export function Gallery({ images, title, discount, bestseller }: GalleryProps) {
+  const [index, setIndex] = useState(0)
+  const [open, setOpen] = useState(false)
+  const thumbs = useRef<HTMLDivElement>(null)
+  const many = images.length > 1
+
+  function select(i: number) {
+    const next = (i + images.length) % images.length
+    setIndex(next)
+    const list = thumbs.current
+    const thumb = list?.children[next] as HTMLElement | undefined
+    if (list && thumb) list.scrollTop = thumb.offsetTop - list.clientHeight / 2 + thumb.clientHeight / 2
+  }
+  function step(direction: number) { select(index + direction) }
+  const swipe = useSwipe(step)
+
+  return <>
+    <div className={s.gallery} onKeyDown={e => {
+      if (e.key === 'ArrowLeft') step(-1)
+      if (e.key === 'ArrowRight') step(1)
+    }}>
+      {many && <div className={s.thumbs} style={{ position: 'relative' }} ref={thumbs}>
+        {images.map((src, i) => <button key={src} aria-label={`Фото ${i + 1}`}
+          aria-pressed={index === i} onClick={() => select(i)}>
+          <Image src={src} width={96} height={96} alt="" />
+        </button>)}
+      </div>}
+      <div className={s.stage}>
+        <button type="button" className={g.openPhoto} aria-haspopup="dialog"
+          aria-label={`Увеличить фото: ${title}`} onClick={() => setOpen(true)} {...swipe}>
+          <Crossfade src={images[index]} title={title} />
+          <Maximize2 size={18} aria-hidden="true" />
+        </button>
+        <div className={s.labels} style={{ pointerEvents: 'none' }}>
+          {discount > 0 && <span>−{discount}%</span>}
+          {bestseller && 'Бестселлер'}
+        </div>
+        {many && <Arrows step={step} />}
+      </div>
+      {many && <div className={s.dots}>
+        {images.map((src, i) => <button key={src} aria-label={`Показать фото ${i + 1}`}
+          aria-pressed={index === i} onClick={() => select(i)} />)}
+      </div>}
+    </div>
+    {open && <PhotoViewer images={images} title={title} index={index} select={select}
+      onClose={() => setOpen(false)} />}
+  </>
+}
+
+type ViewerProps = Pick<GalleryProps, 'images' | 'title'> & {
+  index: number
+  select: (i: number) => void
+  onClose: () => void
+}
+
+function PhotoViewer({ images, title, index, select, onClose }: ViewerProps) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const strip = useRef<HTMLDivElement>(null)
+  const frame = useRef<HTMLDivElement>(null)
+  const drag = useRef<{ x: number; y: number; left: number; top: number } | null>(null)
+  const moved = useRef(false)
+  const [zoom, setZoom] = useState(false)
+  const many = images.length > 1
+  const zoomLabel = zoom ? 'Вернуть исходный размер' : 'Увеличить вдвое'
+
+  useEffect(() => {
+    dialog.current?.showModal()
+  }, [])
+
+  useEffect(() => {
+    const list = strip.current
+    const thumb = list?.children[index] as HTMLElement | undefined
+    if (list && thumb) list.scrollLeft = thumb.offsetLeft - list.clientWidth / 2 + thumb.clientWidth / 2
+  }, [index])
+
+  function show(i: number) {
+    setZoom(false)
+    select(i)
+  }
+  function step(direction: number) { show(index + direction) }
+  const swipe = useSwipe(step)
+
+  function toggleZoom(x?: number, y?: number) {
+    const box = frame.current
+    if (!box) return
+    const rect = box.getBoundingClientRect()
+    const left = x === undefined ? rect.width / 2 : x - rect.left
+    const top = y === undefined ? rect.height / 2 : y - rect.top
+    setZoom(!zoom)
+    requestAnimationFrame(() => {
+      box.scrollLeft = zoom ? 0 : (box.scrollWidth - rect.width) / 2 + 2 * (left - rect.width / 2)
+      box.scrollTop = zoom ? 0 : (box.scrollHeight - rect.height) / 2 + 2 * (top - rect.height / 2)
+    })
+  }
+
+  return <dialog ref={dialog} className={g.viewer} aria-label={`Фотографии: ${title}`}
+    onClose={onClose}
+    onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}
+    onKeyDown={e => {
+      if (!many || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return
+      e.preventDefault()
+      step(e.key === 'ArrowRight' ? 1 : -1)
+    }}>
+    <div className={g.panel}>
+      <div className={g.bar}>
+        <span className={g.name}>{title}</span>
+        {many && <span className={g.counter} aria-live="polite">{index + 1} / {images.length}</span>}
+        <button type="button" aria-label={zoomLabel} title={zoomLabel} onClick={() => toggleZoom()}>
+          {zoom ? <ZoomOut /> : <ZoomIn />}
+        </button>
+        <button type="button" aria-label="Закрыть" onClick={() => dialog.current?.close()}><X /></button>
+      </div>
+      <div className={g.canvas}>
+        <div className={g.frame} ref={frame} data-zoom={zoom} {...(zoom ? {} : swipe)}>
+          <button type="button" className={g.photo} aria-label={zoomLabel} tabIndex={-1}
+            onPointerDown={e => {
+              moved.current = false
+              const box = frame.current
+              if (!box || !zoom || e.pointerType !== 'mouse' || e.button !== 0) return
+              e.currentTarget.setPointerCapture(e.pointerId)
+              drag.current = { x: e.clientX, y: e.clientY, left: box.scrollLeft, top: box.scrollTop }
+            }}
+            onPointerMove={e => {
+              const from = drag.current
+              const box = frame.current
+              if (!from || !box) return
+              const dx = from.x - e.clientX
+              const dy = from.y - e.clientY
+              if (Math.hypot(dx, dy) > 4) moved.current = true
+              box.scrollLeft = from.left + dx
+              box.scrollTop = from.top + dy
+            }}
+            onLostPointerCapture={() => { drag.current = null }}
+            onClick={e => { if (!moved.current) toggleZoom(e.clientX, e.clientY) }}>
+            <Crossfade src={images[index]} title={title} original />
+          </button>
+        </div>
+        {many && <Arrows step={step} />}
+      </div>
+      {many && <div className={g.strip} ref={strip}>
+        {images.map((src, i) => (
+          <button key={src} type="button" aria-label={`Фото ${i + 1}`} aria-pressed={index === i}
+            onClick={() => show(i)}>
+            <Image src={src} width={100} height={100} alt="" />
+          </button>
+        ))}
+      </div>}
+    </div>
+  </dialog>
+}
+
+type OptionsProps = { volumes: { label: string; price: number }[]; price: number; shades: string[] }
+
+export function Options({ volumes, price, shades }: OptionsProps) {
+  const [volume, setVolume] = useState(0)
+  const [shade, setShade] = useState(0)
+  return <>
+    {volumes.length > 0 && <div className={s.options} role="group" aria-label="Объём">
+      {volumes.map(({ label }, i) => <button key={label} aria-pressed={volume === i}
+        onClick={() => setVolume(i)}>{label}</button>)}
+    </div>}
+    {shades.length > 0 && <div className={s.options} role="group" aria-label="Варианты">
+      {shades.map((label, i) => <button key={label} aria-pressed={shade === i}
+        onClick={() => setShade(i)}>{label}</button>)}
+    </div>}
+    <div className={s.price} aria-live="polite">{formatPrice(volumes[volume]?.price ?? price)}</div>
+  </>
+}
+
+export function Shelf({ children, count }: { children: ReactNode; count: number }) {
+  const track = useRef<HTMLDivElement>(null)
+  function move(direction: number) {
+    const row = track.current
+    if (!row || !row.firstElementChild) return
+    const max = row.scrollWidth - row.clientWidth
+    const target = row.scrollLeft + direction * row.firstElementChild.getBoundingClientRect().width
+    row.scrollLeft = direction > 0 && row.scrollLeft >= max - 1 ? 0
+      : direction < 0 && row.scrollLeft <= 1 ? max : target
+  }
+  return <section className={s.related} aria-label="Похожие товары">
+    <h2>Похожие товары</h2>
+    <div className={s.shelf} data-count={Math.min(6, count)}>
+      <button aria-label="Предыдущие товары" onClick={() => move(-1)}><ChevronLeft /></button>
+      <div className={s.track} ref={track}>{children}</div>
+      <button aria-label="Следующие товары" onClick={() => move(1)}><ChevronRight /></button>
+    </div>
+  </section>
+}

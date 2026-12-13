@@ -1,10 +1,10 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { AlignLeft, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
-import { formatNumber, plural, sections, type Product } from '@/lib/catalog'
+import { AlignLeft, ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
+import { sections, type Product } from '@/lib/catalog'
 import { CatalogFilters, defaultFilters } from './catalog-filters'
-import { ProductCard, ProductDialog } from './product-card'
+import { ProductCard } from './product-card'
 
 const sortOptions = [
   ['recommended', 'Рекомендации'],
@@ -42,30 +42,41 @@ function SectionNavigation({ active, onChange }: { active: string; onChange: (se
   )
 }
 
+function normalize(text: string) {
+  return text.toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+}
+
 export function Catalog({ products }: { products: Product[] }) {
+  const [query, setQuery] = useState('')
+  const searchInput = useRef<HTMLInputElement>(null)
   const [section, setSection] = useState(sections[0])
   const [sort, setSort] = useState<Sort>('recommended')
   const [filters, setFilters] = useState(defaultFilters)
   const [favorites, setFavorites] = useState<string[]>([])
   const [onlyFavorites, setOnlyFavorites] = useState(false)
-  const [activeProduct, setActiveProduct] = useState<Product | null>(null)
 
   const brands = [...new Set(products.map(product => product.brand))]
   const categories = [...new Set(products.map(product => product.category))]
-  const visibleProducts = products.filter(product => (
-    (section === 'Все' || product.sections.includes(section)) &&
-    (!filters.brands.length || filters.brands.includes(product.brand)) &&
-    (!filters.categories.length || filters.categories.includes(product.category)) &&
-    (!filters.min || product.price >= Number(filters.min)) &&
-    (!filters.max || product.price <= Number(filters.max)) &&
-    (!onlyFavorites || favorites.includes(product.id))
-  ))
+  const words = normalize(query).split(' ').filter(Boolean)
+  const visibleProducts = products.filter(product => {
+    if (words.length) {
+      const text = normalize([product.title, product.brand, product.category, ...product.sections].join(' '))
+      if (!words.every(word => text.includes(word))) return false
+    }
+    return (
+      (section === 'Все' || product.sections.includes(section)) &&
+      (!filters.brands.length || filters.brands.includes(product.brand)) &&
+      (!filters.categories.length || filters.categories.includes(product.category)) &&
+      (!filters.min || product.price >= Number(filters.min)) &&
+      (!filters.max || product.price <= Number(filters.max)) &&
+      (!onlyFavorites || favorites.includes(product.id))
+    )
+  })
 
   if (sort === 'price-up') visibleProducts.sort((a, b) => a.price - b.price)
   if (sort === 'price-down') visibleProducts.sort((a, b) => b.price - a.price)
   if (sort === 'name') visibleProducts.sort((a, b) => a.title.localeCompare(b.title, 'ru'))
 
-  const stock = visibleProducts.length
   const activeSortLabel = sortOptions.find(([value]) => value === sort)?.[1]
 
   function toggleFavorite(id: string) {
@@ -73,6 +84,7 @@ export function Catalog({ products }: { products: Product[] }) {
   }
 
   function reset() {
+    setQuery('')
     setSection(sections[0])
     setFilters(defaultFilters)
     setOnlyFavorites(false)
@@ -83,7 +95,23 @@ export function Catalog({ products }: { products: Product[] }) {
       <header className="catalog-header">
         <div className="catalog-intro">
           <h1>Каталог</h1>
-          <p className="stock-count" aria-live="polite"><span>{formatNumber(stock)}</span> {plural(stock, 'товар', 'товара', 'товаров')} в наличии</p>
+          <div className="catalog-search" role="search">
+            <Search size={19} strokeWidth={1.8} aria-hidden="true" />
+            <input ref={searchInput} type="search" aria-label="Поиск по каталогу"
+              placeholder="Поиск по каталогу..." value={query} autoComplete="off"
+              onChange={event => setQuery(event.target.value)}
+              onKeyDown={event => { if (event.key === 'Escape') setQuery('') }}
+            />
+            {query && (
+              <button type="button" aria-label="Очистить поиск" onClick={() => {
+                setQuery('')
+                searchInput.current?.focus()
+              }}>
+                <X size={17} aria-hidden="true" />
+              </button>
+            )}
+            <span className="sr-only" role="status">Найдено товаров: {visibleProducts.length}</span>
+          </div>
         </div>
         <SectionNavigation active={section} onChange={setSection} />
       </header>
@@ -104,19 +132,18 @@ export function Catalog({ products }: { products: Product[] }) {
           {visibleProducts.length ? (
             <div className="product-grid">
               {visibleProducts.map((product, index) => (
-                <ProductCard key={product.id} product={product} priority={index === 0} favorite={favorites.includes(product.id)} onFavorite={() => toggleFavorite(product.id)} onOpen={() => setActiveProduct(product)} />
+                <ProductCard key={product.id} product={product} priority={index === 0} favorite={favorites.includes(product.id)} onFavorite={() => toggleFavorite(product.id)} />
               ))}
             </div>
           ) : (
             <div className="catalog-empty">
               <h3>Товары не найдены</h3>
-              <p>Попробуйте изменить фильтры или выбрать другой раздел.</p>
+              <p>Попробуйте изменить запрос, фильтры или выбрать другой раздел.</p>
               <button type="button" className="reset-link" onClick={reset}>Показать все средства</button>
             </div>
           )}
         </section>
       </div>
-      {activeProduct && <ProductDialog product={activeProduct} favorite={favorites.includes(activeProduct.id)} onFavorite={() => toggleFavorite(activeProduct.id)} onClose={() => setActiveProduct(null)} />}
     </main>
   )
 }

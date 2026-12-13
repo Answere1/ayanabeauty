@@ -1,6 +1,5 @@
 import HomeClient from './home-client'
 import { getCatalogProducts } from '@/lib/products'
-import { formatPrice } from '@/lib/catalog'
 
 const featuredIds = [
   'lipstick',
@@ -21,9 +20,7 @@ export default async function Page() {
     return [{
       id: product.id,
       name: product.title,
-      description: product.description,
       image: product.image,
-      price: formatPrice(product.price),
     }]
   })
 

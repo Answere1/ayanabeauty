@@ -3,7 +3,7 @@
 import Header from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import Image from 'next/image';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Inter } from 'next/font/google'
 import Link from 'next/link'
 
@@ -19,19 +19,12 @@ const banners = [
 type HomeProduct = {
     id: string
     name: string
-    description: string
     image: string
-    price: string
 }
 
 
 
-type Detail = HomeProduct | 'deal' | 'cell' | 'catalog' | 'journal' | 'about'
-
-
 export default function HomeClient({ products }: { products: HomeProduct[] }) {
-    const [detail, setDetail] = useState<Detail | null>(null);
-    const modal = useRef<HTMLDialogElement>(null);
     const [bannerIndex, setBannerIndex] = useState(0)
     const banner = banners[bannerIndex]
 
@@ -41,19 +34,13 @@ export default function HomeClient({ products }: { products: HomeProduct[] }) {
 
 
 
-    function open(item: Detail) {
-        setDetail(item);
-        if (!modal.current?.open) modal.current?.showModal();
-        modal.current?.querySelector('button')?.focus();
-    }
-
     return (
         <>
             <div className="announcement"></div>
             <Header />
             <main>
                 <div className="home-banner" role="region" aria-label="Коллекции AYANA">
-                    <img src={banner.src} alt={banner.alt} fetchPriority="high" />
+                    <Image src={banner.src} alt={banner.alt} width={1774} height={887} sizes="(max-width: 1200px) 100vw, 1140px" loading="eager" />
 
                     {banners.length > 1 && (
                         <>
@@ -79,11 +66,11 @@ export default function HomeClient({ products }: { products: HomeProduct[] }) {
                 </div>
                 <section id="care">
                     <div className="section-title"><h2>Ваш базовый уход</h2>
-                        <a className="line" href="/catalog">Весь каталог </a>
+                        <Link className="line" href="/catalog">Весь каталог</Link>
                     </div>
                     <div className="grid">
                         {products.map(item => (
-                            <button className={inter.className} key={item.id} onClick={() => open(item)}>
+                            <Link className={inter.className} key={item.id} href={`/catalog/${item.id}`} style={{ textAlign: "center" }}>
                                 <span
                                     style={{
                                         display: 'block',
@@ -102,7 +89,7 @@ export default function HomeClient({ products }: { products: HomeProduct[] }) {
                                     />
                                 </span>
                                 <strong>{item.name}</strong>
-                            </button>
+                            </Link>
                         ))}
                     </div>
                 </section>

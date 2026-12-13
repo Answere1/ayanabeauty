@@ -1,0 +1,242 @@
+/* Сохраняем размеры основной фотографии, заданные в product.module.css. */
+button.openPhoto[aria-haspopup="dialog"] {
+  position: absolute;
+  inset: 0;
+  transform: none;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+.openPhoto svg {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+}
+
+:global(html):has(.viewer[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: white;
+  color: #24231f;
+  width: min(94vw, 1120px);
+  height: 92dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.viewer::backdrop {
+  background: rgb(20 18 15 / 65%);
+}
+
+.panel {
+  display: grid;
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 18px 16px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  padding: 8px 0 8px 10px;
+  gap: 5px;
+  font-size: 15px;
+}
+
+.name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-right: auto;
+}
+
+.counter {
+  font-size: 13px;
+  white-space: nowrap;
+  color: #615e56;
+  margin: 0 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar button,
+.canvas .arrows button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 90%);
+}
+
+.viewer svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.5;
+}
+
+.viewer button:focus-visible {
+  outline: 2px solid #86692c;
+  outline-offset: -2px;
+}
+
+.canvas {
+  position: relative;
+}
+
+.frame {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+
+.photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+  user-select: none;
+}
+
+.photo img,
+.strip img {
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.frame[data-zoom=true] {
+  overflow: auto;
+  scrollbar-width: none;
+  touch-action: auto;
+  overscroll-behavior: contain;
+}
+
+.frame[data-zoom=true] .photo {
+  width: 200%;
+  height: 200%;
+  width: clamp(100%, 200cqh * var(--ratio, 1), 200%);
+  height: clamp(100%, 200cqw / var(--ratio, 1), 200%);
+  cursor: grab;
+}
+
+.frame[data-zoom=true] .photo:active {
+  cursor: grabbing;
+}
+
+.canvas .arrows button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid #e6e3dd;
+}
+
+.canvas .arrows button:first-child {
+  left: 0;
+}
+
+.canvas .arrows button:last-child {
+  right: 0;
+}
+
+.strip {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  padding-top: 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  justify-content: safe center;
+}
+
+.strip button {
+  width: clamp(48px, 8dvh, 78px);
+  aspect-ratio: 1;
+  flex: none;
+  border: 1px solid #e5e2dc;
+  padding: 3px;
+}
+
+.strip img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.strip button[aria-pressed=true] {
+  border-color: #896f39;
+}
+
+@media (max-width: 700px),
+(max-height: 500px) {
+  .viewer {
+    width: 100%;
+    height: 100dvh;
+  }
+
+  .panel {
+    padding: env(safe-area-inset-top) 6px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .bar {
+    padding: 4px 0 4px 10px;
+    font-size: 14px;
+    gap: 0;
+  }
+
+  .counter {
+    margin: 0 6px;
+  }
+}
+
+@media (max-height: 430px) {
+  .strip {
+    display: none;
+  }
+}
+
+/* Непрозрачный фон слоя скрывает старый товар даже у прозрачных WebP. */
+.current,
+.waiting,
+.incoming {
+  background: #fff;
+  pointer-events: none;
+}
+
+.waiting {
+  opacity: 0;
+}
+
+.incoming {
+  animation: crossfade 450ms ease-in-out both;
+}
+
+@keyframes crossfade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .incoming {
+    animation-duration: 1ms;
+  }
+}

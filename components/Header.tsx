@@ -16,7 +16,7 @@ export default function Header() {
       <nav className="header-nav" aria-label="Основная навигация">
         <div className="header-links">
           <a href="/catalog">Каталог</a>
-          <a href="#care">Уход за лицом</a>
+          <a href="/">Главная</a>
         </div>
 
         <Link className="wordmark" href="/" aria-label="AYANA home"><Image src="/img/ayanalogo2.png" alt="ayana" width={100} height={50} style={{
@@ -26,7 +26,7 @@ export default function Header() {
         /></Link>
 
         <div className="header-links1">
-          <a href="/catalog">Контакты</a>
+          <a href="/about">Контакты</a>
           <a href="/about">О нас</a>
         </div>
       </nav>
