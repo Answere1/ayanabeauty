@@ -1,9 +1,9 @@
+import JsonLd from '@/components/JsonLd'
+import { productMetadata, productSchema } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Inter } from 'next/font/google'
-import Header from '@/components/Header'
-import { Footer } from '@/components/Footer'
 import { getPublishedProducts } from '@/lib/products'
 import { catalogUrl, formatPrice } from '@/lib/catalog'
 import { Gallery, Options, Shelf } from './product-controls'
@@ -27,10 +27,7 @@ async function findProduct(params: Props['params']) {
 
 export async function generateMetadata({ params }: Props) {
   const { product } = await findProduct(params)
-  return {
-    title: `${product.title} — ${product.brand} | AYANA`,
-    description: product.description || `${product.brand} — ${product.title}`,
-  }
+  return productMetadata(product)
 }
 
 function relatedTo(current: Product, products: Product[]) {
@@ -48,8 +45,7 @@ export default async function ProductPage({ params }: Props) {
     ? Math.round(100 * (1 - p.price / p.oldPrice)) : 0
 
   return <>
-    <div className="announcement" id="top" />
-    <Header />
+    <JsonLd data={productSchema(p)} />
     <main className={`${s.page} ${inter.className}`}>
       <nav className={s.crumbs} aria-label="Хлебные крошки">
         <Link href="/catalog">Каталог</Link>
@@ -106,6 +102,5 @@ export default async function ProductPage({ params }: Props) {
         ))}
       </Shelf>}
     </main>
-    <Footer />
   </>
 }

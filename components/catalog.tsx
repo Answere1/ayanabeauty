@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { Suspense, useRef, useState } from 'react'
 import { AlignLeft, ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
@@ -49,16 +48,27 @@ function normalize(text: string) {
   return text.toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 }
 
-export function Catalog({ products }: { products: Product[] }) {
-  return <Suspense fallback={<main className="catalog-shell" role="status">Загрузка каталога…</main>}>
-    <CatalogContent products={products} />
-  </Suspense>
+type CatalogProps = { products: Product[] }
+type SearchParams = Pick<URLSearchParams, 'get' | 'getAll'>
+
+export function Catalog({ products }: CatalogProps) {
+  const unfiltered = <CatalogContent products={products} params={new URLSearchParams()} />
+  return (
+    <Suspense fallback={unfiltered}>
+      <CatalogFromUrl products={products} />
+    </Suspense>
+  )
 }
 
-function CatalogContent({ products }: { products: Product[] }) {
+function CatalogFromUrl({ products }: CatalogProps) {
   const params = useSearchParams()
+  return <CatalogContent products={products} params={params} />
+}
+
+function CatalogContent({ products, params }: CatalogProps & { params: SearchParams }) {
   const available = sections.filter(name => name === 'Все' || products.some(p => p.sections.includes(name)))
   const section = available.find(name => name === params.get('section')) ?? 'Все'
+
 
   function navigate(
     name: string,

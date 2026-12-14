@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link"
 
 export function Footer() {
     return (
@@ -12,10 +13,10 @@ export function Footer() {
                              />
             </a>
             <div className="footer-links">
-                <a href="/">Главная</a>
-                <a href="/catalog">Каталог</a>
-                <a href="/contacts">Контакты</a>
-                <a href="/about">О нас</a>
+                <Link href="/">Главная</Link>
+                <Link href="/catalog">Каталог</Link>
+                <Link href="/contacts">Контакты</Link>
+                <Link href="/about">О нас</Link>
             </div>
             <p>© 2026 AYANA</p>
         </footer>

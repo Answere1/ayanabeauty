@@ -1,16 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from '@/lib/seo'
 import Image from "next/image";
 import Link from "next/link";
-import Header from '@/components/Header';
-import { Footer } from "@/components/Footer";
 import  Googlemap  from "@/components/Googlemap";
 import "./contacts.css";
 
-export const metadata: Metadata = {
-    title: "О нас и контакты — AYANA",
-    description: "О бренде AYANA. Свяжитесь с нами, чтобы выбрать украшение и узнать подробности.",
-};
-
+export const metadata = pageMetadata(
+  '/contacts',
+  'Контакты AYANA Beauty в Астане — адрес и WhatsApp',
+  'Свяжитесь с AYANA Beauty в Астане по WhatsApp или электронной почте. Адрес на проспекте Туран, 55/4 и карта проезда.',
+)
 
 const contacts = {
     whatsappNumber: "+7 700 509 6169", 
@@ -34,7 +32,7 @@ function ContactIcon({ name }: { name: "whatsapp" | "instagram" | "email" | "mee
 
 export default function AboutPage() {
     const phone = contacts.whatsappNumber.replace(/\D/g, "");
-    const whatsapp = phone ? `https://wa.me/${phone}?text=${encodeURIComponent("Здравствуйте! Хочу узнать подробнее об украшениях AYANA.")}` : "";
+    const whatsapp = phone ? `https://wa.me/${phone}?text=${encodeURIComponent("Здравствуйте! Хочу узнать подробнее о товарах AYANA Beauty.")}` : "";
     const email = contacts.email.trim();
     const instagram = contacts.instagramUrl.trim();
     const rows = [
@@ -45,14 +43,12 @@ export default function AboutPage() {
     ];
 
     return <>
-        <div className="announcement"></div>
-        <Header />
         <main className="ayana-about-page" id="top">
             <section className="ayana-about-intro" id="story" aria-labelledby="ayana-about-title">
                 <div className="ayana-about-copy">
-                    <h1 id="ayana-about-title">AYANA —<br />близкое становится драгоценным</h1>
+                    <h1 id="ayana-about-title">Контакты AYANA Beauty</h1>
                     <p>Авторский проект основательницы Анели Исмагамбетовы.</p>
-                    <p>AYANA - это магазин сочетающие в себе косметику, уход и ювелирные изделия.</p>
+                    <p>В AYANA можно выбрать уходовую косметику, парфюмерию и ювелирные изделия.</p>
                     <Link className="ayana-about-catalog-link" href="/catalog">Наш каталог<span aria-hidden="true">→</span></Link>
                 </div>
                 <div className="ayana-about-photo">
@@ -64,7 +60,7 @@ export default function AboutPage() {
                 <span id="appointment" className="ayana-about-anchor" aria-hidden="true" />
                 <div className="ayana-about-invitation">
                 <div className="ayana-about-photo1">
-                    <Googlemap src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1252.4155355009125!2d71.39914783509286!3d51.11157688280229!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sru!2skz!4v1795170762515!5m2!1sru!2skz"/>
+                    <Googlemap/>
                 </div>
                 </div>
                 <div className="ayana-about-contact-list">
@@ -75,6 +71,5 @@ export default function AboutPage() {
                 </div>
             </section>
         </main>
-        <Footer />
     </>;
 }

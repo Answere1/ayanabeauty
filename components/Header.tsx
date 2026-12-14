@@ -15,8 +15,8 @@ export default function Header() {
     <header className={`site-header ${inter.variable}`}>
       <nav className="header-nav" aria-label="Основная навигация">
         <div className="header-links">
-          <a href="/catalog">Каталог</a>
-          <a href="/">Главная</a>
+          <Link href="/catalog">Каталог</Link>
+          <Link href="/">Главная</Link>
         </div>
 
         <Link className="wordmark" href="/" aria-label="AYANA home"><Image src="/img/ayanalogo2.png" alt="ayana" width={100} height={50} style={{
@@ -26,8 +26,8 @@ export default function Header() {
         /></Link>
 
         <div className="header-links1">
-          <a href="/contacts">Контакты</a>
-          <a href="/about">О нас</a>
+          <Link href="/contacts">Контакты</Link>
+          <Link href="/about">О нас</Link>
         </div>
       </nav>
     </header>

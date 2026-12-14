@@ -281,6 +281,9 @@
 }
 
 .shelf {
+  --track-padding: 24px;
+  --card-padding: 14px;
+  --photo-height: clamp(192px, 13vw, 252px);
   position: relative;
 }
 
@@ -316,7 +319,7 @@
 .track img {
   width: 100%;
   object-fit: contain;
-  height: clamp(192px, 13vw, 252px);
+  height: var(--photo-height);
   margin-bottom: 5px;
 }
 
@@ -425,19 +428,19 @@
   }
 
   .shelf button {
-    top: 56px;
+    top: calc(var(--track-padding) + var(--card-padding) + var(--photo-height) / 2);
     width: 30px;
   }
 }
 
 
 .track {
-  padding: 24px 0;
+  padding: var(--track-padding) 0;
 }
 
 .track a {
   position: relative;
-  padding: 14px;
+  padding: var(--card-padding);
   background: #fff;
   border-radius: 0;
   transition: box-shadow 0.3s ease,

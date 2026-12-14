@@ -1,7 +1,6 @@
 'use client';
 
-import Header from '@/components/Header';
-import { Footer } from '@/components/Footer';
+
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef, useState } from 'react';
@@ -59,8 +58,6 @@ export default function HomeClient({ products }: { products: HomeProduct[] }) {
 
     return (
         <>
-            <div className="announcement"></div>
-            <Header />
             <main>
                 <div className="home-banner" role="region" aria-label="Коллекции AYANA">
                     <div className="banner-window"
@@ -187,7 +184,6 @@ export default function HomeClient({ products }: { products: HomeProduct[] }) {
                     </article>
                 </section>
             </main>
-            <Footer />
         </>
     );
 }
