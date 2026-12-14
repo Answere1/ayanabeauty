@@ -131,7 +131,7 @@
 }
 
 .catalog-shell .round-button {
-  display: grid;
+  display: none;
   flex: none;
   width: 36px;
   height: 36px;
@@ -409,7 +409,7 @@
 .catalog-shell .product-brand,
 .catalog-shell .product-variants {
   color: var(--muted-foreground);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 16px;
 }
 
@@ -439,7 +439,7 @@
 }
 
 .catalog-shell .product-price {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 650;
   line-height: 22px;
 }
@@ -549,6 +549,7 @@
   .catalog-shell .product-dialog-content {
     flex-direction: row;
   }
+
 
   .catalog-shell .product-dialog-content>img {
     width: 42%;
@@ -663,7 +664,7 @@
   background: #fff;
   border-radius: 0;
   transition: box-shadow 0.3s ease,
-              transform 0.3s ease;
+    transform 0.3s ease;
 }
 
 @media (hover: hover) {
@@ -735,5 +736,22 @@
 
   .catalog-shell .catalog-search {
     width: 100%;
+  }
+
+  .catalog-shell .section-link {
+    font-size: 10px;
+  }
+
+  .catalog-shell .round-button {
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+
+    .catalog-shell .section-link,
+    .catalog-shell .section-link:hover,
+    .catalog-shell .section-link[aria-pressed="true"] {
+      text-decoration: none;
+
+    }
   }
 }

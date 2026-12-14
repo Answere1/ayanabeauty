@@ -26,7 +26,7 @@ export default function Header() {
         /></Link>
 
         <div className="header-links1">
-          <a href="/about">Контакты</a>
+          <a href="/contacts">Контакты</a>
           <a href="/about">О нас</a>
         </div>
       </nav>

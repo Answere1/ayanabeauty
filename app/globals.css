@@ -266,7 +266,7 @@ article:nth-child(2) img {
     grid-row: 1
 }
 
-#brands > article:nth-child(2) > div {
+#brands>article:nth-child(2)>div {
     grid-column: 1;
     grid-row: 1;
     padding-left: 9%
@@ -341,34 +341,39 @@ dialog p {
 }
 
 .home-banner {
-  position: relative;
+    position: relative;
 }
 
 .home-banner img {
-  display: block;
-  width: 100%;
-  height: auto;
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .home-banner .banner-arrow {
-  position: absolute;
-  top: 90%;
-  transform: translateY(-40%);
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: 0;
-  border-radius: 60%;
-  background: #ffffffcc;
-  color: #454545cc;
-  font: 22px/1 Arial, sans-serif;
-  cursor: pointer;
+    position: absolute;
+    top: 90%;
+    transform: translateY(-40%);
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 60%;
+    background: #ffffffcc;
+    color: #454545cc;
+    font: 22px/1 Arial, sans-serif;
+    cursor: pointer;
 }
 
-.home-banner .banner-arrow-prev { left: 12px; }
-.home-banner .banner-arrow-next { right: 12px; }
+.home-banner .banner-arrow-prev {
+    left: 12px;
+}
+
+.home-banner .banner-arrow-next {
+    right: 12px;
+}
 
 .catalog-item {
     display: flex;
@@ -388,11 +393,11 @@ dialog p {
 }
 
 #brands .brand-dearirean {
-  color: #895C3B; 
+    color: #895C3B;
 }
 
 #brands .brand-cell29 {
-  color: #001E8A; 
+    color: #001E8A;
 }
 
 
@@ -506,19 +511,15 @@ dialog p {
         display: none;
     }
 
-        .header-nav .header-links1 {
+    .header-nav .header-links1 {
         display: none;
     }
 
     .header-nav .header-logo {
         font-size: 26px;
     }
-    .site-footer {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        gap: 28px;
-        padding: 42px 7% 25px
-    }
+
+
 
     .footer-mark,
     .footer-mark span {
@@ -531,9 +532,8 @@ dialog p {
         gap: 16px 24px
     }
 
-    .site-footer>p {
-        text-align: center;
-        margin: 0
+    .site-footer {
+        display: none;
     }
 }
 
@@ -587,7 +587,7 @@ article img {
 }
 
 .header-nav {
-    font-family:'Times New Roman', Times, serif
+    font-family: 'Times New Roman', Times, serif
 }
 
 @media (max-width: 700px) {
@@ -625,26 +625,225 @@ article img {
 .site-header .header-nav,
 .site-header .header-nav a,
 .site-header .header-nav button {
-  font-family: var(--font-header), Arial, sans-serif;
+    font-family: var(--font-header), Arial, sans-serif;
 }
 
 
 #care .product strong {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 18px;
-  font-weight: 300;
-  line-height: 1.3;
-  margin-top: 44px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.3;
+    margin-top: 44px;
 }
 
 #care .product .home-product-photo {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 245 / 234;
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 245 / 234;
 }
 
 #care .home-product-photo img {
-  object-fit: contain;
-  object-position: center;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Нижняя навигация AYANA */
+.mobile-nav {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    html {
+        --mobile-nav-height: 68px;
+        --mobile-nav-space: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px));
+        scroll-padding-bottom: var(--mobile-nav-space);
+    }
+
+    body {
+        padding-bottom: var(--mobile-nav-space);
+    }
+
+    #care .grid>a {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .mobile-nav {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 100;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        margin: 0;
+        min-height: var(--mobile-nav-space);
+        padding: 0 max(8px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(8px, env(safe-area-inset-left, 0px));
+        border-top: 1px solid #e6e6e6;
+        background: #fff;
+        color: #161616;
+    }
+
+    .mobile-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        min-height: calc(var(--mobile-nav-height) - 1px);
+        padding: 4px 0 0;
+        font-family: inherit;
+        font-size: 12px;
+        line-height: 1.2;
+        font-weight: 400;
+        text-transform: none;
+        text-decoration: none;
+        letter-spacing: normal;
+    }
+
+    .mobile-nav svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.55;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .mobile-nav a[aria-current] {
+        font-weight: 600;
+    }
+
+    .mobile-nav a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -4px;
+    }
+}
+
+/* AYANA — товары на главной */
+.care-track>a {
+    text-align: center;
+}
+
+.care-photo {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 245 / 234;
+    margin-bottom: 32px;
+}
+
+.care-photo img {
+    object-fit: contain;
+}
+
+.care-arrow {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .care-carousel {
+        position: relative;
+        --care-photo-size: min(60vw, 260px);
+    }
+
+    #care .care-track {
+        display: grid;
+        grid-template-columns: none;
+        grid-auto-columns: 100%;
+        grid-auto-flow: column;
+        gap: 0;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .care-track::-webkit-scrollbar {
+        display: none;
+    }
+
+    .care-track>a {
+        min-width: 0;
+        padding-inline: 44px;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        overflow-wrap: anywhere;
+        outline-offset: -2px;
+    }
+
+    .care-photo {
+        width: min(100%, var(--care-photo-size));
+        height: var(--care-photo-size);
+        aspect-ratio: auto;
+        margin: 0 auto 16px;
+    }
+
+    .care-track strong {
+        display: block;
+        font-size: 15px;
+        line-height: 1.4;
+        text-wrap: balance;
+    }
+
+    .care-arrow {
+        display: grid;
+        place-items: center;
+        position: absolute;
+        top: calc(var(--care-photo-size) / 2);
+        transform: translateY(-50%);
+        width: 44px;
+        height: 48px;
+        color: #141414;
+        touch-action: manipulation;
+    }
+
+    .care-prev {
+        left: 0;
+    }
+
+    .care-next {
+        right: 0;
+    }
+
+    .care-arrow:active {
+        opacity: .5;
+    }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+    .care-track {
+        scroll-behavior: smooth;
+    }
+}
+
+/* AYANA — плавное перелистывание баннеров */
+.banner-window {
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    cursor: grab;
+}
+
+.banner-window:active {
+    cursor: grabbing;
+}
+
+.banner-track {
+    display: flex;
+    transition: transform 450ms ease-in-out;
+}
+
+.banner-track img {
+    flex: 0 0 100%;
+    min-width: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner-track {
+        transition-duration: 1ms;
+    }
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import MobileNav from '@/components/MobileNav';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -8,5 +9,12 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <html lang="ru" data-scroll-behavior="smooth"><body>{children}</body></html>;
+  return (
+    <html lang="ru" data-scroll-behavior="smooth">
+      <body>
+        {children}
+        <MobileNav />
+      </body>
+    </html>
+  );
 }
