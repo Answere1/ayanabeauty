@@ -5,7 +5,7 @@ import { Inter } from 'next/font/google'
 import Header from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { getPublishedProducts } from '@/lib/products'
-import { formatPrice } from '@/lib/catalog'
+import { catalogUrl, formatPrice } from '@/lib/catalog'
 import { Gallery, Options, Shelf } from './product-controls'
 import s from './product.module.css'
 
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 function relatedTo(current: Product, products: Product[]) {
-  const score = (p: Product) => Number(p.category === current.category) * 2
+  const score = (p: Product) => Number(p.sections[0] === current.sections[0]) * 4 + Number(p.category === current.category) * 2
     + Number(p.brand === current.brand)
   return products.filter(p => p.id !== current.id && p.stock > 0 && score(p))
     .sort((a, b) => score(b) - score(a)).slice(0, 12)
@@ -52,9 +52,12 @@ export default async function ProductPage({ params }: Props) {
     <Header />
     <main className={`${s.page} ${inter.className}`}>
       <nav className={s.crumbs} aria-label="Хлебные крошки">
-        <Link href="/">Главная</Link>
         <Link href="/catalog">Каталог</Link>
-        <span>{p.category}</span>
+        <Link href={`/catalog?brand=${encodeURIComponent(p.brand)}`}>
+          {p.brand}
+        </Link>
+        <Link href={catalogUrl(p.sections[0])}>{p.sections[0]}</Link>
+        <Link href={catalogUrl(p.sections[0], [p.category])}>{p.category}</Link>
         <span aria-current="page">{p.title}</span>
       </nav>
       <div className={s.layout}>
@@ -63,6 +66,16 @@ export default async function ProductPage({ params }: Props) {
           <div className={s.brand}>{p.brand}</div>
           <h1>{p.title}</h1>
           <Options key={p.id} price={p.price} volumes={p.volumes} shades={p.shades} />
+          <a
+            className={s.whatsapp}
+            href={`https://wa.me/77005096169?text=${encodeURIComponent(
+              `Здравствуйте! Меня интересует ${p.brand} — ${p.title}. Подскажите, пожалуйста, есть ли товар в наличии?`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Написать в WhatsApp
+          </a>
           {!p.stock && <p>Нет в наличии</p>}
           <details>
             <summary>Описание</summary>

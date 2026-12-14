@@ -163,7 +163,7 @@ export default function HomeClient({ products }: { products: HomeProduct[] }) {
                         <div className={inter.className}>
                             <h2 className="brand-dearirean">Dearlrean</h2>
                             <p>Будьте всегда красивы</p>
-                            <Link href="/catalog" className="line">
+                            <Link href="/catalog?brand=DEARIREAN" className="line">
                                 Смотреть коллекцию
                             </Link>
                         </div>
@@ -180,7 +180,7 @@ export default function HomeClient({ products }: { products: HomeProduct[] }) {
                         <div className={inter.className}>
                             <h2 className="brand-cell29">CELL29</h2>
                             <p>Корейская продукция для заботы о себе.</p>
-                            <Link href="/catalog" className="line">
+                            <Link href="/catalog?brand=CELL29" className="line">
                                 Смотреть коллекцию
                             </Link>
                         </div>

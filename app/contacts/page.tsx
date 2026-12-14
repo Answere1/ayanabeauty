@@ -50,7 +50,6 @@ export default function AboutPage() {
         <main className="ayana-about-page" id="top">
             <section className="ayana-about-intro" id="story" aria-labelledby="ayana-about-title">
                 <div className="ayana-about-copy">
-                    <p className="ayana-about-eyebrow">Контакты</p>
                     <h1 id="ayana-about-title">AYANA —<br />близкое становится драгоценным</h1>
                     <p>Авторский проект основательницы Анели Исмагамбетовы.</p>
                     <p>AYANA - это магазин сочетающие в себе косметику, уход и ювелирные изделия.</p>

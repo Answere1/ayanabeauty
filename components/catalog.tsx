@@ -1,10 +1,13 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
+import { Suspense, useRef, useState } from 'react'
 import { AlignLeft, ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
-import { sections, type Product } from '@/lib/catalog'
-import { CatalogFilters, defaultFilters } from './catalog-filters'
+import { catalogUrl, sections, type Product } from '@/lib/catalog'
+import { CatalogFilters, defaultFilters, type Filters } from './catalog-filters'
 import { ProductCard } from './product-card'
+import { useFavorites } from './use-favorites'
 
 const sortOptions = [
   ['recommended', 'Рекомендации'],
@@ -15,7 +18,7 @@ const sortOptions = [
 
 type Sort = (typeof sortOptions)[number][0]
 
-function SectionNavigation({ active, onChange }: { active: string; onChange: (section: string) => void }) {
+function SectionNavigation({ sections, active, onChange }: { sections: string[]; active: string; onChange: (section: string) => void }) {
   const strip = useRef<HTMLDivElement>(null)
 
   function select(section: string) {
@@ -47,16 +50,67 @@ function normalize(text: string) {
 }
 
 export function Catalog({ products }: { products: Product[] }) {
+  return <Suspense fallback={<main className="catalog-shell" role="status">Загрузка каталога…</main>}>
+    <CatalogContent products={products} />
+  </Suspense>
+}
+
+function CatalogContent({ products }: { products: Product[] }) {
+  const params = useSearchParams()
+  const available = sections.filter(name => name === 'Все' || products.some(p => p.sections.includes(name)))
+  const section = available.find(name => name === params.get('section')) ?? 'Все'
+
+  function navigate(
+    name: string,
+    categories: string[] = [],
+    chosenBrands = activeBrands
+  ) {
+    const target = new URL(
+      catalogUrl(name, categories),
+      window.location.origin
+    )
+
+    for (const brand of chosenBrands) {
+      target.searchParams.append('brand', brand)
+    }
+
+    const url = target.pathname + target.search
+
+    if (url !== location.pathname + location.search) {
+      window.history.pushState(null, '', url)
+    }
+  }
+
   const [query, setQuery] = useState('')
   const searchInput = useRef<HTMLInputElement>(null)
-  const [section, setSection] = useState(sections[0])
   const [sort, setSort] = useState<Sort>('recommended')
-  const [filters, setFilters] = useState(defaultFilters)
-  const [favorites, setFavorites] = useState<string[]>([])
+  const [localFilters, setLocalFilters] = useState(defaultFilters)
+  const { favorites, toggleFavorite } = useFavorites()
   const [onlyFavorites, setOnlyFavorites] = useState(false)
-
   const brands = [...new Set(products.map(product => product.brand))]
-  const categories = [...new Set(products.map(product => product.category))]
+  const activeBrands = brands.filter(brand =>
+    params.getAll('brand').includes(brand)
+  )
+  const categories = [...new Set(products
+    .filter(p => section === 'Все' || p.sections.includes(section))
+    .map(p => p.category))].sort((a, b) => a.localeCompare(b, 'ru'))
+  const selected = params.getAll('category').filter(name => categories.includes(name))
+  const filters = {
+    ...localFilters,
+    brands: activeBrands,
+    categories: selected
+  }
+
+  function setFilters(next: Filters) {
+    setLocalFilters(next)
+
+    if (
+      next.categories !== selected ||
+      next.brands !== activeBrands
+    ) {
+      navigate(section, next.categories, next.brands)
+    }
+  }
   const words = normalize(query).split(' ').filter(Boolean)
   const visibleProducts = products.filter(product => {
     if (words.length) {
@@ -79,20 +133,40 @@ export function Catalog({ products }: { products: Product[] }) {
 
   const activeSortLabel = sortOptions.find(([value]) => value === sort)?.[1]
 
-  function toggleFavorite(id: string) {
-    setFavorites(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id])
-  }
+
 
   function reset() {
     setQuery('')
-    setSection(sections[0])
-    setFilters(defaultFilters)
+    navigate('Все', [], [])
+    setLocalFilters(defaultFilters)
     setOnlyFavorites(false)
   }
 
   return (
     <main className="catalog-shell">
       <header className="catalog-header">
+        <nav className="catalog-crumbs" aria-label="Хлебные крошки">
+          {section === 'Все' && !selected.length && !filters.brands.length
+            ? <span aria-current="page">Каталог</span>
+            : <button type="button" onClick={reset}>Каталог</button>
+          }
+
+          {filters.brands.length > 0 && (
+            <span>{filters.brands.join(', ')}</span>
+          )}
+
+          {section !== 'Все' && (
+            selected.length
+              ? <button type="button" onClick={() => navigate(section)}>
+                {section}
+              </button>
+              : <span aria-current="page">{section}</span>
+          )}
+
+          {selected.length > 0 && (
+            <span aria-current="page">{selected.join(', ')}</span>
+          )}
+        </nav>
         <div className="catalog-intro">
           <h1>Каталог</h1>
           <div className="catalog-search" role="search">
@@ -113,7 +187,7 @@ export function Catalog({ products }: { products: Product[] }) {
             <span className="sr-only" role="status">Найдено товаров: {visibleProducts.length}</span>
           </div>
         </div>
-        <SectionNavigation active={section} onChange={setSection} />
+        <SectionNavigation sections={available} active={section} onChange={navigate} />
       </header>
       <div className="catalog-layout">
         <CatalogFilters brands={brands} categories={categories} filters={filters} onChange={setFilters} favoritesCount={favorites.length} onlyFavorites={onlyFavorites} onFavoritesChange={setOnlyFavorites} />

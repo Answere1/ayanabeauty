@@ -1,12 +1,12 @@
 ---
 title: Essence Lipstick - Ухаживающая помада для губ 
 brand: DEARIREAN
-image: /catalog/lipstick.png
+image: /catalog/lipstick.webp
 price: 12000
 stock: 288
 order: 4
 sections: [Для лица, Уход]
-category: Сыворотки
-description: Мягкая ночная сыворотка с экстрактом сливы. Наносите несколько капель на чистую кожу перед кремом.
+category: Помады
+description: Парфюмированная помада с ухаживающими компонентами для смягчения губ.
 status: published
 ---

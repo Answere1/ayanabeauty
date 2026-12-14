@@ -755,3 +755,26 @@
     }
   }
 }
+/* Хлебные крошки каталога */
+.catalog-shell .catalog-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 6px 0;
+  margin: 0;
+  font: inherit;
+  font-size: clamp(12px, 1vw, 15px);
+  text-align: left;
+}
+.catalog-shell .catalog-crumbs :is(a, button) {
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.catalog-crumbs > * + *::before {
+  content: '•';
+  margin: 0 .75em;
+  color: #161616;
+}
+.catalog-crumbs [aria-current] { color: #707070; }

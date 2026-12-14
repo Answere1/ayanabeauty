@@ -12,7 +12,7 @@ export type Product = {
   shades: string[]
 }
 
-export const sections = ['Все', 'Для лица','Для кожи', 'Для рук', 'Для волос', 'Солнце', 'Уход', 'Парфюмерия', 'Боксы', 'Протоколы', 'Разное' ]
+export const sections = ['Все', 'Для лица','Для тела', 'Для рук', 'Для волос', 'Солнце', 'Уход', 'Парфюмерия', 'Боксы', 'Протоколы', 'Разное' ]
 
 const numberFormat = new Intl.NumberFormat('ru-KZ')
 const pluralRules = new Intl.PluralRules('ru')
@@ -28,4 +28,12 @@ export function formatPrice(price: number) {
 export function plural(number: number, one: string, few: string, many: string) {
   const rule = pluralRules.select(number)
   return rule === 'one' ? one : rule === 'few' ? few : many
+}
+
+
+export function catalogUrl(section: string, categories: string[] = []) {
+  const params = new URLSearchParams()
+  if (section !== 'Все') params.set('section', section)
+  for (const category of categories) params.append('category', category)
+  return params.size ? `/catalog?${params}` : '/catalog'
 }
