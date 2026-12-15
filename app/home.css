@@ -62,12 +62,12 @@
 }
 
 
-#care h2,
-#brands h2,
-#brands p {
+
+#care h2 {
     font-family: Georgia, 'Times New Roman', serif;
     font-weight: 400;
 }
+
 
 #care h2,
 #brands h2 {
@@ -97,41 +97,48 @@
     margin-bottom: 20px;
 }
 
-#care .care-track {
+/* Общая лента товаров для трёх подборок на главной. */
+.care-track {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
 }
 
-#care .care-track > a {
+.care-track>a {
     min-width: 0;
     overflow-wrap: anywhere;
     text-align: center;
 }
 
-#care .care-photo {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 245 / 234;
-    margin-bottom: 32px;
+.care-track strong {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
 }
 
-#care .care-photo img {
+.care-photo {
+    position: relative;
+    display: block;
+    width: 90%;
+    aspect-ratio: 245 / 234;
+    margin: 0 auto 30px;
+}
+
+.care-photo img {
     object-fit: contain;
 }
 
-#care .care-arrow {
+.care-arrow {
     display: none;
 }
 
 @media (max-width: 700px) {
-    #care .care-carousel {
+    .care-carousel {
         position: relative;
         --care-photo-size: min(60vw, 260px);
     }
 
-    #care .care-track {
+    .care-track {
         grid-template-columns: none;
         grid-auto-columns: 100%;
         grid-auto-flow: column;
@@ -142,32 +149,32 @@
         scrollbar-width: none;
     }
 
-    #care .care-track::-webkit-scrollbar {
+    .care-track::-webkit-scrollbar {
         display: none;
     }
 
-    #care .care-track > a {
+    .care-track>a {
         padding-inline: 44px;
         scroll-snap-align: start;
         scroll-snap-stop: always;
         outline-offset: -2px;
     }
 
-    #care .care-photo {
+    .care-photo {
         width: min(100%, var(--care-photo-size));
         height: var(--care-photo-size);
         aspect-ratio: auto;
         margin: 0 auto 16px;
     }
 
-    #care .care-track strong {
+    .care-track strong {
         display: block;
         font-size: 15px;
         line-height: 1.4;
         text-wrap: balance;
     }
 
-    #care .care-arrow {
+    .care-arrow {
         display: grid;
         place-items: center;
         position: absolute;
@@ -179,21 +186,21 @@
         touch-action: manipulation;
     }
 
-    #care .care-prev {
+    .care-prev {
         left: 0;
     }
 
-    #care .care-next {
+    .care-next {
         right: 0;
     }
 
-    #care .care-arrow:active {
+    .care-arrow:active {
         opacity: .5;
     }
 }
 
 @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
-    #care .care-track {
+    .care-track {
         scroll-behavior: smooth;
     }
 }
@@ -202,43 +209,57 @@
 #brands {
     margin: 94px 0 32px;
     display: grid;
-    gap: 75px;
+    gap: 94px;
 }
 
-#brands > article {
+#brands>article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 56px);
+}
+
+#brands .brand-intro {
     display: grid;
     grid-template-columns: 63% 1fr;
     align-items: center;
     gap: 5%;
 }
 
-#brands > article img {
+#brands .brand-intro>img {
     width: 100%;
     height: auto;
     display: block;
 }
 
-#brands > article h2 {
-    font-size: clamp(40px, 4vw, 64px);
+#brands .brand-intro h2 {
+    font-family: var(--font-inter), Arial, sans-serif;
+    font-size: 48px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
 }
 
-#brands > article p {
-    font-size: clamp(21px, 2.2vw, 34px);
-    line-height: 1.14;
-    letter-spacing: -.025em;
+#brands .brand-intro p {
+    font-family: var(--font-inter), Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
     margin: 14px 0 34px;
 }
 
-#brands > article:nth-child(2) {
+
+
+
+#brands .brand-intro-reverse {
     grid-template-columns: 30% 65%;
 }
 
-#brands > article:nth-child(2) img {
+#brands .brand-intro-reverse>img {
     grid-column: 2;
     grid-row: 1;
 }
 
-#brands > article:nth-child(2) > div {
+#brands .brand-intro-reverse>div {
     grid-column: 1;
     grid-row: 1;
     padding-left: 9%;
@@ -264,21 +285,140 @@
 
     #brands {
         margin-top: 56px;
-        gap: 34px;
+        gap: 56px;
     }
 
-    #brands > article {
+    #brands>article {
+        gap: 24px;
+    }
+
+    #brands .brand-intro {
         display: flex;
         align-items: stretch;
         flex-direction: column;
         gap: 16px;
     }
 
-    #brands > article:nth-child(2) > div {
+    #brands .brand-intro-reverse>div {
         padding-left: 0;
     }
 
-    #brands > article p {
-        margin: 8px 0 12px;
+    #brands .brand-intro h2 {
+        font-size: 34px;
+    }
+
+    #brands .brand-intro p {
+        font-size: 18px;
+        margin: 14px 0 14px;
+    }
+
+
+}
+
+
+.jewelry-section {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 32px 0;
+    text-align: center;
+    color: #151515;
+}
+
+.jewelry-section h2 {
+    margin: 0 0 34px;
+    font: 550 16px/24px var(--font-inter, Arial), sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .055em;
+    text-wrap: balance;
+}
+
+.jewelry-gallery {
+    position: relative;
+}
+
+.jewelry-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.jewelry-slide {
+    position: relative;
+    min-width: 0;
+}
+
+.jewelry-slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.jewelry-prev,
+.jewelry-next,
+.jewelry-dots {
+    display: none;
+}
+
+.jewelry-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 32px;
+    min-width: 180px;
+    min-height: 40px;
+    padding: 8px 20px;
+    background: #000;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+.jewelry-link:hover {
+    background: #302d2a;
+}
+
+.jewelry-section :focus-visible {
+    outline: 2px solid #996b40;
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .jewelry-section {
+        padding: 24px 0 32px;
+    }
+
+    .jewelry-section h2 {
+        font-size: 14px;
+        line-height: 21px;
+        margin-bottom: 18px;
+    }
+
+    .jewelry-gallery {
+        max-width: 420px;
+        margin-inline: auto;
+    }
+
+    .jewelry-track {
+        display: flex;
+        width: 100%;
+        gap: 0;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .jewelry-slide {
+        flex: 0 0 100%;
+        min-width: 0;
+        scroll-snap-align: start;
+    }
+
+    .jewelry-link {
+        padding: 8px 20px;
+        margin-top: 12px;
     }
 }

@@ -40,13 +40,10 @@ export function pageMetadata(
 export function productMetadata(p: Product) {
   const name = p.brand + ' ' + p.title.trim()
   const price = formatPrice(p.volumes[0]?.price ?? p.price)
-  const status = p.stock > 0
-    ? 'В наличии в AYANA Beauty. Закажите в WhatsApp.'
-    : 'Сейчас нет в наличии. Уточните дату поступления в WhatsApp.'
   return pageMetadata(
     productPath(p.id),
     name + ' | AYANA',
-    name + '. Цена — ' + price + '. ' + status,
+    name + '. Цена — ' + price + '. Свяжитесь с AYANA Beauty в WhatsApp.',
     p.image,
   )
 }
@@ -68,7 +65,6 @@ export function productSchema(p: Product) {
           url,
           priceCurrency: 'KZT',
           price: p.volumes[0]?.price ?? p.price,
-          availability: p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
         },
       },
       {

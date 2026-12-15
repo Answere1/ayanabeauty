@@ -1,15 +1,11 @@
 'use client';
 
-
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef, useState } from 'react';
-import { Inter } from 'next/font/google'
 import Link from 'next/link'
 
 
-
-const inter = Inter({ subsets: ['latin', 'cyrillic'], variable: '--font-inter', display: 'swap' })
 const banners = [
     { src: '/img/dear-banner.webp', alt: 'Коллекция Rhine Daylight' },
     { src: '/img/cell29-banner.webp', alt: 'Уход за телом DearIrean' },
@@ -22,9 +18,13 @@ type HomeProduct = {
     image: string
 }
 
+type HomeProps = {
+    products: HomeProduct[]
+    dearirean: HomeProduct[]
+    cell29: HomeProduct[]
+}
 
-
-export default function HomeClient({ products }: { products: HomeProduct[] }) {
+function ProductStrip({ products, label }: { products: HomeProduct[]; label: string }) {
     const careTrack = useRef<HTMLDivElement>(null)
 
     function moveProduct(step: number) {
@@ -38,6 +38,108 @@ export default function HomeClient({ products }: { products: HomeProduct[] }) {
         })
     }
 
+    if (!products.length) return null
+
+    return (
+        <div className="care-carousel" role="group" aria-label={label}>
+            <div ref={careTrack} className="care-track">
+                {products.map(item => (
+                    <Link  key={item.id} href={`/catalog/${item.id}`}>
+                        <span className="care-photo">
+                            <Image
+                                src={item.image}
+                                alt=""
+                                fill
+                                sizes="(max-width: 700px) min(60vw, 260px), (max-width: 1212px) calc(25vw - 30px), 273px"
+                                draggable={false}
+                            />
+                        </span>
+                        <strong>{item.name}</strong>
+                    </Link>
+                ))}
+            </div>
+            {products.length > 1 && <>
+                <button type="button" className="care-arrow care-prev"
+                    aria-label="Предыдущий товар" onClick={() => moveProduct(-1)}>
+                    <ChevronLeft size={28} strokeWidth={1.3} aria-hidden="true" />
+                </button>
+                <button type="button" className="care-arrow care-next"
+                    aria-label="Следующий товар" onClick={() => moveProduct(1)}>
+                    <ChevronRight size={28} strokeWidth={1.3} aria-hidden="true" />
+                </button>
+            </>}
+        </div>
+    )
+}
+
+const jewelryBanners = [
+    { src: '/img/jew1.webp', alt: 'Модель с кольцами и серьгами AYANA' },
+    { src: '/img/jew2.webp', alt: 'Подвеска, кольца и серьги в упаковке AYANA' },
+    { src: '/img/jew3.webp', alt: 'Кольца и браслет с голубыми камнями' },
+]
+
+function Jewelry() {
+    const track = useRef<HTMLDivElement>(null)
+    const [active, setActive] = useState(0)
+
+    function move(step: number) {
+        const el = track.current
+        if (!el) return
+        const next = (active + step + jewelryBanners.length) % jewelryBanners.length
+        el.scrollTo({ left: next * el.clientWidth })
+    }
+
+    return (
+        <section className="jewelry-section" aria-labelledby="jewelry-title">
+            <h2 id="jewelry-title">Наш собственный ювелирный магазин</h2>
+            <div className="jewelry-gallery">
+                <div
+                    className="jewelry-track"
+                    ref={track}
+                    onScroll={({ currentTarget: el }) => {
+                        if (el.clientWidth) {
+                            const index = Math.round(el.scrollLeft / el.clientWidth)
+                            setActive(Math.max(0, Math.min(index, jewelryBanners.length - 1)))
+                        }
+                    }}
+                >
+                    {jewelryBanners.map(({ src, alt }) => (
+                        <div className="jewelry-slide" key={src}>
+                            <Image
+                                src={src}
+                                alt={alt}
+                                width={1000}
+                                height={1500}
+                                draggable={false}
+                                sizes="(max-width: 700px) 95vw, 380px"
+                            />
+                        </div>
+                    ))}
+                </div>
+                <button type="button" className="jewelry-prev" aria-label="Предыдущее фото украшений"
+                    onClick={() => move(-1)}>
+                    <ChevronLeft aria-hidden="true" size={20} strokeWidth={1.5} />
+                </button>
+                <button type="button" className="jewelry-next" aria-label="Следующее фото украшений"
+                    onClick={() => move(1)}>
+                    <ChevronRight aria-hidden="true" size={20} strokeWidth={1.5} />
+                </button>
+                <div className="jewelry-dots" role="status" aria-atomic="true">
+                    <span>Фото {active + 1} из {jewelryBanners.length}</span>
+                    {jewelryBanners.map(({ src }, index) => (
+                        <i key={src} aria-hidden="true" data-active={index === active} />
+                    ))}
+                </div>
+            </div>
+            <a className="jewelry-link" href="https://ayana.kz/" target="_blank"
+                rel="noopener noreferrer" aria-label="Перейти на сайт AYANA в новой вкладке">
+                Перейти на сайт
+            </a>
+        </section>
+    )
+}
+
+export default function HomeClient({ products, dearirean, cell29 }: HomeProps) {
     const [bannerIndex, setBannerIndex] = useState(0)
     const [direction, setDirection] = useState(0)
     const [drag, setDrag] = useState(0)
@@ -120,70 +222,50 @@ export default function HomeClient({ products }: { products: HomeProduct[] }) {
                     <div className="section-title"><h2>Ваш базовый уход</h2>
                         <Link className="line" href="/catalog">Весь каталог</Link>
                     </div>
-                    <div className="care-carousel">
-                        <div ref={careTrack} className="grid care-track">
-                            {products.map(item => (
-                                <Link className={inter.className} key={item.id} href={`/catalog/${item.id}`}>
-                                    <span className="care-photo">
-                                        <Image
-                                            src={item.image}
-                                            alt=""
-                                            fill
-                                            sizes="(max-width: 700px) min(60vw, 260px), 25vw"
-                                            draggable={false}
-                                        />
-                                    </span>
-                                    <strong>{item.name}</strong>
-                                </Link>
-                            ))}
-                        </div>
-                        {products.length > 1 && <>
-                            <button type="button" className="care-arrow care-prev"
-                                aria-label="Предыдущий товар" onClick={() => moveProduct(-1)}>
-                                <ChevronLeft size={28} strokeWidth={1.3} aria-hidden="true" />
-                            </button>
-                            <button type="button" className="care-arrow care-next"
-                                aria-label="Следующий товар" onClick={() => moveProduct(1)}>
-                                <ChevronRight size={28} strokeWidth={1.3} aria-hidden="true" />
-                            </button>
-                        </>}
-                    </div>
+                    <ProductStrip products={products} label="Ваш базовый уход" />
                 </section>
                 <section id="brands" aria-label="Коллекции брендов">
                     <article>
-                        <Image
-                            src="/img/6.webp"
-                            alt="Персиковая эссенция и крем DEAL на льняной ткани"
-                            width={608}
-                            height={365}
-                        />
-                        <div className={inter.className}>
-                            <h2 className="brand-dearirean">Dearlrean</h2>
-                            <p>Будьте всегда красивы</p>
-                            <Link href="/catalog?brand=DEARIREAN" className="line">
-                                Смотреть коллекцию
-                            </Link>
+                        <div className="brand-intro brand-intro-reverse">
+                            <Image
+                                src="/img/2.jpg"
+                                alt="Бустер для лица CELL29"
+                                width={625}
+                                height={377}
+                            />
+                            <div >
+                                <h2 className="brand-cell29">CELL29</h2>
+                                <p>Корейская продукция для заботы о себе.</p>
+                                <Link href="/catalog?brand=CELL29" className="jewelry-link">
+                                    Смотреть коллекцию
+                                </Link>
+                            </div>
                         </div>
+                        <ProductStrip products={cell29} label="Товары CELL29" />
                     </article>
 
                     <article>
-                        <Image
-                            src="/img/2.jpg"
-                            alt="Сыворотка, эмульсия и крем CELL"
-                            width={625}
-                            height={377}
-                        />
-
-                        <div className={inter.className}>
-                            <h2 className="brand-cell29">CELL29</h2>
-                            <p>Корейская продукция для заботы о себе.</p>
-                            <Link href="/catalog?brand=CELL29" className="line">
-                                Смотреть коллекцию
-                            </Link>
+                        <div className="brand-intro">
+                            <Image
+                                src="/img/6.webp"
+                                alt="Аромат для волос DearIrean"
+                                width={608}
+                                height={365}
+                            />
+                            <div >
+                                <h2 className="brand-dearirean">DearIrean</h2>
+                                <p>Будьте всегда красивы</p>
+                                <Link href="/catalog?brand=DEARIREAN" className="jewelry-link">
+                                    Смотреть коллекцию
+                                </Link>
+                            </div>
                         </div>
+                        <ProductStrip products={dearirean} label="Товары DearIrean" />
                     </article>
+
                 </section>
+                <Jewelry />
             </main>
         </>
-    );
+    )
 }

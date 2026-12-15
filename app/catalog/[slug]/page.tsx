@@ -3,13 +3,12 @@ import { productMetadata, productSchema } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Inter } from 'next/font/google'
 import { getPublishedProducts } from '@/lib/products'
 import { catalogUrl, formatPrice } from '@/lib/catalog'
 import { Gallery, Options, Shelf } from './product-controls'
 import s from './product.module.css'
 
-const inter = Inter({ subsets: ['latin', 'cyrillic'], display: 'swap' })
+
 type Props = { params: Promise<{ slug: string }> }
 type Product = Awaited<ReturnType<typeof getPublishedProducts>>[number]
 
@@ -33,7 +32,7 @@ export async function generateMetadata({ params }: Props) {
 function relatedTo(current: Product, products: Product[]) {
   const score = (p: Product) => Number(p.sections[0] === current.sections[0]) * 4 + Number(p.category === current.category) * 2
     + Number(p.brand === current.brand)
-  return products.filter(p => p.id !== current.id && p.stock > 0 && score(p))
+  return products.filter(p => p.id !== current.id && score(p))
     .sort((a, b) => score(b) - score(a)).slice(0, 12)
 }
 
@@ -46,7 +45,7 @@ export default async function ProductPage({ params }: Props) {
 
   return <>
     <JsonLd data={productSchema(p)} />
-    <main className={`${s.page} ${inter.className}`}>
+    <main className={`${s.page} ${s.font}`}>
       <nav className={s.crumbs} aria-label="Хлебные крошки">
         <Link href="/catalog">Каталог</Link>
         <Link href={`/catalog?brand=${encodeURIComponent(p.brand)}`}>
@@ -72,7 +71,6 @@ export default async function ProductPage({ params }: Props) {
           >
             Написать в WhatsApp
           </a>
-          {!p.stock && <p>Нет в наличии</p>}
           <details>
             <summary>Описание</summary>
             <p>{p.description || 'Описание пока не добавлено.'}</p>

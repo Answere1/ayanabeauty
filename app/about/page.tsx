@@ -1,11 +1,10 @@
 import { pageMetadata } from '@/lib/seo'
 import { StoreDocuments } from '@/components/documents'
-import { Inter } from 'next/font/google'
 import './about.css'
 
-const storeEmail = 'ismagambetova.anelya1@gmail.com'
+const storeEmail = 'info@ayana.kz'
 
-const inter = Inter({ subsets: ['latin', 'cyrillic'], variable: '--font-inter', display: 'swap' })
+
 
 export const metadata = pageMetadata(
   '/about',
@@ -15,7 +14,7 @@ export const metadata = pageMetadata(
 
 export default function Page() {
   return <>
-    <div className={inter.className}>
+    <div>
       <div className="about-page mx-auto text-sm leading-[23px]">
         <h1 className="about-title text-center font-normal tracking-[-0.04em]">О нас</h1>
         <div className="aspect-video bg-brand" aria-hidden="true" />
@@ -31,11 +30,7 @@ export default function Page() {
         <div className="about-seller" aria-label="Реквизиты продавца" role="group">
           <div className="flex flex-col gap-1">
             <p>Продавец: ИП «ИСМАГАМБЕТОВА А.Д.»</p>
-            <p>БИН(ИИН): 900106450463</p>
             <p>Юридический адрес: г. Астана, ул. Бейбитшилик, дом 9</p>
-            <p>КБе: 19</p>
-            <p>БИК: CASPKZKA</p>
-            <p>Номер счета: KZ07722S000001902565</p>
           </div>
         </div>
         <address className="about-contact not-italic" aria-label="Контакты AYANA">

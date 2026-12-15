@@ -13,7 +13,7 @@ export const metadata = pageMetadata(
 const contacts = {
     whatsappNumber: "+7 700 509 6169", 
     instagramUrl: "https://www.instagram.com/ayana_dubai/", 
-    email: "ismagambetova.anelya1@gmail.com", 
+    email: "info@ayana.kz", 
     meetingText: "Туран 55/4, Астана, Казахстан",
 };
 
@@ -38,7 +38,7 @@ export default function AboutPage() {
     const rows = [
         { icon: "whatsapp" as const, label: "WhatsApp", text: phone ? "+7 700 509 6169" : "", href: whatsapp },
         { icon: "instagram" as const, label: "Instagram", text: instagram ? "@ayana_dubai" : "", href: instagram },
-        { icon: "email" as const, label: "Электронная почта", text: email || "ismagambetova.anelya1@gmail.com", href: "" },
+        { icon: "email" as const, label: "Электронная почта", text: email || "info@ayana.kz", href: "" },
         { icon: "meeting" as const, label: "Адрес", text: contacts.meetingText || "лоба", href: "" },
     ];
 
@@ -46,7 +46,7 @@ export default function AboutPage() {
         <main className="ayana-about-page" id="top">
             <section className="ayana-about-intro" id="story" aria-labelledby="ayana-about-title">
                 <div className="ayana-about-copy">
-                    <h1 id="ayana-about-title">Контакты AYANA Beauty</h1>
+                    <h1 id="ayana-about-title">AYANA Beauty</h1>
                     <p>Авторский проект основательницы Анели Исмагамбетовы.</p>
                     <p>В AYANA можно выбрать уходовую косметику, парфюмерию и ювелирные изделия.</p>
                     <Link className="ayana-about-catalog-link" href="/catalog">Наш каталог<span aria-hidden="true">→</span></Link>

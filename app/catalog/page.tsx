@@ -1,10 +1,8 @@
 import { pageMetadata } from '@/lib/seo'
 import { Catalog } from '@/components/catalog'
-import { Inter } from 'next/font/google'
 import './catalog.css'
 import { getCatalogProducts } from '@/lib/products'
 
-const inter = Inter({ subsets: ['latin', 'cyrillic'], variable: '--font-inter', display: 'swap' })
 
 export const metadata = pageMetadata(
   '/catalog',
@@ -17,7 +15,7 @@ export default async function Page() {
   'use cache'
   const products = await getCatalogProducts()
   return (
-    <div className={inter.className}>
+    <div>
       <Catalog products={products} />
     </div>
   )

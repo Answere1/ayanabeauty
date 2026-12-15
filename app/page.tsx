@@ -16,19 +16,25 @@ const featuredIds = [
   'gen3-cream',
 ]
 
+// ID — имя файла из .v0-cms/products без расширения .md.
+const dearireanIds = ['fragrance-hair', 'body-oil', 'hand-cream', 'lotion']
+const cell29Ids = ['celinica', 'rejuvera', 'exo', 'tendew']
+
 export default async function Page() {
   const products = await getCatalogProducts()
 
-  const featuredProducts = featuredIds.flatMap((id) => {
-    const product = products.find((item) => item.id === id)
-    if (!product) return []
-
-    return [{
-      id: product.id,
-      name: product.title,
-      image: product.image,
-    }]
-  })
+  function selectProducts(ids: string[], brand?: string) {
+    const available = products.filter(p =>
+      !brand || (p.brand === brand && !featuredIds.includes(p.id))
+    )
+    const byId = new Map(available.map(p => [p.id, p]))
+    // Запасные позиции из каталога добавляются после выбранных вручную.
+    const order = brand ? [...new Set([...ids, ...byId.keys()])] : ids
+    return order.flatMap(id => {
+      const p = byId.get(id)
+      return p ? [{ id: p.id, name: p.title, image: p.image }] : []
+    }).slice(0, 4)
+  }
 
   return (
     <>
@@ -37,7 +43,11 @@ export default async function Page() {
         position: 'absolute', width: 1, height: 1, overflow: 'hidden',
         clipPath: 'inset(50%)', whiteSpace: 'nowrap', margin: 0,
       }}>AYANA Beauty — косметика и парфюмерия в Астане</h1>
-      <HomeClient products={featuredProducts} />
+      <HomeClient
+        products={selectProducts(featuredIds)}
+        dearirean={selectProducts(dearireanIds, 'DEARIREAN')}
+        cell29={selectProducts(cell29Ids, 'CELL29')}
+      />
     </>
   )
 }

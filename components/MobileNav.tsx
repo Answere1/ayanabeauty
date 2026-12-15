@@ -3,9 +3,9 @@
 import Link from 'next/link'
 import { useSelectedLayoutSegment } from 'next/navigation'
 import { useSyncExternalStore } from 'react'
-import { Inter } from 'next/font/google'
 
-const inter = Inter({ subsets: ['latin', 'cyrillic'], display: 'swap' })
+
+
 
 function subscribeToHash(update: () => void) {
   window.addEventListener('hashchange', update)
@@ -39,7 +39,7 @@ export default function MobileNav() {
   </>
 
   return (
-    <nav className={`mobile-nav ${inter.className}`} aria-label="Нижняя навигация">
+    <nav className="mobile-nav" aria-label="Нижняя навигация">
       <Link href="/" aria-current={section === null ? 'page' : undefined}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4.5 21V9L12 3l7.5 6v12h-5v-6h-5v6Z" />

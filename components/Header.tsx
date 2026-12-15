@@ -1,18 +1,12 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link"
-import { Inter } from 'next/font/google'
 
-const inter = Inter({
-  subsets: ['latin', 'cyrillic'],
-  variable: '--font-header',
-  display: 'swap',
-})
+
+
 
 export default function Header() {
   return (
-    <header className={`site-header ${inter.variable}`}>
+    <header className="site-header">
       <nav className="header-nav" aria-label="Основная навигация">
         <div className="header-links">
           <Link href="/catalog">Каталог</Link>

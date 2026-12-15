@@ -1,9 +1,10 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
-import { Suspense, useRef, useState } from 'react'
+import { Suspense, useMemo, useRef, useState } from 'react'
 import { AlignLeft, ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
 import { catalogUrl, sections, type Product } from '@/lib/catalog'
+import { createCatalogSearch } from '@/lib/search'
 import { CatalogFilters, defaultFilters, type Filters } from './catalog-filters'
 import { ProductCard } from './product-card'
 import { useFavorites } from './use-favorites'
@@ -42,10 +43,6 @@ function SectionNavigation({ sections, active, onChange }: { sections: string[];
       <button type="button" className="round-button" onClick={() => move(1)} aria-label="Следующий раздел"><ChevronRight size={14} aria-hidden="true" /></button>
     </nav>
   )
-}
-
-function normalize(text: string) {
-  return text.toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 }
 
 type CatalogProps = { products: Product[] }
@@ -121,12 +118,9 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
       navigate(section, next.categories, next.brands)
     }
   }
-  const words = normalize(query).split(' ').filter(Boolean)
-  const visibleProducts = products.filter(product => {
-    if (words.length) {
-      const text = normalize([product.title, product.brand, product.category, ...product.sections].join(' '))
-      if (!words.every(word => text.includes(word))) return false
-    }
+
+  const search = useMemo(() => createCatalogSearch(products), [products])
+  const visibleProducts = search(query).filter(product => {
     return (
       (section === 'Все' || product.sections.includes(section)) &&
       (!filters.brands.length || filters.brands.includes(product.brand)) &&

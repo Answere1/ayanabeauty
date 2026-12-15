@@ -1,13 +1,14 @@
 @import './home.css';
 
-/* Общие настройки сайта */
+
 :root {
     --site-background: #fdfdfd;
     --site-text: #262520;
-    --site-font: Arial, sans-serif;
-    --site-width: 1140px;
+    --site-width: 1240px;
     --site-gutter: 36px;
     --site-content-width: min(var(--site-width), 100% - 2 * var(--site-gutter));
+    --site-font: var(--font-inter), Arial, sans-serif;
+    --heading-font: Georgia, serif;
 }
 
 * {
@@ -24,6 +25,11 @@ body {
     background: var(--site-background);
     color: var(--site-text);
     font: 16px var(--site-font);
+    font-family: var(--site-font);
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
 }
 
 a {
@@ -40,21 +46,21 @@ button {
     cursor: pointer;
 }
 
-/* Страницы со своей шириной переопределяют этот контейнер. */
+
 :where(main) {
     width: var(--site-content-width);
     margin: 28px auto 0;
 }
 
-/* Верхняя полоса и шапка */
+
 .announcement {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     height: 12px;
-    background: #92979a;
-    color: #f7f4ee;
+    background: #E5D3B3;
+    color: #E5D3B3;
     font-size: 9px;
     letter-spacing: .16em;
 }
@@ -64,7 +70,7 @@ button {
     margin: 15.5px auto 0;
     border-bottom: 1px solid #e5e1da;
     text-align: center;
-    font-family: var(--font-header, Arial), sans-serif;
+
 }
 
 .header-nav {
@@ -93,9 +99,12 @@ button {
 }
 
 .header-nav a {
-    font: 500 13px/1.4 var(--font-header, Arial), sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 1.4;
     text-transform: uppercase;
     letter-spacing: .1em;
+
 }
 
 .header-nav a:hover {
@@ -109,6 +118,7 @@ button {
 
 /* Подвал */
 .site-footer {
+    margin-top: auto;
     display: grid;
     grid-template-columns: 1fr 2fr 1fr;
     align-items: center;
@@ -125,7 +135,7 @@ button {
     letter-spacing: .07em;
 }
 
-.site-footer > p {
+.site-footer>p {
     text-align: right;
     letter-spacing: .1em;
     color: #b9b1a6;
@@ -155,7 +165,7 @@ button {
 
     .site-header {
         width: calc(100% - 72px);
-        padding: 16px 12px;
+        padding: 6px 6px;
     }
 
     .header-nav {
@@ -176,8 +186,7 @@ button {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         min-height: var(--mobile-nav-space);
-        padding: 0 max(8px, env(safe-area-inset-right, 0px))
-            env(safe-area-inset-bottom, 0px) max(8px, env(safe-area-inset-left, 0px));
+        padding: 0 max(8px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(8px, env(safe-area-inset-left, 0px));
         border-top: 1px solid #e6e6e6;
         background: #fff;
         color: #161616;
