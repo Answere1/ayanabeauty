@@ -36,6 +36,38 @@ function relatedTo(current: Product, products: Product[]) {
     .sort((a, b) => score(b) - score(a)).slice(0, 12)
 }
 
+function ProductSpecs({ product }: { product: Product }) {
+  const rows = [
+    { label: 'Бренд', value: product.brand },
+    { label: 'Категория', value: product.category },
+  ]
+  const notes: string[] = []
+
+  for (const line of product.characteristics.split(/\r?\n/)) {
+    if (!line.trim()) continue
+    // Делим по первому двоеточию, чтобы сохранить значения вроде «10:00».
+    const separator = line.indexOf(':')
+    const label = separator > 0 ? line.slice(0, separator).trim() : ''
+    const value = line.slice(separator + 1).trim()
+    if (label && value) rows.push({ label, value })
+    else notes.push(line.trim())
+  }
+
+  return (
+    <>
+      <dl className={s.specs}>
+        {rows.map(({ label, value }, index) => (
+          <div className={s.specRow} key={index}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      {notes.length > 0 && <p>{notes.join('\n')}</p>}
+    </>
+  )
+}
+
 export default async function ProductPage({ params }: Props) {
   const { product: p, products } = await findProduct(params)
   const related = relatedTo(p, products)
@@ -76,12 +108,8 @@ export default async function ProductPage({ params }: Props) {
             <p>{p.description || 'Описание пока не добавлено.'}</p>
           </details>
           <details>
-            <summary>Характеристика</summary>
-            <dl>
-              <dt>Бренд</dt><dd>{p.brand}</dd>
-              <dt>Категория</dt><dd>{p.category}</dd>
-            </dl>
-            {p.characteristics && <p>{p.characteristics}</p>}
+            <summary>Характеристики</summary>
+            <ProductSpecs product={p} />
           </details>
           <details>
             <summary>Доставка</summary>

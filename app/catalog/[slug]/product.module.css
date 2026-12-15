@@ -247,14 +247,44 @@
   color: #494743;
 }
 
-.info dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 6px 24px;
+/* Расстояние между названием характеристики и значением */
+.specs {
+  --spec-gap: 58px;
 }
 
-.info dd {
+.specRow {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  column-gap: var(--spec-gap);
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.specRow + .specRow {
+  border-top: 1px solid #e8e6e3;
+}
+
+.specRow:first-child {
+  padding-top: 0;
+}
+
+.specRow:last-child {
+  padding-bottom: 0;
+}
+
+.specRow dt {
+  color: #6b6762;
+}
+
+.specRow dd {
   margin: 0;
+  color: #191816;
+}
+
+@media (max-width: 1050px) {
+  .specs {
+    --spec-gap: 20px;
+  }
 }
 
 .info a {
