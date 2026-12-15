@@ -9,4 +9,7 @@ sections: [Парфюмерия, Разное]
 category: Арома-саше
 description: Парфюмированное саше для ароматизации шкафов, гардеробных и небольших помещений.
 status: published
+gallery:
+  - /catalog/fragrance-sachet/Fragrance-Sachet-2.jpg
+  - /catalog/fragrance-sachet/Fragrance-Sachet-11.jpg
 ---

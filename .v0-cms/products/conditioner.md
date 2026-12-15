@@ -9,4 +9,7 @@ sections: [Для волос, Уход]
 category: Кондиционер
 description: Восстанавливающий кондиционер с протеинами, придающий волосам гладкость, мягкость и блеск.
 status: published
+gallery:
+  - /catalog/conditioner/Fragrance-Conditioner-2.jpg
+  - /catalog/conditioner/Fragrance-Conditioner-5.jpg
 ---

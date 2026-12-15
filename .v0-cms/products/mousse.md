@@ -9,4 +9,7 @@ sections: [Для волос, Уход]
 category: Муссы
 description: Легкое пенное стайлинговое средство для создания объема, текстуры и подвижной фиксации без утяжеления волос.
 status: published
+gallery:
+  - /catalog/mousse/q.jpg
+  - /catalog/mousse/w.jpg
 ---

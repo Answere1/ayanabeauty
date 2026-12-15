@@ -9,4 +9,7 @@ sections: [Для лица, Уход]
 category: Помады
 description: Парфюмированная помада с ухаживающими компонентами для смягчения губ.
 status: published
+gallery:
+  - /catalog/lipstick/Fragrance-Essence-Lipstick-2.jpg
+  - /catalog/lipstick/Fragrance-Essence-Lipstick-7.jpg
 ---

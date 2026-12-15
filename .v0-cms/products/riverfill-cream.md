@@ -9,4 +9,7 @@ sections: [Для лица, Уход, Для кожи]
 category: Крем для кожи
 description: Восстанавливающий антивозрастной крем. Направлен на коррекцию морщин в области глаз, шеи, лба и носогубных складок. Подходит для чувствительной, зрелой кожи и постпроцедурного ухода.
 status: published
+gallery:
+  - /catalog/riverfill/riverfill-repair-cream.webp
+  - /catalog/riverfill/riverfill1.webp
 ---

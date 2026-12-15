@@ -9,4 +9,7 @@ sections: [Для лица, Уход, Для кожи]
 category: Крем для кожи
 description: Питательный увлажняющий крем с комплексом трёх масел и 10 разновидностями гиалуроновой кислоты. Помогает удерживать влагу, смягчать кожу и уменьшать шелушения.
 status: published
+gallery:
+  - /catalog/gen3/cell29-gen3-hyclair-cream-texture.webp
+  - /catalog/gen3/cell29-gen3-hyclair-cream-swatch.webp
 ---

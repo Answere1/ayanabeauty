@@ -9,4 +9,7 @@ sections: [Для рук, Уход]
 category: Масло
 description: Питательное масло-эссенция для смягчения сухой кожи рук.
 status: published
+gallery:
+  - /catalog/hand-oil/Hand-Nourishing-Essence-Oil-4.jpg
+  - /catalog/hand-oil/Hand-Nourishing-Essence-Oil-5.jpg
 ---

@@ -9,4 +9,7 @@ sections: [Разное]
 category: Спреи и мисты
 description: Парфюмированный спрей для одежды и текстиля.
 status: published
+gallery:
+  - /catalog/spray-cloth/q.webp
+  - /catalog/spray-cloth/w.webp
 ---

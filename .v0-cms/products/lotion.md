@@ -9,4 +9,7 @@ sections: [Для кожи, Уход]
 category: Лосьоны
 description: Парфюмированный лосьон для увлажнения, смягчения и придания коже приятного аромата.
 status: published
+gallery:
+  - /catalog/lotion/Fragrance-Body-Lotion-9.jpg
+  - /catalog/lotion/Fragrance-Body-Lotion-1.jpg
 ---

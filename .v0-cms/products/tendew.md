@@ -9,4 +9,7 @@ sections: [Для кожи, Уход]
 category: Крем для кожи
 description: Крем для увлажнения, восстановления и придания сияния коже. Предназначен для создания эффекта здоровой, гладкой и сияющей кожи.
 status: published
+gallery:
+  - /catalog/tendew/cell29-tengdew-cream.webp
+  - /catalog/tendew/cell29-tengdew-cream-2.webp
 ---

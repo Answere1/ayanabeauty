@@ -9,4 +9,7 @@ sections: [Для лица, Уход, Для кожи]
 category: Пилинг
 description: Профессиональный растительный пилинг, адаптированный для домашнего применения. Направлен на удаление ороговевших клеток, выравнивание микрорельефа и улучшение цвета лица.
 status: published
+gallery:
+  - /catalog/phytopeel/cell29-phytopeel-2.webp
+  - /catalog/phytopeel/cell29-phytopeel.webp
 ---

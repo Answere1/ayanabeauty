@@ -9,4 +9,7 @@ sections: [Для кожи, Уход]
 category: Масло 
 description: Ароматическое масло-эссенция для питания и смягчения кожи тела.
 status: published
+gallery:
+  - /catalog/body-oil/q.jpg
+  - /catalog/body-oil/w.jpg
 ---

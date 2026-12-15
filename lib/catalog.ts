@@ -11,7 +11,7 @@ export type Product = {
   shades: string[]
 }
 
-export const sections = ['Все', 'Для лица','Для тела', 'Для рук', 'Для волос', 'Солнце', 'Уход', 'Парфюмерия', 'Боксы', 'Протоколы', 'Разное' ]
+export const sections = ['Все', 'Для лица','Для кожи', 'Для рук', 'Для волос', 'Солнце', 'Уход', 'Парфюмерия', 'Боксы', 'Протоколы', 'Разное' ]
 
 const numberFormat = new Intl.NumberFormat('ru-KZ')
 const pluralRules = new Intl.PluralRules('ru')

@@ -9,4 +9,7 @@ sections: [Для лица, Уход, Солнце]
 category: Защита от солнца
 description: Дышащий солнцезащитный крем DearIrean UV Care – это легкая наносимая формула с высококачественными ингредиентами. 
 status: published
+gallery:
+  - /catalog/dear-spf/UV-Care-Breathable-Sunscreen-6.jpg
+  - /catalog/dear-spf/UV-Care-Breathable-Sunscreen-7.jpg
 ---

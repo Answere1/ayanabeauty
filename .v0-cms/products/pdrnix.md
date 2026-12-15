@@ -9,4 +9,7 @@ sections: [Для кожи, Уход]
 category: Бустер
 description: Восстанавливающий бустер с PDRN, полученным из ДНК лосося, и пятью растительными экстрактами. Направлен на повышение эластичности и улучшение состояния кожи.
 status: published
+gallery:
+  - /catalog/pdrnix/cell29-cellasince-pdrnx-booster.webp
+  - /catalog/pdrnix/cell29-cellasince-pdrnix-booster-ampoules.webp
 ---

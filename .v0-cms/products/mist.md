@@ -9,4 +9,7 @@ sections: [Для кожи, Уход, Для лица]
 category: Спреи и мисты
 description: Увлажняющий ампульный мист на основе коллагеновой воды. Устраняет ощущение сухости и подготавливает кожу к последующему уходу.
 status: published
+gallery:
+  - /catalog/mist/cell29-riveron-mist-water.webp
+  - /catalog/mist/cell29-riveron-mist-spray.webp
 ---

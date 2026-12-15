@@ -9,4 +9,7 @@ sections: [Парфюмерия]
 category: Духи
 description: Авторская линейка парфюмов.
 status: published
+gallery:
+  - /catalog/fragrance-mini/Perfume-7.jpg
+  - /catalog/fragrance-mini/Perfume-4.jpg
 ---

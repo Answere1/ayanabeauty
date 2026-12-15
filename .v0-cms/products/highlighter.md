@@ -9,4 +9,7 @@ sections: [Для лица, Уход, Для кожи]
 category: Декоративная косметика
 description: Парфюмированный хайлайтер для придания коже деликатного сияния.
 status: published
+gallery:
+  - /catalog/highlighter/Fragrance-Highlighter-1.jpg
+  - /catalog/highlighter/Fragrance-Highlighter-7.jpg
 ---

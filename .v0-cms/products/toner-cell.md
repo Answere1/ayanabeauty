@@ -9,4 +9,7 @@ sections: [Для лица, Уход]
 category: Тонеры
 description: Увлажняющий тонер на основе 70% коллагеновой воды. Содержит комплекс Aquaporin и три разновидности гиалуроновой кислоты. Помогает уменьшить стянутость и подготовить кожу к нанесению сыворотки.
 status: published
+gallery:
+  - /catalog/cell-toner/cell29-gen3-hyclair-toner-texture.webp
+  - /catalog/cell-toner/cell29-gen3-hyclair-toner-water.webp
 ---

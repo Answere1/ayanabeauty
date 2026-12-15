@@ -9,4 +9,7 @@ sections: [Для кожи, Уход, Разное]
 category: Дезодорант
 description: Компактное ароматическое средство с роликовым аппликатором.
 status: published
+gallery:
+  - /catalog/roll-on/Scented-Roll-On1.jpg
+  - /catalog/roll-on/Scented-Roll-On4.jpg
 ---
