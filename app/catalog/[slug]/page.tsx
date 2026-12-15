@@ -77,7 +77,7 @@ export default async function ProductPage({ params }: Props) {
 
   return <>
     <JsonLd data={productSchema(p)} />
-    <main className={`${s.page} ${s.font}`}>
+    <main className={s.page}>
       <nav className={s.crumbs} aria-label="Хлебные крошки">
         <Link href="/catalog">Каталог</Link>
         <Link href={`/catalog?brand=${encodeURIComponent(p.brand)}`}>

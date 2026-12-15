@@ -7,10 +7,7 @@ import { Inter } from 'next/font/google'
 
 const inter = Inter({ subsets: ['latin', 'cyrillic'], variable: '--font-inter', display: 'swap' })
 
-export const metadata: Metadata = {
-  title: 'AYANA — уход за лицом',
-  description: 'Базовый уход за лицом AYANA и коллекции DEAL и CELL.',
-};
+ 
 
 export default function RootLayout({
   children,

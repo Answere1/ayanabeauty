@@ -102,6 +102,7 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
     .filter(p => section === 'Все' || p.sections.includes(section))
     .map(p => p.category))].sort((a, b) => a.localeCompare(b, 'ru'))
   const selected = params.getAll('category').filter(name => categories.includes(name))
+  const hasBreadcrumbs = section !== 'Все' || selected.length > 0 || activeBrands.length > 0
   const filters = {
     ...localFilters,
     brands: activeBrands,
@@ -149,28 +150,27 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
   return (
     <main className="catalog-shell">
       <header className="catalog-header">
-        <nav className="catalog-crumbs" aria-label="Хлебные крошки">
-          {section === 'Все' && !selected.length && !filters.brands.length
-            ? <span aria-current="page">Каталог</span>
-            : <button type="button" onClick={reset}>Каталог</button>
-          }
+        {hasBreadcrumbs && (
+          <nav className="catalog-crumbs" aria-label="Хлебные крошки">
+            <button type="button" onClick={reset}>Все товары</button>
 
-          {filters.brands.length > 0 && (
-            <span>{filters.brands.join(', ')}</span>
-          )}
+            {activeBrands.length > 0 && (
+              <span aria-current={section === 'Все' && !selected.length ? 'page' : undefined}>
+                {activeBrands.join(', ')}
+              </span>
+            )}
 
-          {section !== 'Все' && (
-            selected.length
-              ? <button type="button" onClick={() => navigate(section)}>
-                {section}
-              </button>
-              : <span aria-current="page">{section}</span>
-          )}
+            {section !== 'Все' && (
+              selected.length
+                ? <button type="button" onClick={() => navigate(section)}>{section}</button>
+                : <span aria-current="page">{section}</span>
+            )}
 
-          {selected.length > 0 && (
-            <span aria-current="page">{selected.join(', ')}</span>
-          )}
-        </nav>
+            {selected.length > 0 && (
+              <span aria-current="page">{selected.join(', ')}</span>
+            )}
+          </nav>
+        )}
         <div className="catalog-intro">
           <h1>Каталог</h1>
           <div className="catalog-search" role="search">
