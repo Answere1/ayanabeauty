@@ -4,11 +4,13 @@ import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef, useState } from 'react';
 import Link from 'next/link'
+import { ProductPrice, SaleBadge } from '@/components/product-price'
+import { offerUrl, type Offer } from '@/lib/pricing'
 
 
 const banners = [
-    { src: '/img/cell29-banner-2.webp', alt: 'Коллекция Rhine Daylight' },
-    { src: '/img/dearirean-banner.webp', alt: 'Уход за телом DearIrean' },
+    { src: '/img/dear-banner.webp', alt: 'Коллекция Rhine Daylight' },
+    { src: '/img/cell29-banner.webp', alt: 'Уход за телом DearIrean' },
     { src: '/img/box-banner.webp', alt: 'Средства для лица CELL29' },
 ]
 
@@ -16,6 +18,7 @@ type HomeProduct = {
     id: string
     name: string
     image: string
+    offer: Offer
 }
 
 type HomeProps = {
@@ -44,8 +47,9 @@ function ProductStrip({ products, label }: { products: HomeProduct[]; label: str
         <div className="care-carousel" role="group" aria-label={label}>
             <div ref={careTrack} className="care-track">
                 {products.map(item => (
-                    <Link  key={item.id} href={`/catalog/${item.id}`}>
+                    <Link key={item.id} href={offerUrl(item.id, item.offer)}>
                         <span className="care-photo">
+                            <SaleBadge discount={item.offer.discount} />
                             <Image
                                 src={item.image}
                                 alt=""
@@ -55,6 +59,9 @@ function ProductStrip({ products, label }: { products: HomeProduct[]; label: str
                             />
                         </span>
                         <strong>{item.name}</strong>
+                        {item.offer.discount > 0 && (
+                            <span className="care-price"><ProductPrice offer={item.offer} centered /></span>
+                        )}
                     </Link>
                 ))}
             </div>
@@ -219,7 +226,8 @@ export default function HomeClient({ products, dearirean, cell29 }: HomeProps) {
                     )}
                 </div>
                 <section id="care">
-                    <div className="section-title"><h2>Бестселлеры</h2>
+                    <div className="section-title"><h2>Ваш базовый уход</h2>
+                        <Link className="line" href="/catalog">Весь каталог</Link>
                     </div>
                     <ProductStrip products={products} label="Ваш базовый уход" />
                 </section>

@@ -4,8 +4,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPublishedProducts } from '@/lib/products'
-import { catalogUrl, formatPrice } from '@/lib/catalog'
-import { Gallery, Options, Shelf } from './product-controls'
+import { catalogUrl } from '@/lib/catalog'
+import { selectOffer, offerUrl } from '@/lib/pricing'
+import { ProductPrice, SaleBadge } from '@/components/product-price'
+import { ProductOverview, Shelf } from './product-controls'
 import s from './product.module.css'
 
 
@@ -41,14 +43,18 @@ function ProductShelf({ title, items }: { title: string; items: Product[] }) {
 
   return (
     <Shelf title={title} count={items.length}>
-      {items.map(item => (
-        <Link key={item.id} href={`/catalog/${item.id}`} prefetch={false}>
-          <Image src={item.image} width={200} height={160} alt="" />
-          <span className={s.brand}>{item.brand}</span>
-          <span>{item.title}</span>
-          <strong>{formatPrice(item.price)}</strong>
-        </Link>
-      ))}
+      {items.map(item => {
+        const offer = selectOffer(item)
+        return (
+          <Link key={item.id} href={offerUrl(item.id, offer)} prefetch={false}>
+            <SaleBadge discount={offer.discount} />
+            <Image src={item.image} width={200} height={160} alt="" />
+            <span className={s.brand}>{item.brand}</span>
+            <span>{item.title}</span>
+            <strong><ProductPrice offer={offer} centered /></strong>
+          </Link>
+        )
+      })}
     </Shelf>
   )
 }
@@ -94,9 +100,6 @@ export default async function ProductPage({ params }: Props) {
     .filter(item => item !== undefined)
   const related = relatedTo(p, products.filter(item => !includedIds.has(item.id)))
   const photos = Array.from(new Set([p.image, ...p.gallery]))
-  const discount = p.oldPrice && p.oldPrice > p.price && !p.volumes.length
-    ? Math.round(100 * (1 - p.price / p.oldPrice)) : 0
-
   return <>
     <JsonLd data={productSchema(p)} />
     <main className={s.page}>
@@ -109,36 +112,22 @@ export default async function ProductPage({ params }: Props) {
         <Link href={catalogUrl(p.sections[0], [p.category])}>{p.category}</Link>
         <span aria-current="page">{p.title}</span>
       </nav>
-      <div className={s.layout}>
-        <Gallery key={p.id} images={photos} title={p.title} discount={discount} bestseller={p.bestseller} />
-        <div className={s.info}>
-          <div className={s.brand}>{p.brand}</div>
-          <h1>{p.title}</h1>
-          <Options key={p.id} price={p.price} volumes={p.volumes} shades={p.shades} />
-          <a
-            className={s.whatsapp}
-            href={`https://wa.me/77005096169?text=${encodeURIComponent(
-              `Здравствуйте! Меня интересует ${p.brand} — ${p.title}. Подскажите, пожалуйста, есть ли товар в наличии?`
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Написать в WhatsApp
-          </a>
-          <details>
-            <summary>Описание</summary>
-            <p>{p.description || 'Описание пока не добавлено.'}</p>
-          </details>
-          <details>
-            <summary>Характеристики</summary>
-            <ProductSpecs product={p} />
-          </details>
-          <details>
-            <summary>Доставка</summary>
-            <p>{p.delivery || <>Свяжитесь с нами, чтобы уточнить стоимость и сроки доставки. Контакты есть в разделе <Link href="/about">«О нас»</Link>.</>}</p>
-          </details>
-        </div>
-      </div>
+      <ProductOverview key={p.id} images={photos} title={p.title} brand={p.brand}
+        bestseller={p.bestseller} price={p.price} oldPrice={p.oldPrice}
+        volumes={p.volumes} shades={p.shades}>
+        <details>
+          <summary>Описание</summary>
+          <p>{p.description || 'Описание пока не добавлено.'}</p>
+        </details>
+        <details>
+          <summary>Характеристики</summary>
+          <ProductSpecs product={p} />
+        </details>
+        <details>
+          <summary>Доставка</summary>
+          <p>{p.delivery || <>Свяжитесь с нами, чтобы уточнить стоимость и сроки доставки. Контакты есть в разделе <Link href="/about">«О нас»</Link>.</>}</p>
+        </details>
+      </ProductOverview>
       <ProductShelf key={`included-${p.id}`} title="Что сюда входит" items={included} />
       <ProductShelf key={`related-${p.id}`} title="Похожие товары" items={related} />
     </main>

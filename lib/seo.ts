@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { catalogUrl, formatPrice } from './catalog'
+import { selectOffer } from './pricing'
 import type { getPublishedProducts } from './products'
 
 type Product = Awaited<ReturnType<typeof getPublishedProducts>>[number]
@@ -39,7 +40,8 @@ export function pageMetadata(
 
 export function productMetadata(p: Product) {
   const name = p.brand + ' ' + p.title.trim()
-  const price = formatPrice(p.volumes[0]?.price ?? p.price)
+  const offer = selectOffer(p)
+  const price = formatPrice(offer.price) + (offer.label ? ' за ' + offer.label : '')
   return pageMetadata(
     productPath(p.id),
     name + ' | AYANA',
@@ -51,6 +53,7 @@ export function productMetadata(p: Product) {
 export function productSchema(p: Product) {
   if (!origin) return null
   const url = origin + productPath(p.id)
+  const prices = p.volumes.map(v => v.price)
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -60,11 +63,18 @@ export function productSchema(p: Product) {
         url,
         brand: { '@type': 'Brand', name: p.brand },
         image: [...new Set([p.image, ...p.gallery])].map(src => new URL(src, origin).href),
-        offers: {
+        offers: prices.length > 1 ? {
+          '@type': 'AggregateOffer',
+          url,
+          priceCurrency: 'KZT',
+          lowPrice: Math.min(...prices),
+          highPrice: Math.max(...prices),
+          offerCount: prices.length,
+        } : {
           '@type': 'Offer',
           url,
           priceCurrency: 'KZT',
-          price: p.volumes[0]?.price ?? p.price,
+          price: prices[0] ?? p.price,
         },
       },
       {

@@ -1,15 +1,15 @@
-export type Product = {
+import type { Pricing } from './pricing'
+
+export type Product = Pricing & {
   id: string
   title: string
   brand: string
   image: string
-  price: number
   order: number
   sections: string[]
   category: string
   description: string
   shades: string[]
-  characteristics: string[]
 }
 
 export const sections = ['Все', 'Для лица','Для кожи', 'Для рук', 'Для волос', 'Солнце', 'Уход', 'Парфюмерия', 'Боксы', 'Протоколы', 'Разное' ]

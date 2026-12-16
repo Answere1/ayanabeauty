@@ -16,18 +16,18 @@ export async function getPublishedProducts() {
 
 export async function getCatalogProducts() {
   const products = await getPublishedProducts()
-  // Передаём в браузер только поля витрины.
   return products.map(p => ({
     id: p.id,
     title: p.title,
     brand: p.brand,
     image: p.image,
     price: p.price,
+    oldPrice: p.oldPrice,
+    volumes: p.volumes,
     order: p.order,
     sections: p.sections,
     category: p.category,
     description: p.description,
-    characteristics: p.characteristics,
     shades: p.shades,
   }))
 }

@@ -16,6 +16,7 @@ export default defineConfig({
         volumes: z.array(z.object({
           label: z.string().min(1),
           price: z.number().int().positive(),
+          oldPrice: z.number().int().positive().optional(),
         })).default([]),
         characteristics: fields.textarea().default(''),
         delivery: fields.textarea().default(''),

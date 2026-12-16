@@ -4,11 +4,12 @@ import { ChevronDown, SlidersHorizontal } from 'lucide-react'
 export type Filters = {
   brands: string[]
   categories: string[]
+  sale: boolean
   min: string
   max: string
 }
 
-export const defaultFilters: Filters = { brands: [], categories: [], min: '', max: '' }
+export const defaultFilters: Filters = { brands: [], categories: [], sale: false, min: '', max: '' }
 
 function FilterGroup({ title, children, initialOpen = false }: { title: string; children: ReactNode; initialOpen?: boolean }) {
   return (
@@ -46,7 +47,7 @@ export function CatalogFilters({ brands, categories, filters, onChange, favorite
   onFavoritesChange: (value: boolean) => void
 }) {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const activeFilters = filters.brands.length + filters.categories.length + Number(Boolean(filters.min || filters.max))
+  const activeFilters = filters.brands.length + filters.categories.length + Number(Boolean(filters.min || filters.max)) + Number(filters.sale)
 
   function toggle(field: 'brands' | 'categories', name: string) {
     const values = filters[field]
@@ -81,6 +82,10 @@ export function CatalogFilters({ brands, categories, filters, onChange, favorite
             </label>
           </fieldset>
         </FilterGroup>
+        <label className="filter-option favorites-filter">
+          <input type="checkbox" checked={filters.sale} onChange={event => onChange({ ...filters, sale: event.target.checked })} />
+          Только со скидкой
+        </label>
         {(favoritesCount > 0 || onlyFavorites) && (
           <label className="filter-option favorites-filter">
             <input type="checkbox" checked={onlyFavorites} onChange={event => onFavoritesChange(event.target.checked)} />

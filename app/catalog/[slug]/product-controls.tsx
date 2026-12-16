@@ -2,8 +2,11 @@
 
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react'
+import { Suspense, useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { formatPrice } from '@/lib/catalog'
+import { offerFor, selectOffer, type Pricing } from '@/lib/pricing'
+import { ProductPrice, SaleBadge } from '@/components/product-price'
 import s from './product.module.css'
 import g from './gallery.module.css'
 
@@ -95,7 +98,7 @@ export function Gallery({ images, title, discount, bestseller }: GalleryProps) {
           <Maximize2 size={18} aria-hidden="true" />
         </button>
         <div className={s.labels} style={{ pointerEvents: 'none' }}>
-          {discount > 0 && <span>−{discount}%</span>}
+          <SaleBadge discount={discount} inline />
           {bestseller && 'Бестселлер'}
         </div>
         {many && <Arrows step={step} />}
@@ -212,22 +215,70 @@ function PhotoViewer({ images, title, index, select, onClose }: ViewerProps) {
   </dialog>
 }
 
-type OptionsProps = { volumes: { label: string; price: number }[]; price: number; shades: string[] }
+type OverviewProps = Pricing & Omit<GalleryProps, 'discount'> & {
+  brand: string
+  shades: string[]
+  children: ReactNode
+}
 
-export function Options({ volumes, price, shades }: OptionsProps) {
-  const [volume, setVolume] = useState(0)
+export function ProductOverview(props: OverviewProps) {
+  if (!props.volumes.length) return <Overview {...props} />
+  return (
+    <Suspense fallback={<Overview {...props} />}>
+      <OverviewFromUrl {...props} />
+    </Suspense>
+  )
+}
+
+function OverviewFromUrl(props: OverviewProps) {
+  const params = useSearchParams()
+  return <Overview {...props} selected={params.get('volume')} />
+}
+
+function changeVolume(label: string) {
+  const url = new URL(window.location.href)
+  url.searchParams.set('volume', label)
+  window.history.replaceState(null, '', url)
+}
+
+function Overview(props: OverviewProps & { selected?: string | null }) {
+  const { images, title, brand, bestseller, volumes, shades, children, selected } = props
   const [shade, setShade] = useState(0)
-  return <>
-    {volumes.length > 0 && <div className={s.options} role="group" aria-label="Объём">
-      {volumes.map(({ label }, i) => <button key={label} aria-pressed={volume === i}
-        onClick={() => setVolume(i)}>{label}</button>)}
-    </div>}
-    {shades.length > 0 && <div className={s.options} role="group" aria-label="Варианты">
-      {shades.map((label, i) => <button key={label} aria-pressed={shade === i}
-        onClick={() => setShade(i)}>{label}</button>)}
-    </div>}
-    <div className={s.price} aria-live="polite">{formatPrice(volumes[volume]?.price ?? price)}</div>
-  </>
+  const volume = volumes.find(v => v.label === selected)
+  const offer = volume ? offerFor(volume, volume.label) : selectOffer(props)
+  const choice = [offer.label, shades[shade]].filter(Boolean).join(', ')
+  const message = `Здравствуйте! Меня интересует ${brand} — ${title}${choice ? ' (' + choice + ')' : ''}. Цена на сайте — ${formatPrice(offer.price)}. Подскажите, пожалуйста, есть ли товар в наличии?`
+
+  return (
+    <div className={s.layout}>
+      <Gallery images={images} title={title} discount={offer.discount} bestseller={bestseller} />
+      <div className={s.info}>
+        <div className={s.brand}>{brand}</div>
+        <h1>{title}</h1>
+        {volumes.length > 0 && <div className={s.options} role="group" aria-label="Объём">
+          {volumes.map(v => (
+            <button type="button" key={v.label} aria-pressed={offer.label === v.label}
+              onClick={() => changeVolume(v.label)}>
+              {v.label}
+              <SaleBadge discount={offerFor(v).discount} inline />
+            </button>
+          ))}
+        </div>}
+        {shades.length > 0 && <div className={s.options} role="group" aria-label="Варианты">
+          {shades.map((label, i) => <button key={label} aria-pressed={shade === i}
+            onClick={() => setShade(i)}>{label}</button>)}
+        </div>}
+        <div className={s.price} aria-live="polite" aria-atomic="true">
+          <ProductPrice offer={offer} showVolume={false} />
+        </div>
+        <a className={s.whatsapp} href={`https://wa.me/77005096169?text=${encodeURIComponent(message)}`}
+          target="_blank" rel="noopener noreferrer">
+          Написать в WhatsApp
+        </a>
+        {children}
+      </div>
+    </div>
+  )
 }
 
 type ShelfProps = { title: string; children: ReactNode; count: number }

@@ -1,5 +1,6 @@
 import JsonLd from '@/components/JsonLd'
 import { pageMetadata, storeSchema } from '@/lib/seo'
+import { selectOffer } from '@/lib/pricing'
 import HomeClient from './home-client'
 import { getCatalogProducts } from '@/lib/products'
 
@@ -32,7 +33,7 @@ export default async function Page() {
     const order = brand ? [...new Set([...ids, ...byId.keys()])] : ids
     return order.flatMap(id => {
       const p = byId.get(id)
-      return p ? [{ id: p.id, name: p.title, image: p.image }] : []
+      return p ? [{ id: p.id, name: p.title, image: p.image, offer: selectOffer(p) }] : []
     }).slice(0, 4)
   }
 

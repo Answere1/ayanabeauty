@@ -4,6 +4,7 @@ import { useSearchParams } from 'next/navigation'
 import { Suspense, useMemo, useRef, useState } from 'react'
 import { AlignLeft, ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
 import { catalogUrl, sections, type Product } from '@/lib/catalog'
+import { selectOffer } from '@/lib/pricing'
 import { createCatalogSearch } from '@/lib/search'
 import { CatalogFilters, defaultFilters, type Filters } from './catalog-filters'
 import { ProductCard } from './product-card'
@@ -70,7 +71,8 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
   function navigate(
     name: string,
     categories: string[] = [],
-    chosenBrands = activeBrands
+    chosenBrands = activeBrands,
+    sale = filters.sale
   ) {
     const target = new URL(
       catalogUrl(name, categories),
@@ -81,6 +83,7 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
       target.searchParams.append('brand', brand)
     }
 
+    if (sale) target.searchParams.set('sale', '1')
     const url = target.pathname + target.search
 
     if (url !== location.pathname + location.search) {
@@ -105,6 +108,7 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
   const hasBreadcrumbs = section !== 'Все' || selected.length > 0 || activeBrands.length > 0
   const filters = {
     ...localFilters,
+    sale: params.get('sale') === '1',
     brands: activeBrands,
     categories: selected
   }
@@ -114,9 +118,10 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
 
     if (
       next.categories !== selected ||
-      next.brands !== activeBrands
+      next.brands !== activeBrands ||
+      next.sale !== filters.sale
     ) {
-      navigate(section, next.categories, next.brands)
+      navigate(section, next.categories, next.brands, next.sale)
     }
   }
 
@@ -126,15 +131,16 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
       (section === 'Все' || product.sections.includes(section)) &&
       (!filters.brands.length || filters.brands.includes(product.brand)) &&
       (!filters.categories.length || filters.categories.includes(product.category)) &&
-      (!filters.min || product.price >= Number(filters.min)) &&
-      (!filters.max || product.price <= Number(filters.max)) &&
       (!onlyFavorites || favorites.includes(product.id))
     )
+  }).flatMap(product => {
+    const offer = selectOffer(product, filters)
+    return offer ? [{ product, offer }] : []
   })
 
-  if (sort === 'price-up') visibleProducts.sort((a, b) => a.price - b.price)
-  if (sort === 'price-down') visibleProducts.sort((a, b) => b.price - a.price)
-  if (sort === 'name') visibleProducts.sort((a, b) => a.title.localeCompare(b.title, 'ru'))
+  if (sort === 'price-up') visibleProducts.sort((a, b) => a.offer.price - b.offer.price)
+  if (sort === 'price-down') visibleProducts.sort((a, b) => b.offer.price - a.offer.price)
+  if (sort === 'name') visibleProducts.sort((a, b) => a.product.title.localeCompare(b.product.title, 'ru'))
 
   const activeSortLabel = sortOptions.find(([value]) => value === sort)?.[1]
 
@@ -142,7 +148,7 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
 
   function reset() {
     setQuery('')
-    navigate('Все', [], [])
+    navigate('Все', [], [], false)
     setLocalFilters(defaultFilters)
     setOnlyFavorites(false)
   }
@@ -197,7 +203,7 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
         <CatalogFilters brands={brands} categories={categories} filters={filters} onChange={setFilters} favoritesCount={favorites.length} onlyFavorites={onlyFavorites} onFavoritesChange={setOnlyFavorites} />
         <section className="catalog-results" aria-labelledby="results-heading">
           <div className="results-toolbar">
-            <h2 id="results-heading">{onlyFavorites ? 'Избранное' : section === 'Все' ? 'Все средства' : section}</h2>
+            <h2 id="results-heading">{onlyFavorites ? 'Избранное' : section === 'Все' ? (filters.sale ? 'Со скидкой' : 'Все средства') : section}</h2>
             <label className="catalog-sort">
               <AlignLeft size={14} strokeWidth={1.7} aria-hidden="true" />
               <span aria-hidden="true">{activeSortLabel}</span>
@@ -209,8 +215,8 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
           </div>
           {visibleProducts.length ? (
             <div className="product-grid">
-              {visibleProducts.map((product, index) => (
-                <ProductCard key={product.id} product={product} priority={index === 0} favorite={favorites.includes(product.id)} onFavorite={() => toggleFavorite(product.id)} />
+              {visibleProducts.map(({ product, offer }, index) => (
+                <ProductCard key={product.id} offer={offer} product={product} priority={index === 0} favorite={favorites.includes(product.id)} onFavorite={() => toggleFavorite(product.id)} />
               ))}
             </div>
           ) : (
