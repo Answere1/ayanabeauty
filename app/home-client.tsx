@@ -9,9 +9,9 @@ import { offerUrl, type Offer } from '@/lib/pricing'
 
 
 const banners = [
-    { src: '/img/dear-banner.webp', alt: 'Коллекция Rhine Daylight' },
-    { src: '/img/cell29-banner.webp', alt: 'Уход за телом DearIrean' },
-    { src: '/img/box-banner.webp', alt: 'Средства для лица CELL29' },
+    { src: '/img/cell29-banner-2.webp', alt: 'CELL29 — комплексный уход против морщин' },
+    { src: '/img/dearirean-banner.webp', alt: 'DearIrean — парфюмированный уход для волос' },
+    { src: '/img/box-banner.webp', alt: 'Коллекция средств DearIrean для тела, рук и губ' },
 ]
 
 type HomeProduct = {
@@ -226,10 +226,9 @@ export default function HomeClient({ products, dearirean, cell29 }: HomeProps) {
                     )}
                 </div>
                 <section id="care">
-                    <div className="section-title"><h2>Ваш базовый уход</h2>
-                        <Link className="line" href="/catalog">Весь каталог</Link>
+                    <div className="section-title"><h2>Бестселлеры</h2>
                     </div>
-                    <ProductStrip products={products} label="Ваш базовый уход" />
+                    <ProductStrip products={products} label="Бестселлеры" />
                 </section>
                 <section id="brands" aria-label="Коллекции брендов">
                     <article>

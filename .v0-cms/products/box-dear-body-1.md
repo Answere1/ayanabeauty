@@ -3,6 +3,7 @@ title: DEARIREAN -
 brand: DEARIREAN
 image: /catalog/box-dear-body-2.webp
 price: 30000
+oldPrice: 36000
 stock: 288
 order: 4
 sections: [Для кожи, Уход, Боксы]

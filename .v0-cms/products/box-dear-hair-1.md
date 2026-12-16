@@ -3,6 +3,7 @@ title: DEARIREAN -
 brand: DEARIREAN
 image: /catalog/box-dear-hair-1.webp
 price: 30000
+oldPrice: 38600
 stock: 288
 order: 4
 sections: [Для волос, Уход, Боксы]

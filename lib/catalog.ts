@@ -10,6 +10,7 @@ export type Product = Pricing & {
   category: string
   description: string
   shades: string[]
+  characteristics: string
 }
 
 export const sections = ['Все', 'Для лица','Для кожи', 'Для рук', 'Для волос', 'Солнце', 'Уход', 'Парфюмерия', 'Боксы', 'Протоколы', 'Разное' ]

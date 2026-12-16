@@ -29,5 +29,6 @@ export async function getCatalogProducts() {
     category: p.category,
     description: p.description,
     shades: p.shades,
+    characteristics: p.characteristics,
   }))
 }
