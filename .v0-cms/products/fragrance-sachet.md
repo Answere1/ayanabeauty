@@ -11,7 +11,7 @@ description: Парфюмированное саше для ароматизац
 characteristics: |
   Тип средства: Ароматическое саше
   Основа аромата: Растительные эфирные масла
-  Масса: 50 г
+  Вес: 50 г
 status: published
 gallery:
   - /catalog/fragrance-sachet/Fragrance-Sachet-2.jpg

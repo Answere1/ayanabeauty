@@ -31,8 +31,8 @@ function stem(word: string) {
 // Индекс строится один раз для набора товаров, а не при каждом вводе буквы.
 export function createCatalogSearch(products: Product[]) {
   const index = products.map(product => {
-    const { title, brand, category, sections } = product
-    const words = tokenize([title, brand, category, ...sections].join(' '))
+    const { title, brand, category, sections, characteristics } = product
+    const words = tokenize([title, brand, category, ...sections, characteristics].join(' '))
     return { product, text: words.join(' '), stems: new Set(words.map(stem)) }
   })
 

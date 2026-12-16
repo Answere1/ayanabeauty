@@ -230,7 +230,9 @@ export function Options({ volumes, price, shades }: OptionsProps) {
   </>
 }
 
-export function Shelf({ children, count }: { children: ReactNode; count: number }) {
+type ShelfProps = { title: string; children: ReactNode; count: number }
+
+export function Shelf({ title, children, count }: ShelfProps) {
   const track = useRef<HTMLDivElement>(null)
   function move(direction: number) {
     const row = track.current
@@ -240,8 +242,8 @@ export function Shelf({ children, count }: { children: ReactNode; count: number 
     row.scrollLeft = direction > 0 && row.scrollLeft >= max - 1 ? 0
       : direction < 0 && row.scrollLeft <= 1 ? max : target
   }
-  return <section className={s.related} aria-label="Похожие товары">
-    <h2>Похожие товары</h2>
+  return <section className={s.related} aria-label={title}>
+    <h2>{title}</h2>
     <div className={s.shelf} data-count={Math.min(6, count)}>
       <button aria-label="Предыдущие товары" onClick={() => move(-1)}><ChevronLeft /></button>
       <div className={s.track} ref={track}>{children}</div>

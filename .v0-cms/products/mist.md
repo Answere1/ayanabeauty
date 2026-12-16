@@ -13,7 +13,7 @@ characteristics: |
   Зона применения: Лицо
   Назначение: Увлажнение и освежение кожи
   Ключевые компоненты: Коллагеновая вода, PDRN, аминокислоты
-  Обьем: 100 мл
+  Объем: 100 мл
 status: published
 gallery:
   - /catalog/mist/cell29-riveron-mist-water.webp

@@ -36,6 +36,23 @@ function relatedTo(current: Product, products: Product[]) {
     .sort((a, b) => score(b) - score(a)).slice(0, 12)
 }
 
+function ProductShelf({ title, items }: { title: string; items: Product[] }) {
+  if (!items.length) return null
+
+  return (
+    <Shelf title={title} count={items.length}>
+      {items.map(item => (
+        <Link key={item.id} href={`/catalog/${item.id}`} prefetch={false}>
+          <Image src={item.image} width={200} height={160} alt="" />
+          <span className={s.brand}>{item.brand}</span>
+          <span>{item.title}</span>
+          <strong>{formatPrice(item.price)}</strong>
+        </Link>
+      ))}
+    </Shelf>
+  )
+}
+
 function ProductSpecs({ product }: { product: Product }) {
   const rows = [
     { label: 'Бренд', value: product.brand },
@@ -70,7 +87,12 @@ function ProductSpecs({ product }: { product: Product }) {
 
 export default async function ProductPage({ params }: Props) {
   const { product: p, products } = await findProduct(params)
-  const related = relatedTo(p, products)
+  const includedIds = new Set(p.includedProducts)
+  includedIds.delete(p.id)
+  const included = Array.from(includedIds)
+    .map(id => products.find(item => item.id === id))
+    .filter(item => item !== undefined)
+  const related = relatedTo(p, products.filter(item => !includedIds.has(item.id)))
   const photos = Array.from(new Set([p.image, ...p.gallery]))
   const discount = p.oldPrice && p.oldPrice > p.price && !p.volumes.length
     ? Math.round(100 * (1 - p.price / p.oldPrice)) : 0
@@ -117,16 +139,8 @@ export default async function ProductPage({ params }: Props) {
           </details>
         </div>
       </div>
-      {related.length > 0 && <Shelf key={p.id} count={related.length}>
-        {related.map(item => (
-          <Link key={item.id} href={`/catalog/${item.id}`} prefetch={false}>
-            <Image src={item.image} width={200} height={160} alt="" />
-            <span className={s.brand}>{item.brand}</span>
-            <span>{item.title}</span>
-            <strong>{formatPrice(item.price)}</strong>
-          </Link>
-        ))}
-      </Shelf>}
+      <ProductShelf key={`included-${p.id}`} title="Что сюда входит" items={included} />
+      <ProductShelf key={`related-${p.id}`} title="Похожие товары" items={related} />
     </main>
   </>
 }

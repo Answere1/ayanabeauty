@@ -317,6 +317,10 @@
   position: relative;
 }
 
+.shelf button {
+  z-index: 3;
+}
+
 .shelf button:first-child {
   left: -34px;
 }
@@ -327,6 +331,7 @@
 
 .track {
   display: flex;
+  justify-content: safe center;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;

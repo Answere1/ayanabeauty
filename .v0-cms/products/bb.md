@@ -14,7 +14,7 @@ characteristics: |
   Тип кожи: Все типы
   Назначение: Выравнивание тона и маскировка покраснений
   Ключевые компоненты: Комплекс 7-CICA на основе центеллы азиатской
-  Обьем: 30 мл
+  Объем: 30 мл
 status: published
 gallery:
   - /catalog/bb/repasive-blemish-balm-texture.webp

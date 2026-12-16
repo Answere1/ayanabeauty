@@ -4,7 +4,7 @@
 :root {
     --site-background: #fdfdfd;
     --site-text: #262520;
-    --site-width: 1240px;
+    --site-width: 1290px;
     --site-gutter: 36px;
     --site-content-width: min(var(--site-width), 100% - 2 * var(--site-gutter));
     --site-font: var(--font-inter), Arial, sans-serif;

@@ -13,7 +13,7 @@ characteristics: |
   Зона применения: Лицо
   Назначение: Уменьшение видимости пигментных пятен
   Ключевые компоненты: Комплекс TranexAlpha5 с транексамовой кислотой
-  Обьем: 50 мл
+  Объем: 50 мл
 status: published
 gallery:
   - /catalog/luonlight/cell29-luonlight-potency-cream-texture.webp

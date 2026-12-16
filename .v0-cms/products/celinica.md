@@ -13,7 +13,7 @@ characteristics: |
   Зона применения: Лицо
   Тип кожи: Все типы
   Назначение: Очищение от загрязнений и избытка себума
-  Обьем: 200 мл
+  Объем: 200 мл
 status: published
 gallery:
   - /catalog/celinica/cell29-celinica-gel-cleanser.webp

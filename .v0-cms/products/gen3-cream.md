@@ -13,7 +13,7 @@ characteristics: |
   Зона применения: Лицо
   Назначение: Смягчение кожи и удержание влаги
   Ключевые компоненты: 10 форм гиалуроновой кислоты и комплекс из трёх масел
-  Обьем: 50 мл
+  Объем: 50 мл
 status: published
 gallery:
   - /catalog/gen3/cell29-gen3-hyclair-cream-texture.webp

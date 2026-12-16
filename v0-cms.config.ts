@@ -12,6 +12,7 @@ export default defineConfig({
         image: fields.image(),
         price: z.number().int().positive(),
         gallery: z.array(fields.image()).default([]),
+        includedProducts: z.array(z.string().trim().min(1)).default([]),
         volumes: z.array(z.object({
           label: z.string().min(1),
           price: z.number().int().positive(),

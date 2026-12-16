@@ -11,7 +11,7 @@ description: Парфюмированный гель для душа с цвет
 characteristics: |
   Зона применения: Тело
   Ноты аромата: Бергамот, груша, жасмин, пион, роза
-  Обьем: 350мл
+  Объем: 350 мл
 status: published
 gallery:
   - /catalog/fragrance-bath/Fragrance-Showel-Gel-4.jpg

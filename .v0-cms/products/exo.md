@@ -14,7 +14,7 @@ characteristics: |
   Тип кожи: Все типы
   Назначение: Поддержание упругости и гладкости кожи
   Ключевые компоненты: Экзосомы, коллагеновая вода, факторы роста EGF и IGF
-  Обьем: 50 мл
+  Объем: 50 мл
 status: published
 gallery:
   - /catalog/exo-2/exo-recure-ampoule.webp

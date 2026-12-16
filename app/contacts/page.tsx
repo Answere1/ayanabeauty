@@ -12,7 +12,7 @@ export const metadata = pageMetadata(
 
 const contacts = {
     whatsappNumber: "+7 700 509 6169", 
-    instagramUrl: "https://www.instagram.com/ayana_dubai/", 
+    instagramUrl: "https://www.instagram.com/ayanabeauty_kz/", 
     email: "info@ayana.kz", 
     meetingText: "Туран 55/4, Астана, Казахстан",
 };
@@ -37,7 +37,7 @@ export default function AboutPage() {
     const instagram = contacts.instagramUrl.trim();
     const rows = [
         { icon: "whatsapp" as const, label: "WhatsApp", text: phone ? "+7 700 509 6169" : "", href: whatsapp },
-        { icon: "instagram" as const, label: "Instagram", text: instagram ? "@ayana_dubai" : "", href: instagram },
+        { icon: "instagram" as const, label: "Instagram", text: instagram ? "@ayanabeauty_kz" : "", href: instagram },
         { icon: "email" as const, label: "Электронная почта", text: email || "info@ayana.kz", href: "" },
         { icon: "meeting" as const, label: "Адрес", text: contacts.meetingText || "лоба", href: "" },
     ];
