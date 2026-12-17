@@ -5,7 +5,7 @@ image: /catalog/fragrance-hair.webp
 price: 9000
 stock: 288
 order: 4
-sections: [Для волос, Уход]
+sections: [Для волос]
 category: Масло
 description: Парфюмированное масло-эссенция с растительными маслами для питания волос и уменьшения пушистости.
 characteristics: |

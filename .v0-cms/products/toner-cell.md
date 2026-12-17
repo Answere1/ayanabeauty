@@ -5,7 +5,7 @@ image: /catalog/cell-toner.webp
 price: 24000
 stock: 320
 order: 3
-sections: [Для лица, Уход]
+sections: [Для лица]
 category: Тонеры
 description: Увлажняющий тонер на основе 70% коллагеновой воды. Содержит комплекс Aquaporin и три разновидности гиалуроновой кислоты. Помогает уменьшить стянутость и подготовить кожу к нанесению сыворотки.
 characteristics: |

@@ -5,7 +5,7 @@ image: /catalog/fragrance-bath-red.webp
 price: 14000
 stock: 288
 order: 4
-sections: [Для кожи, Уход]
+sections: [Для кожи]
 category: Гель для душа
 description: Парфюмированный гель для душа с цветочным ароматом Flourishing Garden. При контакте с водой образует кремовую пену.
 characteristics: |

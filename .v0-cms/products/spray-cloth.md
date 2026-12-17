@@ -5,7 +5,7 @@ image: /catalog/spray-cloth.webp
 price: 13300
 stock: 288
 order: 4
-sections: [Разное]
+sections: [Для дома, Разное]
 category: Спреи и мисты
 description: Парфюмированный спрей для одежды и текстиля.
 characteristics: |

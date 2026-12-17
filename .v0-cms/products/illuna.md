@@ -5,7 +5,7 @@ image: /catalog/illuna.webp
 price: 46000
 stock: 342
 order: 6
-sections: [Для кожи, Уход]
+sections: [Для кожи]
 category: Бустер
 description: Премиальный осветляющий бустер. Содержит экстракты плодов облепихи. Предназначен для интенсивного ухода за тусклой кожей с неравномерным тоном.
 characteristics: |

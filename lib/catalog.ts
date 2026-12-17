@@ -13,7 +13,7 @@ export type Product = Pricing & {
   characteristics: string
 }
 
-export const sections = ['Все', 'Для лица','Для кожи', 'Для рук', 'Для волос', 'Солнце', 'Уход', 'Парфюмерия', 'Боксы', 'Протоколы', 'Разное' ]
+export const sections = ['Все', 'Для лица','Для кожи', 'Для рук', 'Для волос', 'Солнце' , 'Парфюмерия', 'Для дома', 'Боксы', 'Протоколы', 'Разное' ]
 
 const numberFormat = new Intl.NumberFormat('ru-KZ')
 const pluralRules = new Intl.PluralRules('ru')

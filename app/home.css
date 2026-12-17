@@ -146,7 +146,7 @@
     text-align: center;
 }
 
-/* Общая лента товаров для трёх подборок на главной. */
+
 .care-track {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -189,9 +189,16 @@
 }
 
 @media (max-width: 700px) {
+
+    .home-banner .banner-window,
+    .jewelry-track,
+    #brands .brand-intro>img {
+        margin-inline: calc(-1 * var(--site-gutter));
+    }
+
     .care-carousel {
         position: relative;
-        --care-photo-size: min(60vw, 260px);
+        --care-photo-size: min(60vw, 240px);
     }
 
     .care-track {
@@ -223,6 +230,7 @@
         margin: 0 auto 16px;
     }
 
+
     .care-track strong {
         display: block;
         font-size: 15px;
@@ -253,6 +261,8 @@
     .care-arrow:active {
         opacity: .5;
     }
+
+
 }
 
 @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
@@ -331,7 +341,7 @@
 
 @media (max-width: 700px) {
     #care h2 {
-        font-size: 27px;
+        font-size: 20px;
     }
 
     #care .line,
@@ -353,6 +363,10 @@
         align-items: stretch;
         flex-direction: column;
         gap: 16px;
+    }
+
+    #brands .brand-intro>img {
+        width: calc(100% + 2 * var(--site-gutter));
     }
 
     #brands .brand-intro-reverse>div {
@@ -449,7 +463,7 @@
 }
 
 .jewelry-link-1:hover {
-background: #302d2a;
+    background: #302d2a;
 }
 
 .jewelry-link:hover {
@@ -472,18 +486,12 @@ background: #302d2a;
         margin-bottom: 18px;
     }
 
-    .jewelry-gallery {
-        max-width: 420px;
-        margin-inline: auto;
-    }
-
     .jewelry-dots {
         display: flex;
     }
 
     .jewelry-track {
         display: flex;
-        width: 100%;
         gap: 0;
         overflow-x: auto;
         scroll-snap-type: x mandatory;

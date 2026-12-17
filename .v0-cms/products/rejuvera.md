@@ -5,7 +5,7 @@ image: /catalog/rejuvera.webp
 price: 27000
 stock: 384
 order: 1
-sections: [Для лица, Уход, Для кожи]
+sections: [Для лица, Для кожи]
 category: Бустер
 description: Успокаивающий бустер с комплексом Phyto Marine. Предназначен для чувствительной кожи, склонной к раздражениям и покраснениям
 characteristics: |

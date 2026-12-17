@@ -5,7 +5,7 @@ image: /catalog/roll-on.webp
 price: 5000
 stock: 288
 order: 4
-sections: [Для кожи, Уход, Разное]
+sections: [Для кожи, Разное]
 category: Дезодорант
 description: Компактное ароматическое средство с роликовым аппликатором.
 characteristics: |

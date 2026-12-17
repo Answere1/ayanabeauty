@@ -5,7 +5,7 @@ image: /catalog/lipstick.webp
 price: 12000
 stock: 288
 order: 4
-sections: [Для лица, Уход]
+sections: [Для лица]
 category: Помады
 description: Парфюмированная помада с ухаживающими компонентами для смягчения губ.
 characteristics: |

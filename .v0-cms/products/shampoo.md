@@ -5,7 +5,7 @@ image: /catalog/shampoo.webp
 price: 12000
 stock: 288
 order: 4
-sections: [Для волос, Уход]
+sections: [Для волос]
 category: Шампуни
 description: Парфюмированный шампунь для очищения кожи головы, увлажнения волос и придания прикорневого объёма.
 characteristics: |

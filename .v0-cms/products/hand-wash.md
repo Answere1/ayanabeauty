@@ -5,7 +5,7 @@ image: /catalog/hand-wash.webp
 price: 7500
 stock: 288
 order: 4
-sections: [Для рук, Уход]
+sections: [Для рук]
 category: Мыло
 description: Парфюмированное жидкое мыло для ежедневного очищения рук.
 characteristics: |

@@ -5,7 +5,7 @@ image: /catalog/hand-cream.webp
 price: 5500
 stock: 288
 order: 4
-sections: [Для рук, Уход]
+sections: [Для рук]
 category: Крем для кожи
 description: Увлажняющий парфюмированный крем для рук, обеспечивающий мягкость и комфорт кожи.
 characteristics: |

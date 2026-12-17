@@ -5,7 +5,7 @@ image: /catalog/mist.webp
 price: 27000
 stock: 280
 order: 2
-sections: [Для кожи, Уход, Для лица]
+sections: [Для кожи, Для лица]
 category: Спреи и мисты
 description: Увлажняющий ампульный мист на основе коллагеновой воды. Устраняет ощущение сухости и подготавливает кожу к последующему уходу.
 characteristics: |
