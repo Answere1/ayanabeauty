@@ -2,46 +2,12 @@
     position: relative;
 }
 
-.home-banner img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.home-banner .banner-arrow {
-    position: absolute;
-    top: 90%;
-    transform: translateY(-40%);
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    border: 0;
-    border-radius: 60%;
-    background: #ffffffcc;
-    color: #454545cc;
-    font: 22px/1 Arial, sans-serif;
-    cursor: pointer;
-}
-
-.home-banner .banner-arrow-prev {
-    left: 12px;
-}
-
-.home-banner .banner-arrow-next {
-    right: 12px;
-}
-
 .home-banner .banner-window {
+    display: block;
     overflow: hidden;
     touch-action: pan-y pinch-zoom;
     user-select: none;
-    cursor: grab;
-}
-
-.home-banner .banner-window:active {
-    cursor: grabbing;
+    -webkit-user-drag: none;
 }
 
 .home-banner .banner-track {
@@ -50,14 +16,108 @@
 }
 
 .home-banner .banner-track img {
+    display: block;
     flex: 0 0 100%;
     min-width: 0;
+    width: 100%;
+    height: auto;
     pointer-events: none;
+}
+
+.home-banner .banner-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 86%);
+    color: #262520;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease, background-color 180ms ease;
+}
+
+.home-banner .banner-arrow-prev {
+    left: clamp(10px, 2vw, 24px);
+}
+
+.home-banner .banner-arrow-next {
+    right: clamp(10px, 2vw, 24px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .home-banner:hover .banner-arrow {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .home-banner .banner-arrow:hover {
+        background: white;
+    }
+}
+
+.home-banner .banner-arrow:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.home-banner .banner-dots,
+.jewelry-dots {
+    position: absolute;
+    bottom: clamp(0px, 1.1vw, 16px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+}
+
+.home-banner .banner-dots {
+    display: flex;
+}
+
+.home-banner .banner-dot,
+.jewelry-dot {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 40px;
+    touch-action: manipulation;
+}
+
+.home-banner .banner-dot::before,
+.jewelry-dot::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 25%), 0 1px 4px rgb(0 0 0 / 22%);
+    transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.home-banner .banner-dot[aria-current]::before,
+.jewelry-dot[aria-current]::before {
+    transform: scale(1.35);
+    background: #ffffffca;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 42%), 0 1px 4px rgb(0 0 0 / 30%);
+}
+
+.home-banner :focus-visible {
+    outline: 2px solid #28231f;
+    outline-offset: -3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .home-banner .banner-track {
         transition-duration: 1ms;
+    }
+
+    .home-banner .banner-arrow,
+    .home-banner .banner-dot::before,
+    .jewelry-dot::before {
+        transition: none;
     }
 }
 
@@ -350,13 +410,28 @@
     object-fit: contain;
 }
 
-.jewelry-prev,
-.jewelry-next,
 .jewelry-dots {
     display: none;
 }
 
 .jewelry-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 32px;
+    min-width: 180px;
+    min-height: 40px;
+    padding: 8px 20px;
+    background: #000;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+.jewelry-link-1 {
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -371,6 +446,10 @@
     font-weight: 500;
     letter-spacing: .07em;
     text-transform: uppercase;
+}
+
+.jewelry-link-1:hover {
+background: #302d2a;
 }
 
 .jewelry-link:hover {
@@ -398,6 +477,10 @@
         margin-inline: auto;
     }
 
+    .jewelry-dots {
+        display: flex;
+    }
+
     .jewelry-track {
         display: flex;
         width: 100%;
@@ -413,8 +496,19 @@
         scroll-snap-align: start;
     }
 
-    .jewelry-link {
+    .jewelry-link-1 {
         padding: 8px 20px;
         margin-top: 12px;
+    }
+
+    .jewelry-link {
+        padding: 8px 20px;
+        margin-top: 32px;
+    }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+    .jewelry-track {
+        scroll-behavior: smooth;
     }
 }

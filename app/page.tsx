@@ -11,10 +11,10 @@ export const metadata = pageMetadata(
 )
 
 const featuredIds = [
-  'lipstick',
-  'fragrance-mini',
-  'bb',
-  'gen3-cream',
+  'celinica',
+  'phytopeel',
+  'toner-cell',
+  'eau',
 ]
 
 // ID — имя файла из .v0-cms/products без расширения .md.

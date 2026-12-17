@@ -2,8 +2,7 @@
 title: Парфюм для волос
 brand: DEARIREAN
 image: /catalog/eau.webp
-price: 5000
-oldPrice: 8500
+price: 8500
 stock: 288
 order: 4
 sections: [Парфюмерия, Для волос]

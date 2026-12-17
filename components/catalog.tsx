@@ -1,7 +1,7 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
-import { Suspense, useMemo, useRef, useState } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { AlignLeft, ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
 import { catalogUrl, sections, type Product } from '@/lib/catalog'
 import { selectOffer } from '@/lib/pricing'
@@ -22,15 +22,28 @@ type Sort = (typeof sortOptions)[number][0]
 function SectionNavigation({ sections, active, onChange }: { sections: string[]; active: string; onChange: (section: string) => void }) {
   const strip = useRef<HTMLDivElement>(null)
 
-  function select(section: string) {
-    onChange(section)
-    const button = strip.current?.querySelectorAll('button')[sections.indexOf(section)]
-    button?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-  }
+  // Сохраняем положение страницы, прокручиваем только строку разделов.
+  useEffect(() => {
+    const row = strip.current
+    const button = row?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')
+    if (!row || !button) return
+
+    const reveal = () => {
+      const area = row.getBoundingClientRect()
+      const item = button.getBoundingClientRect()
+      if (item.left < area.left || item.right > area.right) {
+        row.scrollLeft += item.left - area.left - (area.width - item.width) / 2
+      }
+    }
+
+    const observer = new ResizeObserver(reveal)
+    observer.observe(row)
+    return () => observer.disconnect()
+  }, [active])
 
   function move(offset: number) {
     const index = sections.indexOf(active)
-    select(sections[(index + offset + sections.length) % sections.length])
+    onChange(sections[(index + offset + sections.length) % sections.length])
   }
 
   return (
@@ -38,7 +51,7 @@ function SectionNavigation({ sections, active, onChange }: { sections: string[];
       <button type="button" className="round-button" onClick={() => move(-1)} aria-label="Предыдущий раздел"><ChevronLeft size={14} aria-hidden="true" /></button>
       <div ref={strip} className="catalog-navigation-strip">
         {sections.map(section => (
-          <button type="button" className="section-link" aria-pressed={active === section} key={section} onClick={() => select(section)}>{section}</button>
+          <button type="button" className="section-link" aria-pressed={active === section} key={section} onClick={() => onChange(section)}>{section}</button>
         ))}
       </div>
       <button type="button" className="round-button" onClick={() => move(1)} aria-label="Следующий раздел"><ChevronRight size={14} aria-hidden="true" /></button>
@@ -66,7 +79,6 @@ function CatalogFromUrl({ products }: CatalogProps) {
 function CatalogContent({ products, params }: CatalogProps & { params: SearchParams }) {
   const available = sections.filter(name => name === 'Все' || products.some(p => p.sections.includes(name)))
   const section = available.find(name => name === params.get('section')) ?? 'Все'
-
 
   function navigate(
     name: string,
@@ -96,7 +108,6 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
   const [sort, setSort] = useState<Sort>('recommended')
   const [localFilters, setLocalFilters] = useState(defaultFilters)
   const { favorites, toggleFavorite } = useFavorites()
-  const [onlyFavorites, setOnlyFavorites] = useState(false)
   const brands = [...new Set(products.map(product => product.brand))]
   const activeBrands = brands.filter(brand =>
     params.getAll('brand').includes(brand)
@@ -126,31 +137,31 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
   }
 
   const search = useMemo(() => createCatalogSearch(products), [products])
-  const visibleProducts = search(query).filter(product => {
-    return (
-      (section === 'Все' || product.sections.includes(section)) &&
-      (!filters.brands.length || filters.brands.includes(product.brand)) &&
-      (!filters.categories.length || filters.categories.includes(product.category)) &&
-      (!onlyFavorites || favorites.includes(product.id))
-    )
-  }).flatMap(product => {
-    const offer = selectOffer(product, filters)
-    return offer ? [{ product, offer }] : []
-  })
+  const matches = search(query)
+  function getResults(criteria: Filters) {
+    return matches.flatMap(product => {
+      if (section !== 'Все' && !product.sections.includes(section)) return []
+      if (criteria.brands.length && !criteria.brands.includes(product.brand)) return []
+      if (criteria.categories.length && !criteria.categories.includes(product.category)) return []
+      if (criteria.onlyFavorites && !favorites.includes(product.id)) return []
+      const offer = selectOffer(product, criteria)
+      return offer ? [{ product, offer }] : []
+    })
+  }
+
+  const visibleProducts = getResults(filters)
 
   if (sort === 'price-up') visibleProducts.sort((a, b) => a.offer.price - b.offer.price)
   if (sort === 'price-down') visibleProducts.sort((a, b) => b.offer.price - a.offer.price)
   if (sort === 'name') visibleProducts.sort((a, b) => a.product.title.localeCompare(b.product.title, 'ru'))
 
   const activeSortLabel = sortOptions.find(([value]) => value === sort)?.[1]
-
-
+  const shortSortLabel = sort === 'price-up' ? 'Дешевле' : sort === 'price-down' ? 'Дороже' : activeSortLabel
 
   function reset() {
     setQuery('')
     navigate('Все', [], [], false)
     setLocalFilters(defaultFilters)
-    setOnlyFavorites(false)
   }
 
   return (
@@ -200,19 +211,27 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
         <SectionNavigation sections={available} active={section} onChange={navigate} />
       </header>
       <div className="catalog-layout">
-        <CatalogFilters brands={brands} categories={categories} filters={filters} onChange={setFilters} favoritesCount={favorites.length} onlyFavorites={onlyFavorites} onFavoritesChange={setOnlyFavorites} />
+        <CatalogFilters
+          brands={brands}
+          categories={categories}
+          filters={filters}
+          onChange={setFilters}
+          favoritesCount={favorites.length}
+          countResults={criteria => getResults(criteria).length}
+        />
+        <div className="results-toolbar">
+          <h2 id="results-heading">{filters.onlyFavorites ? 'Избранное' : section === 'Все' ? (filters.sale ? 'Со скидкой' : 'Все средства') : section}</h2>
+          <label className="catalog-sort">
+            <AlignLeft size={14} strokeWidth={1.7} aria-hidden="true" />
+            <span className="sort-full" aria-hidden="true">{activeSortLabel}</span>
+            <span className="sort-short" aria-hidden="true">{shortSortLabel}</span>
+            <ChevronDown size={13} strokeWidth={1.7} aria-hidden="true" />
+            <select aria-label="Сортировка" value={sort} onChange={event => setSort(event.target.value as Sort)}>
+              {sortOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select>
+          </label>
+        </div>
         <section className="catalog-results" aria-labelledby="results-heading">
-          <div className="results-toolbar">
-            <h2 id="results-heading">{onlyFavorites ? 'Избранное' : section === 'Все' ? (filters.sale ? 'Со скидкой' : 'Все средства') : section}</h2>
-            <label className="catalog-sort">
-              <AlignLeft size={14} strokeWidth={1.7} aria-hidden="true" />
-              <span aria-hidden="true">{activeSortLabel}</span>
-              <ChevronDown size={13} strokeWidth={1.7} aria-hidden="true" />
-              <select aria-label="Сортировка" value={sort} onChange={event => setSort(event.target.value as Sort)}>
-                {sortOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-              </select>
-            </label>
-          </div>
           {visibleProducts.length ? (
             <div className="product-grid">
               {visibleProducts.map(({ product, offer }, index) => (

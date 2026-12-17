@@ -2,16 +2,16 @@
 
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link'
 import { ProductPrice, SaleBadge } from '@/components/product-price'
 import { offerUrl, type Offer } from '@/lib/pricing'
 
 
 const banners = [
-    { src: '/img/cell29-banner-2.webp', alt: 'CELL29 — комплексный уход против морщин' },
-    { src: '/img/dearirean-banner.webp', alt: 'DearIrean — парфюмированный уход для волос' },
-    { src: '/img/box-banner.webp', alt: 'Коллекция средств DearIrean для тела, рук и губ' },
+    { src: '/img/cell29-banner-2.webp', alt: 'CELL29 — комплексный уход против морщин', href: '/catalog?section=Протоколы&brand=CELL29' },
+    { src: '/img/dearirean-banner.webp', alt: 'DearIrean — парфюмированный уход для волос', href: '/catalog?section=Боксы&brand=DEARIREAN' },
+    { src: '/img/box-banner.webp', alt: 'Коллекция средств DearIrean для тела, рук и губ', href: '/catalog?brand=DEARIREAN' },
 ]
 
 type HomeProduct = {
@@ -89,11 +89,9 @@ function Jewelry() {
     const track = useRef<HTMLDivElement>(null)
     const [active, setActive] = useState(0)
 
-    function move(step: number) {
+    function showPhoto(index: number) {
         const el = track.current
-        if (!el) return
-        const next = (active + step + jewelryBanners.length) % jewelryBanners.length
-        el.scrollTo({ left: next * el.clientWidth })
+        if (el) el.scrollTo({ left: index * el.clientWidth })
     }
 
     return (
@@ -123,20 +121,20 @@ function Jewelry() {
                         </div>
                     ))}
                 </div>
-                <button type="button" className="jewelry-prev" aria-label="Предыдущее фото украшений"
-                    onClick={() => move(-1)}>
-                    <ChevronLeft aria-hidden="true" size={20} strokeWidth={1.5} />
-                </button>
-                <button type="button" className="jewelry-next" aria-label="Следующее фото украшений"
-                    onClick={() => move(1)}>
-                    <ChevronRight aria-hidden="true" size={20} strokeWidth={1.5} />
-                </button>
-                <div className="jewelry-dots" role="status" aria-atomic="true">
-                    <span>Фото {active + 1} из {jewelryBanners.length}</span>
-                    {jewelryBanners.map(({ src }, index) => (
-                        <i key={src} aria-hidden="true" data-active={index === active} />
-                    ))}
-                </div>
+                {jewelryBanners.length > 1 && (
+                    <div className="jewelry-dots" role="group" aria-label="Выбор фото украшений">
+                        {jewelryBanners.map(({ src, alt }, index) => (
+                            <button
+                                key={src}
+                                type="button"
+                                className="jewelry-dot"
+                                aria-label={`Фото ${index + 1} из ${jewelryBanners.length}: ${alt}`}
+                                aria-current={active === index ? 'true' : undefined}
+                                onClick={() => showPhoto(index)}
+                            />
+                        ))}
+                    </div>
+                )}
             </div>
             <a className="jewelry-link" href="https://ayana.kz/" target="_blank"
                 rel="noopener noreferrer" aria-label="Перейти на сайт AYANA в новой вкладке">
@@ -146,85 +144,143 @@ function Jewelry() {
     )
 }
 
-export default function HomeClient({ products, dearirean, cell29 }: HomeProps) {
-    const [bannerIndex, setBannerIndex] = useState(0)
-    const [direction, setDirection] = useState(0)
-    const [drag, setDrag] = useState(0)
-    const startX = useRef<number | null>(null)
 
-    function changeBanner(step: number) {
-        if (direction || banners.length < 2) return
-        startX.current = null
-        setDrag(0)
-        setDirection(step)
-    }
+const BANNER_INTERVAL_MS = 6000
+
+function HomeBanner() {
+    const [index, setIndex] = useState(0)
+    const [step, setStep] = useState(0)
+    const [drag, setDrag] = useState(0)
+    const [hovered, setHovered] = useState(false)
+    const [focused, setFocused] = useState(false)
+    const [dragging, setDragging] = useState(false)
+    const startX = useRef<number | null>(null)
+    const swiped = useRef(false)
+    const count = banners.length
+    const active = (index + step + count) % count
+
+    useEffect(() => {
+        if (count < 2 || hovered || focused || dragging || step) return
+
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+        let timer: number | undefined
+        function schedule() {
+            window.clearTimeout(timer)
+            if (!document.hidden && !motion.matches) {
+                timer = window.setTimeout(() => setStep(1), BANNER_INTERVAL_MS)
+            }
+        }
+
+        schedule()
+        document.addEventListener('visibilitychange', schedule)
+        motion.addEventListener('change', schedule)
+        return () => {
+            window.clearTimeout(timer)
+            document.removeEventListener('visibilitychange', schedule)
+            motion.removeEventListener('change', schedule)
+        }
+    }, [count, hovered, focused, dragging, step, index])
 
     function finishSlide() {
-        if (!direction) return
-        setBannerIndex(current => (current + direction + banners.length) % banners.length)
-        setDirection(0)
+        if (!step) return
+        setIndex(active)
+        setStep(0)
     }
 
+    function releaseDrag() {
+        startX.current = null
+        setDragging(false)
+        setDrag(0)
+    }
+
+    if (!count) return null
+    return (
+        <section className="home-banner" aria-label="Коллекции AYANA" aria-roledescription="карусель"
+            onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true) }}
+            onPointerLeave={() => setHovered(false)}
+            onFocus={event => setFocused(event.target.matches(':focus-visible'))}
+            onBlur={() => setFocused(false)}
+        >
+            <Link href={banners[active].href}
+                className="banner-window"
+                draggable={false}
+                aria-label={`${banners[active].alt}. Перейти в каталог`}
+                onClick={event => {
+                    if (event.detail > 0 && swiped.current) event.preventDefault()
+                }}
+                onPointerDown={event => {
+                    if (!event.isPrimary || event.button !== 0) return
+                    swiped.current = false
+                    if (count < 2) return
+                    event.currentTarget.setPointerCapture(event.pointerId)
+                    startX.current = event.clientX
+                    setDragging(true)
+                }}
+                onPointerMove={event => {
+                    if (startX.current === null || !event.isPrimary) return
+                    const distance = event.clientX - startX.current
+                    if (Math.abs(distance) > 8) swiped.current = true
+                    if (step || !swiped.current) return
+                    const limit = event.currentTarget.clientWidth - 1
+                    setDrag(Math.max(-limit, Math.min(limit, distance)))
+                }}
+                onPointerUp={event => {
+                    if (startX.current === null || !event.isPrimary) return
+                    const distance = event.clientX - startX.current
+                    const threshold = Math.min(60, event.currentTarget.clientWidth * 0.14)
+                    if (Math.abs(distance) > 8) swiped.current = true
+                    if (!step && Math.abs(distance) >= threshold) setStep(distance < 0 ? 1 : -1)
+                    releaseDrag()
+                }}
+                onPointerCancel={releaseDrag}
+                onLostPointerCapture={releaseDrag}
+            >
+                <div className="banner-track" key={index}
+                    style={{
+                        transform: `translateX(calc(${-100 * (Number(count > 1) + Math.sign(step))}% + ${drag}px))`,
+                        transition: drag ? 'none' : undefined,
+                    }}
+                    onTransitionEnd={finishSlide}
+                >
+                    {(count > 1 ? [-1, 0, 1] : [0]).map(offset => {
+                        const target = offset === Math.sign(step) ? active : (index + offset + count) % count
+                        const banner = banners[target]
+                        return <Image key={offset} src={banner.src} alt={offset === 0 ? banner.alt : ''}
+                            width={1774} height={887} sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1362px) calc(100vw - 72px), 1290px"
+                            loading="eager" fetchPriority={offset === 0 ? 'high' : 'low'} draggable={false} />
+                    })}
+                </div>
+            </Link>
+
+            {count > 1 && <>
+                <button type="button" className="banner-arrow banner-arrow-prev"
+                    aria-label="Предыдущий баннер" onClick={() => { if (!step) setStep(-1) }}>
+                    <ChevronLeft aria-hidden="true" size={22} strokeWidth={1.5} />
+                </button>
+                <button type="button" className="banner-arrow banner-arrow-next"
+                    aria-label="Следующий баннер" onClick={() => { if (!step) setStep(1) }}>
+                    <ChevronRight aria-hidden="true" size={22} strokeWidth={1.5} />
+                </button>
+                <div className="banner-dots" role="group" aria-label="Выбор баннера">
+                    {banners.map((banner, i) => (
+                        <button key={banner.src} type="button" className="banner-dot"
+                            aria-label={`Баннер ${i + 1} из ${count}: ${banner.alt}`}
+                            aria-current={active === i ? 'true' : undefined}
+                            onClick={() => { if (!step) setStep(i - index) }} />
+                    ))}
+                </div>
+            </>}
+        </section>
+    )
+}
+
+
+
+export default function HomeClient({ products, dearirean, cell29 }: HomeProps) {
     return (
         <>
             <main>
-                <div className="home-banner" role="region" aria-label="Коллекции AYANA">
-                    <div className="banner-window"
-                        onPointerDown={event => {
-                            if (direction || !event.isPrimary || event.button !== 0 || banners.length < 2) return
-                            event.currentTarget.setPointerCapture(event.pointerId)
-                            startX.current = event.clientX
-                        }}
-                        onPointerMove={event => {
-                            if (startX.current === null || !event.isPrimary) return
-                            const width = event.currentTarget.clientWidth
-                            setDrag(Math.max(-width + 1, Math.min(width - 1, event.clientX - startX.current)))
-                        }}
-                        onPointerUp={event => {
-                            if (startX.current === null || !event.isPrimary) return
-                            const distance = event.clientX - startX.current
-                            const threshold = Math.min(60, event.currentTarget.clientWidth * 0.14)
-                            changeBanner(Math.abs(distance) < threshold ? 0 : distance < 0 ? 1 : -1)
-                        }}
-                        onPointerCancel={() => { startX.current = null; setDrag(0) }}
-                    >
-                        <div className="banner-track" key={bannerIndex}
-                            style={{
-                                transform: `translateX(calc(${-100 * (1 + direction)}% + ${drag}px))`,
-                                transition: drag ? 'none' : undefined,
-                            }}
-                            onTransitionEnd={finishSlide}>
-                            {[-1, 0, 1].map(offset => {
-                                const banner = banners[(bannerIndex + offset + banners.length) % banners.length]
-                                return <Image key={offset} src={banner.src} alt={offset === 0 ? banner.alt : ''}
-                                    width={1774} height={887} sizes="(max-width: 1200px) 100vw, 1140px"
-                                    loading="eager" fetchPriority={offset === 0 ? 'high' : 'low'} draggable={false} />
-                            })}
-                        </div>
-                    </div>
-
-                    {banners.length > 1 && (
-                        <>
-                            <button
-                                type="button"
-                                className="banner-arrow banner-arrow-prev"
-                                aria-label="Предыдущий баннер"
-                                onClick={() => changeBanner(-1)}
-                            >
-                                ‹
-                            </button>
-
-                            <button
-                                type="button"
-                                className="banner-arrow banner-arrow-next"
-                                aria-label="Следующий баннер"
-                                onClick={() => changeBanner(1)}
-                            >
-                                ›
-                            </button>
-                        </>
-                    )}
-                </div>
+                <HomeBanner />
                 <section id="care">
                     <div className="section-title"><h2>Бестселлеры</h2>
                     </div>
@@ -242,7 +298,7 @@ export default function HomeClient({ products, dearirean, cell29 }: HomeProps) {
                             <div >
                                 <h2 className="brand-cell29">CELL29</h2>
                                 <p>Корейская продукция для заботы о себе.</p>
-                                <Link href="/catalog?brand=CELL29" className="jewelry-link">
+                                <Link href="/catalog?brand=CELL29" className="jewelry-link-1">
                                     Смотреть коллекцию
                                 </Link>
                             </div>
@@ -261,7 +317,7 @@ export default function HomeClient({ products, dearirean, cell29 }: HomeProps) {
                             <div >
                                 <h2 className="brand-dearirean">DearIrean</h2>
                                 <p>Будьте всегда красивы</p>
-                                <Link href="/catalog?brand=DEARIREAN" className="jewelry-link">
+                                <Link href="/catalog?brand=DEARIREAN" className="jewelry-link-1">
                                     Смотреть коллекцию
                                 </Link>
                             </div>
