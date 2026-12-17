@@ -12,7 +12,6 @@ export const metadata = pageMetadata(
 )
 
 export default async function Page() {
-  'use cache'
   const products = await getCatalogProducts()
   return (
     <div>

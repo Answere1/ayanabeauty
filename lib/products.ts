@@ -4,7 +4,6 @@ import config from '@/v0-cms.config'
 const cms = createCms({ config })
 
 export async function getPublishedProducts() {
-  'use cache'
 
   const entries = await cms.getEntries('products')
 
