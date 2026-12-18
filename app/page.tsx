@@ -10,7 +10,8 @@ export const metadata = pageMetadata(
   'В каталоге AYANA Beauty — косметика CELL29 и DearIrean для лица, тела и волос, а также парфюмерия. Уточните наличие и оформите заказ в WhatsApp.',
 )
 
-const featuredIds = [
+// Порядок показа на главной среди товаров с bestseller: true.
+const featuredOrder = [
   'celinica',
   'phytopeel',
   'toner-cell',
@@ -23,6 +24,8 @@ const cell29Ids = ['celinica', 'rejuvera', 'exo', 'tendew']
 
 export default async function Page() {
   const products = await getCatalogProducts()
+  const hits = products.filter(p => p.bestseller).map(p => p.id)
+  const featuredIds = [...new Set([...featuredOrder.filter(id => hits.includes(id)), ...hits])].slice(0, 4)
 
   function selectProducts(ids: string[], brand?: string) {
     const available = products.filter(p =>
@@ -33,7 +36,7 @@ export default async function Page() {
     const order = brand ? [...new Set([...ids, ...byId.keys()])] : ids
     return order.flatMap(id => {
       const p = byId.get(id)
-      return p ? [{ id: p.id, name: p.title, image: p.image, offer: selectOffer(p) }] : []
+      return p ? [{ id: p.id, name: p.title, bestseller: p.bestseller, image: p.image, offer: selectOffer(p) }] : []
     }).slice(0, 4)
   }
 

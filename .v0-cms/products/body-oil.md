@@ -5,7 +5,7 @@ image: /catalog/body-oil.webp
 price: 23000
 stock: 288
 order: 4
-sections: [Для кожи]
+sections: [Для тела]
 category: Масло 
 description: Ароматическое масло-эссенция для питания и смягчения кожи тела.
 characteristics: |

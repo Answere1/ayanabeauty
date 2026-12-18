@@ -5,7 +5,7 @@ image: /catalog/mousse.webp
 price: 10500
 stock: 288
 order: 4
-sections: [Для кожи]
+sections: [Для тела]
 category: Муссы
 description: Парфюмированный мусс для душа с пантенолом и ниацинамидом. Густая пена мягко очищает кожу тела.
 characteristics: |

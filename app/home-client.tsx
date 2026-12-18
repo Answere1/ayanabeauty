@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link'
-import { ProductPrice, SaleBadge } from '@/components/product-price'
+import { ProductPrice, ProductBadges } from '@/components/product-price'
 import { offerUrl, type Offer } from '@/lib/pricing'
 
 
@@ -18,6 +18,7 @@ type HomeProduct = {
     id: string
     name: string
     image: string
+    bestseller: boolean
     offer: Offer
 }
 
@@ -49,7 +50,7 @@ function ProductStrip({ products, label }: { products: HomeProduct[]; label: str
                 {products.map(item => (
                     <Link key={item.id} href={offerUrl(item.id, item.offer)}>
                         <span className="care-photo">
-                            <SaleBadge discount={item.offer.discount} />
+                            <ProductBadges discount={item.offer.discount} bestseller={item.bestseller} />
                             <Image
                                 src={item.image}
                                 alt=""
@@ -59,9 +60,9 @@ function ProductStrip({ products, label }: { products: HomeProduct[]; label: str
                             />
                         </span>
                         <strong>{item.name}</strong>
-                        {item.offer.discount > 0 && (
-                            <span className="care-price"><ProductPrice offer={item.offer} centered /></span>
-                        )}
+                        <span className="care-price">
+                            <ProductPrice offer={item.offer} centered />
+                        </span>
                     </Link>
                 ))}
             </div>
@@ -281,11 +282,11 @@ export default function HomeClient({ products, dearirean, cell29 }: HomeProps) {
         <>
             <main>
                 <HomeBanner />
-                <section id="care">
+                {products.length > 0 && <section id="care">
                     <div className="section-title"><h2>Бестселлеры</h2>
                     </div>
                     <ProductStrip products={products} label="Бестселлеры" />
-                </section>
+                </section>}
                 <section id="brands" aria-label="Коллекции брендов">
                     <article>
                         <div className="brand-intro brand-intro-reverse">
@@ -301,6 +302,7 @@ export default function HomeClient({ products, dearirean, cell29 }: HomeProps) {
                                 <Link href="/catalog?brand=CELL29" className="jewelry-link-1">
                                     Смотреть коллекцию
                                 </Link>
+                                <Link href="/brands/cell29" className="cell29-about">О бренде</Link>
                             </div>
                         </div>
                         <ProductStrip products={cell29} label="Товары CELL29" />

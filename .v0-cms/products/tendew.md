@@ -5,7 +5,7 @@ image: /catalog/tendew.webp
 price: 23000
 stock: 384
 order: 1
-sections: [Для кожи]
+sections: [Для тела]
 category: Крем для кожи
 description: Крем для увлажнения, восстановления и придания сияния коже. Предназначен для создания эффекта здоровой, гладкой и сияющей кожи.
 characteristics: |

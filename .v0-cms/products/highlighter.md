@@ -5,7 +5,7 @@ image: /catalog/highlighter.webp
 price: 5500
 stock: 288
 order: 4
-sections: [Для лица, Для кожи]
+sections: [Для лица, Для тела]
 category: Декоративная косметика
 description: Парфюмированный хайлайтер для придания коже деликатного сияния.
 characteristics: |

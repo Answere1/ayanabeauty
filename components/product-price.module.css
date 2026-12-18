@@ -41,7 +41,21 @@
   pointer-events: none;
   z-index: 1;
 }
-.corner { position: absolute; top: 8px; left: 8px; }
+.badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  pointer-events: none;
+  text-transform: none;
+}
+.hit { background: #332720; }
+.corner {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  max-width: calc(100% - 56px);
+  z-index: 1;
+}
 .sr {
   inset: 0 auto auto 0;
   position: absolute;

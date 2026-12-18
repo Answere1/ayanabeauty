@@ -5,7 +5,7 @@ image: /catalog/spf.webp
 price: 24000
 stock: 342
 order: 6
-sections: [Для лица, Солнце]
+sections: [Для лица, Для тела, Солнце]
 category: Защита от солнца
 description: Солнцезащитный восстанавливающий крем SPF50+ PA+++ с PDRN. Защищает от ультрафиолетового излучения и поддерживает восстановление кожи.
 characteristics: |

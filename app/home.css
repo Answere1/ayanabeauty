@@ -1,3 +1,4 @@
+
 .home-banner {
     position: relative;
 }
@@ -167,7 +168,7 @@
 
 .care-price {
     display: block;
-    margin-top: 6px;
+    margin-top: 10px;
     font-size: 15px;
     font-weight: 600;
 }
@@ -331,6 +332,8 @@
     padding-left: 9%;
 }
 
+
+
 #brands .brand-dearirean {
     color: #895C3B;
 }
@@ -445,7 +448,8 @@
     text-transform: uppercase;
 }
 
-.jewelry-link-1 {
+.jewelry-link-1,
+.cell29-about  {
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -464,6 +468,35 @@
 
 .jewelry-link-1:hover {
     background: #302d2a;
+}
+
+#brands .cell29-actions {
+    display: grid;
+    grid-auto-rows: 1fr;
+    width: fit-content;
+    max-width: 100%;
+    gap: 10px;
+    padding-top: 12px;
+}
+
+#brands .cell29-actions > a {
+    margin-top: 0;
+    min-width: min(180px, 100%);
+    text-align: center;
+}
+
+@media (min-width: 701px) and (max-width: 820px) {
+    #brands .cell29-actions > a {
+        padding-inline: 6px;
+    }
+}
+
+#brands .cell29-about {
+    background: #001E8A;
+}
+
+#brands .cell29-about:hover {
+    background: #001668;
 }
 
 .jewelry-link:hover {
@@ -507,6 +540,7 @@
     .jewelry-link-1 {
         padding: 8px 20px;
         margin-top: 12px;
+        margin-right: 5px;
     }
 
     .jewelry-link {

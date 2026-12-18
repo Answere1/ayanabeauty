@@ -5,7 +5,7 @@ image: /catalog/pdrnix.webp
 price: 46000
 stock: 342
 order: 6
-sections: [Для кожи]
+sections: [Для тела]
 category: Бустер
 description: Восстанавливающий бустер с PDRN, полученным из ДНК лосося, и пятью растительными экстрактами. Направлен на повышение эластичности и улучшение состояния кожи.
 characteristics: |

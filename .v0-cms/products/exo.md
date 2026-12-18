@@ -5,7 +5,7 @@ image: /catalog/exo-2.webp
 price: 23000
 stock: 320
 order: 3
-sections: [Для лица, Для кожи]
+sections: [Для лица, Для тела]
 category: Сыворотка
 description: Регенерирующая сыворотка с экзосомами, факторами роста EGF, IGF и коллагеновой водой. Направлена на повышение упругости и восстановление кожи.
 characteristics: |

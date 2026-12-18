@@ -20,6 +20,7 @@ html {
     scroll-padding-top: 20px;
 }
 
+
 body {
     margin: 0;
     background: var(--site-background);
@@ -49,7 +50,7 @@ button {
 
 :where(main) {
     width: var(--site-content-width);
-    margin: 28px auto 0;
+    margin: 18px auto 0;
 }
 
 
@@ -66,11 +67,16 @@ button {
 }
 
 .site-header {
-    width: var(--site-content-width);
-    margin: 15.5px auto 0;
-    border-bottom: 1px solid #e5e1da;
-    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--site-background);
 
+    width: var(--site-content-width);
+    margin: 1px auto 0;
+    text-align: center;
+    padding-top: 17px
+    
 }
 
 .header-nav {
@@ -79,13 +85,14 @@ button {
     align-items: center;
     justify-items: center;
     gap: clamp(24px, 4vw, 64px);
+    border-bottom: 1px solid #e5e1da;
 }
 
 .header-links,
 .header-links1 {
     display: flex;
     align-items: center;
-    gap: 70px;
+    gap: clamp(24px, 9vw - 42px, 70px);
     padding-bottom: 8px;
     white-space: nowrap;
 }
@@ -99,7 +106,7 @@ button {
 }
 
 .header-nav a {
-    font-weight: 500;
+    font-weight: 550;
     font-size: 13px;
     line-height: 1.4;
     text-transform: uppercase;
@@ -114,6 +121,53 @@ button {
 
 .wordmark {
     height: 56px;
+}
+
+/* Категории под логотипом */
+.header-categories {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    font-size: clamp(12px, 1vw, 14px);
+    line-height: 1.4;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.header-categories a {
+    flex: none;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    white-space: nowrap;
+}
+
+.header-categories a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}
+
+@media (hover: hover) {
+    .header-categories a:hover {
+        color: #895c3b;
+    }
+}
+
+@media (min-width: 701px) {
+    body:has(.header-categories) .catalog-shell .catalog-navigation {
+        display: none;
+    }
+}
+
+
+@media (max-width: 700px) {
+    body:has(main.catalog-shell) .header-categories {
+        display: none;
+    }
 }
 
 /* Подвал */
@@ -164,13 +218,32 @@ button {
     }
 
     .site-header {
-        width: calc(100% - 72px);
-        padding: 6px 6px;
+        width: 100%;
+        padding-top: 6px;
     }
 
     .header-nav {
         display: flex;
         justify-content: center;
+        margin-inline: 36px;
+        padding-bottom: 6px;
+    }
+
+    body:has(main.catalog-shell) .site-header:has(.header-categories) {
+        width: 100%;
+
+    }
+
+    .header-categories {
+        gap: 20px;
+        padding-inline: var(--site-gutter);
+        scroll-padding-inline: var(--site-gutter);
+        font-size: 14px;
+        scrollbar-width: none;
+    }
+
+    .header-categories::-webkit-scrollbar {
+        display: none;
     }
 
     .header-links,

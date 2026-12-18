@@ -6,6 +6,7 @@ export type Product = Pricing & {
   brand: string
   image: string
   order: number
+  bestseller: boolean
   sections: string[]
   category: string
   description: string
@@ -13,7 +14,8 @@ export type Product = Pricing & {
   characteristics: string
 }
 
-export const sections = ['Все', 'Для лица','Для кожи', 'Для рук', 'Для волос', 'Солнце' , 'Парфюмерия', 'Для дома', 'Боксы', 'Протоколы', 'Разное' ]
+export const popularSection = 'Популярные'
+export const sections = [ popularSection, 'Для лица','Для тела', 'Для рук', 'Для волос', 'Солнце' , 'Парфюмерия', 'Для дома', 'Боксы', 'Протоколы', 'Разное' ]
 
 const numberFormat = new Intl.NumberFormat('ru-KZ')
 const pluralRules = new Intl.PluralRules('ru')

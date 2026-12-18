@@ -4,7 +4,7 @@ import { Heart } from 'lucide-react'
 import { plural, type Product } from '@/lib/catalog'
 
 import { offerUrl, type Offer } from '@/lib/pricing'
-import { ProductPrice, SaleBadge } from './product-price'
+import { ProductPrice, ProductBadges } from './product-price'
 
 function Favorite({ product, active, onToggle }: { product: Product; active: boolean; onToggle: () => void }) {
   return (
@@ -25,7 +25,7 @@ export function ProductCard({ product, offer, priority, favorite, onFavorite }: 
         <Link href={href} className="product-image-link" aria-label={`Подробнее: ${title}`}>
           <Image src={image} alt="" width={450} height={600} preload={priority} />
         </Link>
-        <SaleBadge discount={offer.discount} />
+        <ProductBadges discount={offer.discount} bestseller={product.bestseller} />
         <Favorite product={product} active={favorite} onToggle={onFavorite} />
       </div>
       <div className="product-copy">

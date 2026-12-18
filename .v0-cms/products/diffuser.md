@@ -1,7 +1,7 @@
 ---
 title: Scent Diffuser - Ароматический диффузор для дома
 brand: DEARIREAN
-image: /catalog/diffuzer.webp
+image: /catalog/diffuser.webp
 price: 10500
 stock: 288
 order: 4
@@ -16,6 +16,6 @@ characteristics: |
   Объем: 160 мл
 status: published
 gallery:
-  - /catalog/diffuzer/dearirean-diffusers-original.webp
-  - /catalog/diffuzer/dearirean-sweet-dreams.webp
+  - /catalog/diffuser/dearirean-diffusers-original.webp
+  - /catalog/diffuser/dearirean-sweet-dreams.webp
 ---

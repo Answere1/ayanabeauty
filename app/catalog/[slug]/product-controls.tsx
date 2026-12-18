@@ -6,7 +6,7 @@ import { Suspense, useEffect, useRef, useState, type ReactNode, type TouchEvent 
 import { useSearchParams } from 'next/navigation'
 import { formatPrice } from '@/lib/catalog'
 import { offerFor, selectOffer, type Pricing } from '@/lib/pricing'
-import { ProductPrice, SaleBadge } from '@/components/product-price'
+import { ProductPrice, ProductBadges, SaleBadge } from '@/components/product-price'
 import s from './product.module.css'
 import g from './gallery.module.css'
 
@@ -98,8 +98,7 @@ export function Gallery({ images, title, discount, bestseller }: GalleryProps) {
           <Maximize2 size={18} aria-hidden="true" />
         </button>
         <div className={s.labels} style={{ pointerEvents: 'none' }}>
-          <SaleBadge discount={discount} inline />
-          {bestseller && 'Бестселлер'}
+          <ProductBadges discount={discount} bestseller={bestseller} inline />
         </div>
         {many && <Arrows step={step} />}
       </div>
@@ -260,7 +259,7 @@ function Overview(props: OverviewProps & { selected?: string | null }) {
             <button type="button" key={v.label} aria-pressed={offer.label === v.label}
               onClick={() => changeVolume(v.label)}>
               {v.label}
-              <SaleBadge discount={offerFor(v).discount} inline />
+              <SaleBadge discount={offerFor(v).discount} />
             </button>
           ))}
         </div>}

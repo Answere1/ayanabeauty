@@ -5,8 +5,9 @@ image: /catalog/celinica.webp
 price: 25000
 stock: 320
 order: 3
-sections: [Для лица, Для кожи]
+sections: [Для лица, Для тела]
 category: Гель для умывания
+bestseller: true
 description: Мягкий очищающий гель со сбалансированным pH и AHA-кислотами. Удаляет загрязнения и избыток себума, способствует деликатному отшелушиванию.
 characteristics: |
   Тип средства: Гель для умывания

@@ -5,7 +5,7 @@ image: /catalog/body-scrub.webp
 price: 17600
 stock: 288
 order: 4
-sections: [Для кожи]
+sections: [Для тела]
 category: Скрабы
 description: Парфюмированный скраб для отшелушивания ороговевших клеток, придания коже гладкости и мягкости.
 characteristics: |

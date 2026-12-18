@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation'
 import { getPublishedProducts } from '@/lib/products'
 import { catalogUrl } from '@/lib/catalog'
 import { selectOffer, offerUrl } from '@/lib/pricing'
-import { ProductPrice, SaleBadge } from '@/components/product-price'
+import { ProductPrice, ProductBadges } from '@/components/product-price'
 import { ProductOverview, Shelf } from './product-controls'
 import s from './product.module.css'
 
@@ -47,7 +47,7 @@ function ProductShelf({ title, items }: { title: string; items: Product[] }) {
         const offer = selectOffer(item)
         return (
           <Link key={item.id} href={offerUrl(item.id, offer)} prefetch={false}>
-            <SaleBadge discount={offer.discount} />
+            <ProductBadges discount={offer.discount} bestseller={item.bestseller} />
             <Image src={item.image} width={200} height={160} alt="" />
             <span className={s.brand}>{item.brand}</span>
             <span>{item.title}</span>
