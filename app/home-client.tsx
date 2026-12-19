@@ -297,7 +297,7 @@ export default function HomeClient({ products, dearirean, cell29 }: HomeProps) {
                                 height={377}
                             />
                             <div >
-                                <h2 className="brand-cell29">CELL29</h2>
+                                <h2 className="brand-cell29">CELL:29</h2>
                                 <p>Корейская продукция для заботы о себе.</p>
                                 <Link href="/catalog?brand=CELL29" className="jewelry-link-1">
                                     Смотреть коллекцию

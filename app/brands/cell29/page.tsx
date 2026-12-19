@@ -1,19 +1,52 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ProductPrice } from '@/components/product-price'
+import { ProductBadges, ProductPrice } from '@/components/product-price'
 import { plural } from '@/lib/catalog'
 import { selectOffer, offerUrl } from '@/lib/pricing'
 import { getPublishedProducts } from '@/lib/products'
-import { pageMetadata } from '@/lib/seo'
+import JsonLd from '@/components/JsonLd'
+import { origin, pageMetadata, productPath } from '@/lib/seo'
 import BrandCatalog from './brand-catalog'
 import s from './cell29.module.css'
 
-export const metadata = pageMetadata(
-  '/brands/cell29',
-  'CELL:29 — корейская косметика для лица | AYANA Beauty',
-  'О бренде CELL:29, его лаборатории и средствах для домашнего ухода. Выберите отдельный продукт или готовый набор в AYANA Beauty.',
-  '/img/cell29/hero.jpg',
-)
+const brandPath = '/brands/cell29'
+const title = 'CELL29 — корейская косметика для лица в Астане | AYANA Beauty'
+const description = 'Каталог CELL:29 с ценами в тенге. Выберите крем, сыворотку или готовый набор для ухода за лицом. Закажите в WhatsApp с доставкой по Казахстану.'
+const hero = '/img/cell29/hero.jpg'
+
+export const metadata = pageMetadata(brandPath, title, description, hero)
+
+function cell29Schema(entries: { id: string; name: string }[]) {
+  if (!origin) return null
+  const url = origin + brandPath
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': url + '#page',
+    url,
+    name: title,
+    description,
+    inLanguage: 'ru-KZ',
+    image: origin + hero,
+    about: { '@type': 'Brand', name: 'CELL:29', alternateName: 'CELL29' },
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Каталог', item: origin + '/catalog' },
+        { '@type': 'ListItem', position: 2, name: 'CELL:29', item: url },
+      ],
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      name: 'Средства и протоколы ухода CELL:29',
+      numberOfItems: entries.length,
+      itemListElement: entries.map(({ id, name }, index) => ({
+        '@type': 'ListItem', position: index + 1, name,
+        url: origin + productPath(id),
+      })),
+    },
+  }
+}
 
 const sets = [
   ['box-wrinkles', 'morshchiny', 'Против морщин', 'Мелкие морщины, заломы и потеря упругости.'],
@@ -35,17 +68,10 @@ const audience = [
   ['Подросткам', 'Если выбираете уход для подростка, уточните возрастные ограничения конкретного средства.'],
 ]
 
-const steps = [
-  ['Выберите уход', 'Откройте карточку средства или один из четырёх наборов.'],
-  ['Напишите нам', 'В WhatsApp мы ответим на вопросы о составе и поможем оформить заказ.'],
-  ['Получите заказ', 'Согласуйте доставку или заберите заказ в шоуруме AYANA Beauty в Астане.'],
-]
-
 // Сохраняем порядок витрины CELL:29. Новинки из CMS появятся после этих позиций.
 const order = ['riverfill-cream', 'exo', 'wts-shot', 'illuna', 'luonlight', 'phytopeel',
   'pdrnix', 'tendew', 'rejuvera', 'gen3-ampoule', 'gen3-cream', 'toner-cell',
   'celinica', 'spf', 'bb', 'mist', 'collagen-react']
-const hits = new Set(['riverfill-cream', 'exo', 'illuna', 'phytopeel', 'tendew'])
 
 function groupFor(id: string, category: string) {
   if (['bb', 'mist'].includes(id)) return 'BB-крем и мист'
@@ -62,8 +88,8 @@ export default async function Cell29Page() {
     if (!item) return []
     const offer = selectOffer(item)
     return [{
-      title, summary, photo, offer, href: offerUrl(id, offer),
-      included: item.includedProducts,
+      id, title, summary, photo, offer, href: offerUrl(id, offer),
+      included: item.includedProducts, bestseller: item.bestseller,
     }]
   })
   const items = products
@@ -77,7 +103,7 @@ export default async function Cell29Page() {
       return {
         id: p.id, name, image: p.image, description: p.description,
         type: [subtitle || p.category, volume].filter(Boolean).join(' · '),
-        group: groupFor(p.id, p.category), hit: p.bestseller || hits.has(p.id),
+        group: groupFor(p.id, p.category), bestseller: p.bestseller,
         ingredients: ingredients?.split(/,\s*/) ?? [],
         href: offerUrl(p.id, offer), offer,
         protocol: protocol && { name: protocol.title, href: protocol.href, offer: protocol.offer },
@@ -88,12 +114,20 @@ export default async function Cell29Page() {
 
   return (
     <main id="top" className={s.page}>
+      <JsonLd data={cell29Schema([
+        ...items.map(({ id, name }) => ({ id, name })),
+        ...protocols.map(({ id, title }) => ({ id, name: `Протокол «${title}»` })),
+      ])} />
       <section className={s.soft}>
         <div className={s.hero}>
           <div className={s.intro}>
-            <span className={s.eyebrow}>CELL:29 · Южная Корея</span>
-            <h1>Профессиональная косметология — у вас дома</h1>
-            <p className={s.lead}>CELL:29 — корейский бренд уходовой косметики. В коллекции есть всё для ежедневного ухода за лицом, от мягкого очищения до защиты от солнца.</p>
+            <nav className={s.eyebrow} aria-label="Хлебные крошки">
+              <Link href="/catalog">Каталог</Link>
+              <span aria-hidden="true"> / </span>
+              <span aria-current="page">CELL:29</span>
+            </nav>
+            <h1>Корейская косметика CELL:29 для лица</h1>
+            <p className={s.lead}>В коллекции CELL:29 есть средства для каждого этапа ухода, от умывания до защиты от солнца. Выберите их по отдельности или посмотрите готовые наборы.</p>
             <div className={s.actions}>
               <a className={s.button} href="#catalog">Смотреть каталог</a>
               {protocols.length > 0 && <a className={s.outline} href="#protocols">Подобрать протокол</a>}
@@ -105,7 +139,7 @@ export default async function Cell29Page() {
               <div><b>{protocols.length} {plural(protocols.length, 'протокол', 'протокола', 'протоколов')}</b>для разных задач ухода</div>
             </div>
           </div>
-          <Image className={s.heroImage} src="/img/cell29/hero.jpg" alt="Коллекция средств CELL:29" width={1600} height={1067} preload />
+          <Image className={s.heroImage} src={hero} alt="Коллекция средств CELL:29" width={1600} height={1067} preload />
         </div>
       </section>
 
@@ -147,8 +181,9 @@ export default async function Cell29Page() {
           <h2>{protocols.length} {plural(protocols.length, 'протокол', 'протокола', 'протоколов')} ухода</h2>
           <p className={s.sub}>Выберите набор по задаче. В карточке каждого набора можно посмотреть, какие средства в него входят.</p>
           <div className={s.four}>
-            {protocols.map(({ title, summary, photo, href, offer, included }) => (
+            {protocols.map(({ title, summary, photo, href, offer, included, bestseller }) => (
               <Link key={href} href={href} className={s.protocol} prefetch={false}>
+                <ProductBadges discount={offer.discount} bestseller={bestseller} />
                 <Image src={`/img/cell29/${photo}.jpg`} alt="" width={900} height={900} />
                 <div>
                   <h3>{title}</h3>

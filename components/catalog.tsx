@@ -1,9 +1,9 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { startTransition, Suspense, useEffect, useMemo, useOptimistic, useRef, useState } from 'react'
 import { AlignLeft, ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
-import { catalogUrl, sections, type Product } from '@/lib/catalog'
+import { sections, type Product } from '@/lib/catalog'
 import { selectOffer } from '@/lib/pricing'
 import { createCatalogSearch } from '@/lib/search'
 import { CatalogFilters, defaultFilters, type Filters } from './catalog-filters'
@@ -62,6 +62,10 @@ function SectionNavigation({ sections, active, onChange }: { sections: string[];
 type CatalogProps = { products: Product[] }
 type SearchParams = Pick<URLSearchParams, 'get' | 'getAll'>
 
+function priceParam(value: string | null) {
+  return value && /^\d+$/.test(value) && Number.isSafeInteger(Number(value)) ? value : ''
+}
+
 export function Catalog({ products }: CatalogProps) {
   const unfiltered = <CatalogContent products={products} params={new URLSearchParams()} />
   return (
@@ -80,33 +84,10 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
   const available = sections.filter(name => name === 'Все' || products.some(p => p.sections.includes(name)))
   const section = available.find(name => name === params.get('section')) ?? 'Все'
 
-  function navigate(
-    name: string,
-    categories: string[] = [],
-    chosenBrands = activeBrands,
-    sale = filters.sale
-  ) {
-    const target = new URL(
-      catalogUrl(name, categories),
-      window.location.origin
-    )
-
-    for (const brand of chosenBrands) {
-      target.searchParams.append('brand', brand)
-    }
-
-    if (sale) target.searchParams.set('sale', '1')
-    const url = target.pathname + target.search
-
-    if (url !== location.pathname + location.search) {
-      window.history.pushState(null, '', url)
-    }
-  }
-
   const [query, setQuery] = useState('')
   const searchInput = useRef<HTMLInputElement>(null)
   const [sort, setSort] = useState<Sort>('recommended')
-  const [localFilters, setLocalFilters] = useState(defaultFilters)
+  const [onlyFavorites, setOnlyFavorites] = useState(false)
   const { favorites, toggleFavorite } = useFavorites()
   const brands = [...new Set(products.map(product => product.brand))]
   const activeBrands = brands.filter(brand =>
@@ -117,23 +98,41 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
     .map(p => p.category))].sort((a, b) => a.localeCompare(b, 'ru'))
   const selected = params.getAll('category').filter(name => categories.includes(name))
   const hasBreadcrumbs = section !== 'Все' || selected.length > 0 || activeBrands.length > 0
-  const filters = {
-    ...localFilters,
+  const [filters, showFilters] = useOptimistic<Filters>({
+    onlyFavorites,
+    min: priceParam(params.get('min')),
+    max: priceParam(params.get('max')),
     sale: params.get('sale') === '1',
     brands: activeBrands,
     categories: selected
+  })
+
+  function navigate(name: string, next: Filters = { ...filters, categories: [] }, replace = false) {
+    const target = new URL(window.location.href)
+    const search = target.searchParams
+    for (const key of ['section', 'category', 'brand', 'sale', 'min', 'max']) search.delete(key)
+    if (name !== 'Все') search.set('section', name)
+    for (const category of next.categories) search.append('category', category)
+    for (const brand of next.brands) search.append('brand', brand)
+    if (next.sale) search.set('sale', '1')
+    if (next.min) search.set('min', next.min)
+    if (next.max) search.set('max', next.max)
+
+    if (target.href === window.location.href) return
+    if (replace) window.history.replaceState(null, '', target.href)
+    else window.history.pushState(null, '', target.href)
   }
 
   function setFilters(next: Filters) {
-    setLocalFilters(next)
-
-    if (
-      next.categories !== selected ||
-      next.brands !== activeBrands ||
-      next.sale !== filters.sale
-    ) {
-      navigate(section, next.categories, next.brands, next.sale)
-    }
+    setOnlyFavorites(next.onlyFavorites)
+    // Ввод цены не добавляет отдельную запись в историю на каждую цифру.
+    const priceOnly = next.categories === filters.categories && next.brands === filters.brands &&
+      next.sale === filters.sale && (next.min !== filters.min || next.max !== filters.max)
+    // Сразу отображаем ввод, пока Next.js обновляет useSearchParams.
+    startTransition(() => {
+      showFilters(next)
+      navigate(section, next, priceOnly)
+    })
   }
 
   const search = useMemo(() => createCatalogSearch(products), [products])
@@ -160,8 +159,8 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
 
   function reset() {
     setQuery('')
-    navigate('Все', [], [], false)
-    setLocalFilters(defaultFilters)
+    navigate('Все', defaultFilters)
+    setOnlyFavorites(false)
   }
 
   return (

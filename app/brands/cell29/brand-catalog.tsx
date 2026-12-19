@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { ProductPrice, SaleBadge } from '@/components/product-price'
+import { ProductBadges, ProductPrice } from '@/components/product-price'
 import type { Offer } from '@/lib/pricing'
 import { formatPrice } from '@/lib/catalog'
 import s from './cell29.module.css'
@@ -15,7 +15,7 @@ type Item = {
   description: string
   type: string
   group: string
-  hit: boolean
+  bestseller: boolean
   ingredients: string[]
   href: string
   offer: Offer
@@ -43,16 +43,19 @@ export default function BrandCatalog({ items }: { items: Item[] }) {
       </div>
       <div className={s.products}>
         {visible.map(p => (
-          <button className={s.card} type="button" key={p.id} aria-haspopup="dialog"
-            onClick={() => setProduct(p)}>
+          <Link className={s.card} href={p.href} key={p.id} prefetch={false} aria-haspopup="dialog"
+            onNavigate={event => {
+              event.preventDefault()
+              setProduct(p)
+            }}>
             <Image src={p.image} alt="" width={420} height={420} />
-            {p.offer.discount ? <SaleBadge discount={p.offer.discount} /> : p.hit && <span className={s.hit}>Хит</span>}
+            <ProductBadges discount={p.offer.discount} bestseller={p.bestseller} />
             <span className={s.info}>
               <b>{p.name}</b>
               <small>{p.type}</small>
               <strong><ProductPrice offer={p.offer} showVolume={false} /></strong>
             </span>
-          </button>
+          </Link>
         ))}
       </div>
       <dialog ref={dialog} className={s.dialog} aria-labelledby="cell29-title"
@@ -63,6 +66,7 @@ export default function BrandCatalog({ items }: { items: Item[] }) {
           <div className={s.detail}>
             <Image src={product.image} width={600} height={600} alt={product.name} />
             <div className={s.summary}>
+              <ProductBadges discount={product.offer.discount} bestseller={product.bestseller} inline />
               <span>{product.type}</span>
               <h3 id="cell29-title">{product.name}</h3>
               <p>{product.description}</p>

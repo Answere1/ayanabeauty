@@ -2,7 +2,7 @@
 title: Cellasince PDRNix Booster - Восстанавливающий бустер
 brand: CELL29
 image: /catalog/pdrnix.webp
-price: 46000
+price: 27000
 stock: 342
 order: 6
 sections: [Для тела]
