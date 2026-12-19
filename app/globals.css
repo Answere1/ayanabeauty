@@ -117,9 +117,9 @@ button {
 
 }
 
-.header-nav a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+.header-nav a,
+.header-categories a {
+    transition: color 0.25s ease;
 }
 
 .wordmark {
@@ -155,16 +155,13 @@ button {
 }
 
 @media (hover: hover) {
+    .header-nav a:hover,
     .header-categories a:hover {
         color: #895c3b;
     }
 }
 
-@media (min-width: 701px) {
-    body:has(.header-categories) .catalog-shell .catalog-navigation {
-        display: none;
-    }
-}
+
 
 
 .mobile-catalog-trigger,

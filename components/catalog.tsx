@@ -51,7 +51,15 @@ function SectionNavigation({ sections, active, onChange }: { sections: string[];
       <button type="button" className="round-button" onClick={() => move(-1)} aria-label="Предыдущий раздел"><ChevronLeft size={14} aria-hidden="true" /></button>
       <div ref={strip} className="catalog-navigation-strip">
         {sections.map(section => (
-          <button type="button" className="section-link" aria-pressed={active === section} key={section} onClick={() => onChange(section)}>{section}</button>
+          <button
+            type="button"
+            className="section-link"
+            aria-pressed={active === section}
+            key={section}
+            onClick={() => onChange(section)}
+          >
+            {section === 'Все' ? 'Все товары' : section}
+          </button>
         ))}
       </div>
       <button type="button" className="round-button" onClick={() => move(1)} aria-label="Следующий раздел"><ChevronRight size={14} aria-hidden="true" /></button>
@@ -215,7 +223,16 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
             <span className="sr-only" role="status">Найдено товаров: {visibleProducts.length}</span>
           </div>
         </div>
-        <SectionNavigation sections={available} active={section} onChange={navigate} />
+        <SectionNavigation
+          sections={[
+            'Все',
+            ...available.filter(name =>
+              name !== 'Популярные' && name !== 'Все'
+            )
+          ]}
+          active={section}
+          onChange={navigate}
+        />
       </header>
       <div className="catalog-layout">
         <CatalogFilters
