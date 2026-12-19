@@ -84,10 +84,9 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
   const available = sections.filter(name => name === 'Все' || products.some(p => p.sections.includes(name)))
   const section = available.find(name => name === params.get('section')) ?? 'Все'
 
-  const [query, setQuery] = useState('')
+  const [query, showQuery] = useOptimistic(params.get('q') ?? '')
   const searchInput = useRef<HTMLInputElement>(null)
   const [sort, setSort] = useState<Sort>('recommended')
-  const [onlyFavorites, setOnlyFavorites] = useState(false)
   const { favorites, toggleFavorite } = useFavorites()
   const brands = [...new Set(products.map(product => product.brand))]
   const activeBrands = brands.filter(brand =>
@@ -99,7 +98,7 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
   const selected = params.getAll('category').filter(name => categories.includes(name))
   const hasBreadcrumbs = section !== 'Все' || selected.length > 0 || activeBrands.length > 0
   const [filters, showFilters] = useOptimistic<Filters>({
-    onlyFavorites,
+    onlyFavorites: params.get('favorites') === '1',
     min: priceParam(params.get('min')),
     max: priceParam(params.get('max')),
     sale: params.get('sale') === '1',
@@ -107,13 +106,15 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
     categories: selected
   })
 
-  function navigate(name: string, next: Filters = { ...filters, categories: [] }, replace = false) {
+  function navigate(name: string, next: Filters = { ...filters, categories: [] }, replace = false, clearSearch = false) {
     const target = new URL(window.location.href)
     const search = target.searchParams
-    for (const key of ['section', 'category', 'brand', 'sale', 'min', 'max']) search.delete(key)
+    for (const key of ['section', 'category', 'brand', 'sale', 'min', 'max', 'favorites']) search.delete(key)
+    if (clearSearch) search.delete('q')
     if (name !== 'Все') search.set('section', name)
     for (const category of next.categories) search.append('category', category)
     for (const brand of next.brands) search.append('brand', brand)
+    if (next.onlyFavorites) search.set('favorites', '1')
     if (next.sale) search.set('sale', '1')
     if (next.min) search.set('min', next.min)
     if (next.max) search.set('max', next.max)
@@ -124,7 +125,6 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
   }
 
   function setFilters(next: Filters) {
-    setOnlyFavorites(next.onlyFavorites)
     // Ввод цены не добавляет отдельную запись в историю на каждую цифру.
     const priceOnly = next.categories === filters.categories && next.brands === filters.brands &&
       next.sale === filters.sale && (next.min !== filters.min || next.max !== filters.max)
@@ -157,10 +157,18 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
   const activeSortLabel = sortOptions.find(([value]) => value === sort)?.[1]
   const shortSortLabel = sort === 'price-up' ? 'Дешевле' : sort === 'price-down' ? 'Дороже' : activeSortLabel
 
+  function setQuery(value: string) {
+    const url = new URL(window.location.href)
+    if (value) url.searchParams.set('q', value)
+    else url.searchParams.delete('q')
+    startTransition(() => {
+      showQuery(value)
+      window.history.replaceState(null, '', url.href)
+    })
+  }
+
   function reset() {
-    setQuery('')
-    navigate('Все', defaultFilters)
-    setOnlyFavorites(false)
+    navigate('Все', defaultFilters, false, true)
   }
 
   return (
@@ -239,8 +247,11 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
             </div>
           ) : (
             <div className="catalog-empty">
-              <h3>Товары не найдены</h3>
-              <p>Попробуйте изменить запрос, фильтры или выбрать другой раздел.</p>
+              {filters.onlyFavorites && !favorites.length ? (
+                <><h3>В избранном пока нет товаров</h3><p>Нажмите на сердечко рядом с товаром, чтобы сохранить его.</p></>
+              ) : (
+                <><h3>Товары не найдены</h3><p>Попробуйте изменить запрос, фильтры или выбрать другой раздел.</p></>
+              )}
               <button type="button" className="reset-link" onClick={reset}>Показать все средства</button>
             </div>
           )}

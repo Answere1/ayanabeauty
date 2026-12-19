@@ -772,22 +772,7 @@ html:has(.filters-sheet[open]) {
 }
 
 @media (max-width: 700px) {
-  /* Укороченная шапка только на странице общего каталога. */
-  body:has(main.catalog-shell) .site-header {
-    margin-top: 0;
-    padding: 0;
-  }
 
-  body:has(main.catalog-shell) .wordmark {
-    display: grid;
-    align-items: center;
-    height: 60px;
-  }
-
-  body:has(main.catalog-shell) .wordmark img {
-    display: block;
-    max-width: 144px;
-  }
 
   main.catalog-shell {
     padding: 0 0 32px;

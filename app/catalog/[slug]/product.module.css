@@ -170,7 +170,7 @@
 }
 
 .info h1 {
-  margin: 14px 0 clamp(24px, 4vw, 15px);
+  margin: 14px 0 clamp(15px, 1.5vw, 24px);
 }
 
 .options {
