@@ -170,7 +170,7 @@
 }
 
 .info h1 {
-  margin: 14px 0 clamp(24px, 4vw, 64px);
+  margin: 14px 0 clamp(24px, 4vw, 15px);
 }
 
 .options {
@@ -201,94 +201,175 @@
   margin: 25px 0 38px;
 }
 
-.info details {
-  border-top: 1px solid #cdcdcd;
+.delivery {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid #e1e1e1;
+  border-radius: 2px;
+  background: #fafafa;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-.info details:last-child {
-  border-bottom: 1px solid #cdcdcd;
-}
-
-.info summary {
-  cursor: pointer;
+.delivery li {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 18px 14px 18px 2px;
-  font-size: clamp(18px, 1.5vw, 19px);
-  letter-spacing: -.025em;
-  list-style: none;
-  font-weight: 400;
+  gap: 12px;
 }
 
-.info summary::-webkit-details-marker {
-  display: none;
+.delivery svg {
+  flex: none;
+  color: #806423;
 }
 
-.info summary::after {
-  content: '';
-  width: 11px;
-  height: 11px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-3px) rotate(45deg);
+.delivery li:last-child {
+  color: #626262;
 }
 
-.info details[open] summary::after {
-  transform: translateY(3px) rotate(225deg);
+.deliveryAmount {
+  white-space: nowrap;
 }
 
-.info p,
-.info dl {
-  margin: 0 0 22px;
-  white-space: pre-line;
-  font-size: 15px;
-  line-height: 1.6;
+.installment {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.installmentBadge,
+.installment .installmentBadge:hover {
+  flex: none;
+  padding: .25em .5em;
+  border-radius: .35em;
+  background: #9d1d20;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+
+.installmentBadge:focus-visible {
+  outline: 2px solid #9d1d20;
+  outline-offset: 3px;
+}
+
+.installmentLabel {
   color: #494743;
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.1;
+  opacity: 0;
+  pointer-events: none;
 }
 
-/* Расстояние между названием характеристики и значением */
-.specs {
-  --spec-gap: 58px;
+.installmentBadge:is(:focus-visible, [aria-pressed="true"]) + .installmentLabel {
+  opacity: 1;
 }
 
-.specRow {
-  display: grid;
-  grid-template-columns: 40% minmax(0, 1fr);
-  column-gap: var(--spec-gap);
-  padding: 10px 0;
-  overflow-wrap: anywhere;
-}
-
-.specRow + .specRow {
-  border-top: 1px solid #e8e6e3;
-}
-
-.specRow:first-child {
-  padding-top: 0;
-}
-
-.specRow:last-child {
-  padding-bottom: 0;
-}
-
-.specRow dt {
-  color: #6b6762;
-}
-
-.specRow dd {
-  margin: 0;
-  color: #191816;
-}
-
-@media (max-width: 1050px) {
-  .specs {
-    --spec-gap: 20px;
+@media (hover: hover) {
+  .installmentBadge:hover + .installmentLabel {
+    opacity: 1;
   }
 }
 
-.info a {
-  text-decoration: underline;
+@media (prefers-reduced-motion: no-preference) {
+  .installmentLabel {
+    transition: opacity .25s ease;
+  }
+}
+
+@media (max-width: 1050px) {
+  .delivery {
+    gap: 12px;
+    padding: 16px 12px;
+    font-size: 14px;
+  }
+
+  .delivery li {
+    gap: 8px;
+  }
+
+  .delivery svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.details {
+  --accent: #806423;
+  display: grid;
+  grid-template-columns: clamp(190px, 25%, 335px) minmax(0, 1fr);
+  column-gap: clamp(28px, 3.6vw, 60px);
+  margin-top: 32px;
+  border: 1px solid #e5e1da;
+  padding: clamp(28px, 2.8vw, 44px) clamp(32px, 4vw, 68px);
+  background: #fff;
+}
+
+.tabList {
+  border-right: 1px solid #e5e1da;
+}
+
+.tabList button {
+  display: block;
+  width: calc(100% + 1px);
+  padding: 16px 16px 16px 0;
+  border-right: 2px solid transparent;
+  text-align: left;
+  line-height: 1.45;
+  transition: color 0.5s ease;
+}
+
+.tabList button[aria-selected="true"] {
+  color: var(--accent);
+  border-color: currentColor;
+  font-weight: 500;
+}
+
+.tabList button:focus-visible,
+.tabPanel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.tabPanel {
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  color: #383530;
+}
+
+.tabPanel p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.specs {
+  margin: 0;
+}
+
+.specs + p {
+  margin-top: 12px;
+}
+
+.specRow + .specRow {
+  margin-top: 4px;
+}
+
+.specRow dt {
+  display: inline;
+  color: #201e1a;
+  font-weight: 600;
+}
+
+.specRow dd {
+  display: inline;
+  margin: 0;
 }
 
 .related {
@@ -443,6 +524,34 @@
 
   .price {
     margin: 18px 0 24px;
+  }
+
+  .details {
+    display: block;
+    margin-top: 24px;
+    padding: 0 16px 20px;
+  }
+
+  .tabList {
+    display: flex;
+    border: 0;
+    border-bottom: 1px solid #e5e1da;
+    margin-bottom: 18px;
+  }
+
+  .tabList button {
+    flex: 1 0 auto;
+    width: auto;
+    font-size: 14px;
+    text-align: center;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    padding: 14px 0;
+  }
+
+  .tabPanel {
+    font-size: 14px;
   }
 
   .track a {

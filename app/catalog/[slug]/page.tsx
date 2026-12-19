@@ -1,5 +1,6 @@
 import JsonLd from '@/components/JsonLd'
 import { productMetadata, productSchema } from '@/lib/seo'
+import { Gift, Truck } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -8,6 +9,7 @@ import { catalogUrl } from '@/lib/catalog'
 import { selectOffer, offerUrl } from '@/lib/pricing'
 import { ProductPrice, ProductBadges } from '@/components/product-price'
 import { ProductOverview, Shelf } from './product-controls'
+import { ProductTabs } from './product-tabs'
 import s from './product.module.css'
 
 
@@ -81,8 +83,7 @@ function ProductSpecs({ product }: { product: Product }) {
       <dl className={s.specs}>
         {rows.map(({ label, value }, index) => (
           <div className={s.specRow} key={index}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
+            <dt>{label}:</dt>{' '}<dd>{value}</dd>
           </div>
         ))}
       </dl>
@@ -115,19 +116,18 @@ export default async function ProductPage({ params }: Props) {
       <ProductOverview key={p.id} images={photos} title={p.title} brand={p.brand}
         bestseller={p.bestseller} price={p.price} oldPrice={p.oldPrice}
         volumes={p.volumes} shades={p.shades}>
-        <details>
-          <summary>Описание</summary>
-          <p>{p.description || 'Описание пока не добавлено.'}</p>
-        </details>
-        <details>
-          <summary>Характеристики</summary>
-          <ProductSpecs product={p} />
-        </details>
-        <details>
-          <summary>Доставка</summary>
-          <p>{p.delivery || <>Свяжитесь с нами, чтобы уточнить стоимость и сроки доставки. Контакты есть в разделе <Link href="/about">«О нас»</Link>.</>}</p>
-        </details>
+        <ul className={s.delivery} aria-label="Доставка">
+          <li>
+            <Truck size={22} aria-hidden="true" />
+            <span>Доставка по всему Казахстану</span>
+          </li>
+          <li>
+            <Gift size={22} aria-hidden="true" />
+            <span>Бесплатная доставка от <span className={s.deliveryAmount}>200 000 ₸</span></span>
+          </li>
+        </ul>
       </ProductOverview>
+      <ProductTabs key={`details-${p.id}`} specs={<ProductSpecs product={p} />} description={p.description} />
       <ProductShelf key={`included-${p.id}`} title="Что сюда входит" items={included} />
       <ProductShelf key={`related-${p.id}`} title="Похожие товары" items={related} />
     </main>

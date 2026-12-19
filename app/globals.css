@@ -70,13 +70,16 @@ button {
     position: sticky;
     top: 0;
     z-index: 10;
+    width: 100%;
+    margin-top: 1px;
+    padding-top: 17px;
     background: var(--site-background);
-
-    width: var(--site-content-width);
-    margin: 1px auto 0;
     text-align: center;
-    padding-top: 17px
-    
+}
+
+.header-inner {
+    width: var(--site-content-width);
+    margin-inline: auto;
 }
 
 .header-nav {
@@ -218,8 +221,11 @@ button {
     }
 
     .site-header {
-        width: 100%;
         padding-top: 6px;
+    }
+
+    .header-inner {
+        width: 100%;
     }
 
     .header-nav {
@@ -227,11 +233,6 @@ button {
         justify-content: center;
         margin-inline: 36px;
         padding-bottom: 6px;
-    }
-
-    body:has(main.catalog-shell) .site-header:has(.header-categories) {
-        width: 100%;
-
     }
 
     .header-categories {

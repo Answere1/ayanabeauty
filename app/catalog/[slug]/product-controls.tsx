@@ -243,6 +243,7 @@ function changeVolume(label: string) {
 function Overview(props: OverviewProps & { selected?: string | null }) {
   const { images, title, brand, bestseller, volumes, shades, children, selected } = props
   const [shade, setShade] = useState(0)
+  const [installmentPinned, setInstallmentPinned] = useState(false)
   const volume = volumes.find(v => v.label === selected)
   const offer = volume ? offerFor(volume, volume.label) : selectOffer(props)
   const choice = [offer.label, shades[shade]].filter(Boolean).join(', ')
@@ -254,6 +255,22 @@ function Overview(props: OverviewProps & { selected?: string | null }) {
       <div className={s.info}>
         <div className={s.brand}>{brand}</div>
         <h1>{title}</h1>
+        <div className={s.installment}>
+          <button
+            type="button"
+            className={s.installmentBadge}
+            aria-label="Рассрочка KaspiRed на 4 месяца"
+            aria-pressed={installmentPinned}
+            onClick={() => setInstallmentPinned(value => !value)}
+            onBlur={() => setInstallmentPinned(false)}
+          >
+            0 - 0 - 4
+          </button>
+
+          <span className={s.installmentLabel} aria-hidden="true">
+            Рассрочка KaspiRed
+          </span>
+        </div>
         {volumes.length > 0 && <div className={s.options} role="group" aria-label="Объём">
           {volumes.map(v => (
             <button type="button" key={v.label} aria-pressed={offer.label === v.label}
