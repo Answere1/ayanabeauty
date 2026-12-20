@@ -55,12 +55,11 @@
 .thumbs button {
   flex: none;
   aspect-ratio: 1;
-  background: white;
-  border: 1px solid transparent;
+  opacity: .55;
 }
 
-.thumbs button[aria-pressed=true] {
-  border-color: #876d29;
+.thumbs button:is([aria-pressed=true], :hover, :focus-visible) {
+  opacity: 1;
 }
 
 .thumbs img {
@@ -72,7 +71,6 @@
 
 .stage {
   position: relative;
-  background: white;
   aspect-ratio: 1.36;
   touch-action: pan-y pinch-zoom;
 }

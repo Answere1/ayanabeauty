@@ -1,8 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import { ChevronLeft, ChevronRight, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react'
-import { Suspense, useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react'
+import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react'
+import { Suspense, useEffect, useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { formatPrice } from '@/lib/catalog'
 import { offerFor, selectOffer, type Pricing } from '@/lib/pricing'
@@ -47,6 +47,7 @@ function useSwipe(onStep: (step: number) => void) {
       const touch = e.touches[0]
       start.current = e.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null
     },
+    onTouchCancel() { start.current = null },
     onTouchEnd(e: TouchEvent) {
       if (!start.current) return
       const dx = e.changedTouches[0].clientX - start.current.x
@@ -145,16 +146,29 @@ function PhotoViewer({ images, title, index, select, onClose }: ViewerProps) {
   function step(direction: number) { show(index + direction) }
   const swipe = useSwipe(step)
 
-  function toggleZoom(x?: number, y?: number) {
+  function onPhotoClick(event: MouseEvent<HTMLButtonElement>) {
     const box = frame.current
-    if (!box) return
+    if (!box || (event.detail && moved.current)) return
+
     const rect = box.getBoundingClientRect()
-    const left = x === undefined ? rect.width / 2 : x - rect.left
-    const top = y === undefined ? rect.height / 2 : y - rect.top
+    const x = event.detail ? event.clientX - rect.left : rect.width / 2
+    const y = event.detail ? event.clientY - rect.top : rect.height / 2
+
+    // Пустое место вокруг вписанного снимка работает как фон диалога.
+    const image = event.currentTarget.querySelector('img')
+    if (!zoom && image?.naturalWidth) {
+      const scale = Math.min(rect.width / image.naturalWidth, rect.height / image.naturalHeight)
+      if (Math.abs(x - rect.width / 2) > image.naturalWidth * scale / 2 ||
+          Math.abs(y - rect.height / 2) > image.naturalHeight * scale / 2) {
+        dialog.current?.close()
+        return
+      }
+    }
+
     setZoom(!zoom)
     requestAnimationFrame(() => {
-      box.scrollLeft = zoom ? 0 : (box.scrollWidth - rect.width) / 2 + 2 * (left - rect.width / 2)
-      box.scrollTop = zoom ? 0 : (box.scrollHeight - rect.height) / 2 + 2 * (top - rect.height / 2)
+      box.scrollLeft = zoom ? 0 : (box.scrollWidth - rect.width) / 2 + 2 * (x - rect.width / 2)
+      box.scrollTop = zoom ? 0 : (box.scrollHeight - rect.height) / 2 + 2 * (y - rect.height / 2)
     })
   }
 
@@ -166,51 +180,47 @@ function PhotoViewer({ images, title, index, select, onClose }: ViewerProps) {
       e.preventDefault()
       step(e.key === 'ArrowRight' ? 1 : -1)
     }}>
-    <div className={g.panel}>
-      <div className={g.bar}>
-        <span className={g.name}>{title}</span>
-        {many && <span className={g.counter} aria-live="polite">{index + 1} / {images.length}</span>}
-        <button type="button" aria-label={zoomLabel} title={zoomLabel} onClick={() => toggleZoom()}>
-          {zoom ? <ZoomOut /> : <ZoomIn />}
+    <button type="button" className={g.close} aria-label="Закрыть" onClick={() => dialog.current?.close()}>
+      <X aria-hidden="true" />
+    </button>
+    {many && <span className={g.status} aria-live="polite" aria-atomic="true">
+      Фото {index + 1} из {images.length}
+    </span>}
+    <div className={g.canvas}>
+      <div className={g.frame} ref={frame} data-zoom={zoom} {...(zoom ? {} : swipe)}>
+        <button type="button" className={g.photo} aria-label={zoomLabel} aria-pressed={zoom}
+          onPointerDown={e => {
+            moved.current = false
+            const box = frame.current
+            if (!box || !zoom || e.pointerType !== 'mouse' || e.button !== 0) return
+            e.currentTarget.setPointerCapture(e.pointerId)
+            drag.current = { x: e.clientX, y: e.clientY, left: box.scrollLeft, top: box.scrollTop }
+          }}
+          onPointerMove={e => {
+            const from = drag.current
+            const box = frame.current
+            if (!from || !box) return
+            const dx = from.x - e.clientX
+            const dy = from.y - e.clientY
+            if (Math.hypot(dx, dy) > 4) moved.current = true
+            box.scrollLeft = from.left + dx
+            box.scrollTop = from.top + dy
+          }}
+          onLostPointerCapture={() => { drag.current = null }}
+          onClick={onPhotoClick}>
+          <Crossfade src={images[index]} title={title} original />
         </button>
-        <button type="button" aria-label="Закрыть" onClick={() => dialog.current?.close()}><X /></button>
       </div>
-      <div className={g.canvas}>
-        <div className={g.frame} ref={frame} data-zoom={zoom} {...(zoom ? {} : swipe)}>
-          <button type="button" className={g.photo} aria-label={zoomLabel} tabIndex={-1}
-            onPointerDown={e => {
-              moved.current = false
-              const box = frame.current
-              if (!box || !zoom || e.pointerType !== 'mouse' || e.button !== 0) return
-              e.currentTarget.setPointerCapture(e.pointerId)
-              drag.current = { x: e.clientX, y: e.clientY, left: box.scrollLeft, top: box.scrollTop }
-            }}
-            onPointerMove={e => {
-              const from = drag.current
-              const box = frame.current
-              if (!from || !box) return
-              const dx = from.x - e.clientX
-              const dy = from.y - e.clientY
-              if (Math.hypot(dx, dy) > 4) moved.current = true
-              box.scrollLeft = from.left + dx
-              box.scrollTop = from.top + dy
-            }}
-            onLostPointerCapture={() => { drag.current = null }}
-            onClick={e => { if (!moved.current) toggleZoom(e.clientX, e.clientY) }}>
-            <Crossfade src={images[index]} title={title} original />
-          </button>
-        </div>
-        {many && <Arrows step={step} />}
-      </div>
-      {many && <div className={g.strip} ref={strip}>
-        {images.map((src, i) => (
-          <button key={src} type="button" aria-label={`Фото ${i + 1}`} aria-pressed={index === i}
-            onClick={() => show(i)}>
-            <Image src={src} width={100} height={100} alt="" />
-          </button>
-        ))}
-      </div>}
+      {many && <Arrows step={step} />}
     </div>
+    {many && <div className={g.strip} ref={strip}>
+      {images.map((src, i) => (
+        <button key={src} type="button" aria-label={`Фото ${i + 1}`} aria-pressed={index === i}
+          onClick={() => show(i)}>
+          <Image src={src} width={100} height={100} alt="" />
+        </button>
+      ))}
+    </div>}
   </dialog>
 }
 

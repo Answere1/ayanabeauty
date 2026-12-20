@@ -244,90 +244,88 @@
 
 
 .about-document-list .about-link {
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
 }
 
 dialog.store-document-dialog {
-  position: fixed;
-  inset: 0;
-  width: min(960px, calc(100% - 32px));
-  max-width: none;
-  max-height: 85dvh;
-  margin: auto;
-  padding: 0;
-  border: 0;
-  background: #fff;
-  color: #202020;
-  overflow: hidden;
+    position: fixed;
+    inset: 0;
+    width: min(960px, calc(100% - 32px));
+    max-width: none;
+    max-height: 85dvh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    color: #202020;
+    overflow: hidden;
 }
 
 .store-document-dialog::backdrop {
-  background: rgb(0 0 0 / 50%);
+    background: rgb(0 0 0 / 50%);
 }
 
 .store-document-panel {
-  display: flex;
-  flex-direction: column;
-  max-height: 85dvh;
+    display: flex;
+    flex-direction: column;
+    max-height: 85dvh;
 }
 
 .store-document-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 24px clamp(20px, 4vw, 48px) 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px clamp(20px, 4vw, 48px) 16px;
 }
 
 .store-document-heading h2 {
-  margin: 0;
-  font: inherit;
-  font-size: clamp(20px, 3vw, 28px);
-  line-height: 1.25;
+    margin: 0;
+    font: inherit;
+    font-size: clamp(20px, 3vw, 28px);
+    line-height: 1.25;
 }
 
 .store-document-close {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 28px;
-  cursor: pointer;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 28px;
+    cursor: pointer;
 }
 
 .store-document-text {
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 0 clamp(20px, 4vw, 48px) 32px;
-  font-size: 15px;
-  line-height: 1.6;
-  white-space: normal;
-  overflow-wrap: anywhere;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 clamp(20px, 4vw, 48px) 32px;
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .store-document-text p {
-  margin: 0 0 12px;
+    margin: 0 0 12px;
 }
 
 .store-document-text h3 {
-  margin: 28px 0 10px;
-  font-family: inherit;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.35;
+    margin: 28px 0 10px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
 }
 
 body:has(.store-document-dialog[open]) {
-  overflow: hidden;
+    overflow: hidden;
 }
-
-

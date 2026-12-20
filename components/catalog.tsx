@@ -1,7 +1,7 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
-import { startTransition, Suspense, useEffect, useMemo, useOptimistic, useRef, useState } from 'react'
+import { startTransition, Suspense, useEffect, useMemo, useOptimistic, useRef } from 'react'
 import { AlignLeft, ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
 import { sections, type Product } from '@/lib/catalog'
 import { selectOffer } from '@/lib/pricing'
@@ -94,7 +94,10 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
 
   const [query, showQuery] = useOptimistic(params.get('q') ?? '')
   const searchInput = useRef<HTMLInputElement>(null)
-  const [sort, setSort] = useState<Sort>('recommended')
+  const sortParam = params.get('sort')
+
+  const [sort, activeSortLabel] =
+    sortOptions.find(([value]) => value === sortParam) ?? sortOptions[0]
   const { favorites, toggleFavorite } = useFavorites()
   const brands = [...new Set(products.map(product => product.brand))]
   const activeBrands = brands.filter(brand =>
@@ -162,7 +165,17 @@ function CatalogContent({ products, params }: CatalogProps & { params: SearchPar
   if (sort === 'price-down') visibleProducts.sort((a, b) => b.offer.price - a.offer.price)
   if (sort === 'name') visibleProducts.sort((a, b) => a.product.title.localeCompare(b.product.title, 'ru'))
 
-  const activeSortLabel = sortOptions.find(([value]) => value === sort)?.[1]
+  function setSort(value: Sort) {
+    const url = new URL(window.location.href)
+
+    if (value === 'recommended') {
+      url.searchParams.delete('sort')
+    } else {
+      url.searchParams.set('sort', value)
+    }
+
+    window.history.replaceState(null, '', url.href)
+  }
   const shortSortLabel = sort === 'price-up' ? 'Дешевле' : sort === 'price-down' ? 'Дороже' : activeSortLabel
 
   function setQuery(value: string) {

@@ -17,7 +17,7 @@ export default function Page() {
     <div>
       <div className="about-page mx-auto text-sm leading-[23px]">
         <h1 className="about-title text-center font-normal tracking-[-0.04em]">О нас</h1>
-        <div className="aspect-video bg-brand" aria-hidden="true" />
+
 
         <div className="about-intro">
           <div className="flex flex-col gap-4">
