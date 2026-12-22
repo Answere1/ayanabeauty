@@ -8,7 +8,7 @@ const siteName = 'AYANA Beauty'
 
 // Указывайте SITE_URL только для основного сайта, перед сборкой.
 function getOrigin() {
-  const value = process.env.SITE_URL?.trim()
+  const value = 'https://ayana.kz'
   if (!value || process.env.NODE_ENV !== 'production' ||
       (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production')) return undefined
 
@@ -39,12 +39,13 @@ export function pageMetadata(
 }
 
 export function productMetadata(p: Product) {
-  const name = p.brand + ' ' + p.title.trim()
+  const title = p.title.trim()
+  const name = title.toLowerCase().startsWith(p.brand.toLowerCase() + ' ') ? title : p.brand + ' ' + title
   const offer = selectOffer(p)
   const price = formatPrice(offer.price) + (offer.label ? ' за ' + offer.label : '')
   return pageMetadata(
     productPath(p.id),
-    name + ' | AYANA',
+    name + ' | AYANA Beauty',
     name + '. Цена — ' + price + '. Свяжитесь с AYANA Beauty в WhatsApp.',
     p.image,
   )
@@ -60,6 +61,8 @@ export function productSchema(p: Product) {
       {
         '@type': 'Product',
         name: p.title.trim(),
+        sku: p.id,
+        description: p.description.trim() || undefined,
         url,
         brand: { '@type': 'Brand', name: p.brand },
         image: [...new Set([p.image, ...p.gallery])].map(src => new URL(src, origin).href),
@@ -97,7 +100,11 @@ export function storeSchema() {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'WebSite', name: siteName, alternateName: 'AYANA', url: origin + '/', inLanguage: 'ru-KZ' },
-      { '@type': 'OnlineStore', name: siteName, url: origin + '/', logo: origin + '/img/ayanalogo2.png' },
+      { '@type': 'OnlineStore', name: siteName, url: origin + '/', logo: origin + '/img/ayanalogo2.png',
+        email: 'info@ayana.kz', telephone: '+77005096169',
+        sameAs: ['https://www.instagram.com/ayanabeauty_kz/'],
+        address: { '@type': 'PostalAddress', addressCountry: 'KZ', addressLocality: 'Астана', streetAddress: 'Туран 55/4' },
+      },
     ],
   }
 }
