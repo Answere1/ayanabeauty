@@ -17,7 +17,7 @@ export default async function Header() {
           {name === 'Все' ? 'Все товары' : name}
         </Link>
       ))}
-      <a href="https://ayana.kz/" target="_blank" rel="noopener noreferrer"
+      <a href="https://dubai.ayana.kz/" target="_blank" rel="noopener noreferrer"
         aria-label="Ювелирные украшения — открыть сайт AYANA в новой вкладке">
         Ювелирные украшения
       </a>
@@ -47,8 +47,8 @@ export default async function Header() {
           </Link>
 
           <div className="header-links1">
-            <Link href="/contacts">Контакты</Link>
-            <Link href="/about">О нас</Link>
+<Link href="/contacts" prefetch={false}>Контакты</Link>
+<Link href="/about" prefetch={false}>О нас</Link>
           </div>
         </nav>
 

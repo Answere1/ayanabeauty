@@ -137,7 +137,7 @@ function Jewelry() {
                     </div>
                 )}
             </div>
-            <a className="jewelry-link" href="https://ayana.kz/" target="_blank"
+            <a className="jewelry-link" href="https://dubai.ayana.kz/" target="_blank"
                 rel="noopener noreferrer" aria-label="Перейти на сайт AYANA в новой вкладке">
                 Перейти на сайт
             </a>
@@ -204,6 +204,7 @@ function HomeBanner() {
         >
             <Link href={banners[active].href}
                 className="banner-window"
+                prefetch={false}
                 draggable={false}
                 aria-label={`${banners[active].alt}. Перейти в каталог`}
                 onClick={event => {
@@ -299,7 +300,7 @@ export default function HomeClient({ products, dearirean, cell29 }: HomeProps) {
                             <div >
                                 <h2 className="brand-cell29">CELL:29</h2>
                                 <p>Корейская продукция для заботы о себе.</p>
-                                <Link href="/catalog?brand=CELL29" className="jewelry-link-1">
+                                <Link href="/catalog?brand=CELL29" prefetch={false} className="jewelry-link-1">
                                     Смотреть коллекцию
                                 </Link>
                                 <Link href="/brands/cell29" className="cell29-about">О бренде</Link>
@@ -319,7 +320,7 @@ export default function HomeClient({ products, dearirean, cell29 }: HomeProps) {
                             <div >
                                 <h2 className="brand-dearirean">DearIrean</h2>
                                 <p>Будьте всегда красивы</p>
-                                <Link href="/catalog?brand=DEARIREAN" className="jewelry-link-1">
+                                <Link href="/catalog?brand=DEARIREAN" prefetch={false} className="jewelry-link-1">
                                     Смотреть коллекцию
                                 </Link>
                             </div>

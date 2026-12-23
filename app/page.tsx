@@ -46,7 +46,7 @@ export default async function Page() {
       <h1 style={{
         position: 'absolute', width: 1, height: 1, overflow: 'hidden',
         clipPath: 'inset(50%)', whiteSpace: 'nowrap', margin: 0,
-      }}>AYANA Beauty — косметика и парфюмерия в Астане</h1>
+      }}>Ayana — косметика и парфюмерия в Астане</h1>
       <HomeClient
         products={selectProducts(featuredIds)}
         dearirean={selectProducts(dearireanIds, 'DEARIREAN')}

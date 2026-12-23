@@ -57,8 +57,8 @@ export default function MobileNav() {
         <a href="/contacts" aria-current={contacts ? 'location' : undefined}>{contactLabel}</a>
         <a href="/about" aria-current={!contacts ? 'page' : undefined}>{aboutLabel}</a>
       </> : <>
-        <Link href="/contacts">{contactLabel}</Link>
-        <Link href="/about">{aboutLabel}</Link>
+<Link href="/contacts" prefetch={false}>{contactLabel}</Link>
+<Link href="/about" prefetch={false}>{aboutLabel}</Link>
       </>}
     </nav>
   )
