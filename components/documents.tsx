@@ -2,8 +2,11 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 
+const privacy = { title: 'Политика конфиденциальности', src: '/documents/privacy-policy.txt' }
+
 const documents = [
     { title: 'Публичная оферта', src: '/documents/public-offer.txt' },
+    privacy,
 ]
 
 type StoreDocument = (typeof documents)[number]
@@ -13,6 +16,16 @@ export function StoreDocuments() {
     const [documentText, setDocumentText] = useState('')
     const dialogRef = useRef<HTMLDialogElement>(null)
     const titleId = useId()
+    const privacyButton = useRef<HTMLButtonElement>(null)
+
+    useEffect(() => {
+        function openPolicy() {
+            if (window.location.hash === '#privacy') privacyButton.current?.click()
+        }
+        openPolicy()
+        window.addEventListener('hashchange', openPolicy)
+        return () => window.removeEventListener('hashchange', openPolicy)
+    }, [])
 
     useEffect(() => {
         const dialog = dialogRef.current
@@ -50,6 +63,7 @@ export function StoreDocuments() {
                     <li key={doc.title}>
                         <button
                             type="button"
+                            ref={doc === privacy ? privacyButton : undefined}
                             className="about-link"
                             aria-haspopup="dialog"
                             onClick={() => setSelected(doc)}
@@ -64,7 +78,14 @@ export function StoreDocuments() {
                 ref={dialogRef}
                 className="store-document-dialog"
                 aria-labelledby={titleId}
-                onClose={() => setSelected(null)}
+                onClose={() => {
+                    setSelected(null)
+                    setDocumentText('')
+                    if (window.location.hash === '#privacy') {
+                        window.history.replaceState(null, '', window.location.pathname + window.location.search)
+                        privacyButton.current?.focus()
+                    }
+                }}
                 onClick={(event) => {
                     if (event.target === event.currentTarget) dialogRef.current?.close()
                 }}

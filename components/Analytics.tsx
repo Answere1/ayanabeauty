@@ -121,16 +121,19 @@ export default function Analytics(config: Config) {
   return <>
     {choice === 'yes' && ga && <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} />}
     {choice === 'yes' && clarity && <Script src={`https://www.clarity.ms/tag/${clarity}`} />}
-    {path === '/contacts' && choice && (
+    {(path === '/about' || path === '/about/') && choice && (
       <button type="button" className={styles.settings} onClick={() => setEditing(true)}>
         Настройки аналитики · {choice === 'yes' ? 'включена' : 'выключена'}
       </button>
     )}
     {(choice === null || editing) && (
       <section className={styles.notice} aria-label="Настройки аналитики">
-        <p>Разрешить аналитику и файлы cookie? {ga && 'Google Analytics учитывает просмотры и клики. '}
-          {clarity && 'Microsoft Clarity записывает действия на сайте для анализа удобства. '}
-          Изменить выбор можно в разделе «Контакты».</p>
+        <p>Разрешить аналитику и файлы cookie? Изменить выбор можно в разделе «О нас».{' '}
+          <a href="/about#privacy" target="_blank" rel="noopener noreferrer"
+            style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+            Политика конфиденциальности
+          </a>
+        </p>
         <div>
           <button type="button" onClick={() => choose('no')}>Отказаться</button>
           <button type="button" onClick={() => choose('yes')}>Разрешить</button>

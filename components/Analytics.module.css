@@ -18,11 +18,42 @@
   max-height: 65dvh;
   overflow: auto;
 }
-.notice p { margin: 0; }
-.notice div { display: flex; gap: 8px; }
-.notice button { border: 1px solid #392e28; min-height: 44px; padding: 8px 14px; flex: 1; }
-.notice button:last-child { background: #392e28; color: white; }
-.settings { margin: 0 auto 28px; font-size: 14px; text-decoration: underline; padding: 12px; }
+.notice p {
+  margin: 0;
+}
+.notice div {
+  display: flex;
+  gap: 8px;
+}
+.notice button {
+  border: 1px solid #392e28;
+  min-height: 44px;
+  padding: 8px 14px;
+  flex: 1;
+}
+.notice button:last-child {
+  background: #392e28;
+  color: white;
+}
+.settings {
+  margin: 0 auto 28px;
+  font-size: 14px;
+  text-decoration: underline;
+  padding: 12px;
+}
 @media (max-width: 710px) {
-  .notice { display: grid; padding: 14px; gap: 12px; }
+  .notice {
+    display: grid;
+    padding: 10px 12px;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.35;
+    bottom: calc(var(--mobile-nav-space, 0px) + 8px);
+  }
+
+  .notice button {
+    font-size: 12px;
+    min-height: 44px;
+    padding: 6px 10px;
+  }
 }
