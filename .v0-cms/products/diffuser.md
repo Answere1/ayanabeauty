@@ -2,7 +2,7 @@
 title: Scent Diffuser - Ароматический диффузор для дома
 brand: DEARIREAN
 image: /catalog/diffuser.webp
-price: 10500
+price: 26800
 stock: 288
 order: 4
 sections: [Для дома, Разное]

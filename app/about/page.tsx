@@ -29,8 +29,6 @@ export default function Page() {
 
         <div className="about-seller" aria-label="Реквизиты продавца" role="group">
           <div className="flex flex-col gap-1">
-            <p>Продавец: ИП «ИСМАГАМБЕТОВА А.Д.»</p>
-            <p>Юридический адрес: г. Астана, ул. Бейбитшилик, дом 9</p>
           </div>
         </div>
         <address className="about-contact not-italic" aria-label="Контакты AYANA">
