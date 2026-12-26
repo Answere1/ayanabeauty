@@ -15,7 +15,7 @@ export type Product = Pricing & {
 }
 
 export const popularSection = 'Популярные'
-export const sections = [ popularSection, 'Для лица','Для тела', 'Для рук', 'Для волос', 'Солнце' , 'Парфюмерия', 'Для дома', 'Боксы', 'Протоколы', 'Разное' ]
+export const sections = [ popularSection, 'Для лица','Для тела', 'Для рук', 'Для волос', 'SPF' , 'Парфюмерия', 'Для дома', 'Боксы', 'Протоколы', 'Разное' ]
 
 const numberFormat = new Intl.NumberFormat('ru-KZ')
 const pluralRules = new Intl.PluralRules('ru')
